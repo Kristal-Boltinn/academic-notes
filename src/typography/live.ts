@@ -2,19 +2,16 @@ import { StateEffect, StateField, type EditorState, type Range } from '@codemirr
 import { Decoration, EditorView, ViewPlugin, WidgetType, type DecorationSet, type ViewUpdate } from '@codemirror/view';
 import { editorLivePreviewField } from 'obsidian';
 import type AcademicNotes from '../main';
-import { solveParagraph, type KpItem } from './solver';
+import type { KpItem } from './solver';
+import { characterGap, fitProse, formulaPieces, intercharacterGap, mathGap, MAX_MATH_BREAKS, needsMathSpacing, textItem, textParts, type FormulaCache, type TextPart } from './inline';
+import { scanMath, type MathSpan } from '../indexing/math';
 import { editorIdleScheduler } from '../rendering/editor-dom';
 import { proseLines } from './prose';
 import { setParagraphStatus } from './status';
 
-interface Plan { from: number; to: number; decorations: Range<Decoration>[] }
-interface Token { from: number; to: number; item: KpItem }
+interface Plan { from: number; to: number; key: string; decorations: Range<Decoration>[] }
+interface Token { from: number; to: number; item: KpItem; boundary?: number }
 const measured = StateEffect.define<Plan[]>();
-const composing = StateEffect.define<boolean>();
-const cjk = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
-const opening = /[([{（［｛〈《「『【‘“]$/u;
-const closing = /^[)\]}）］｝〉》」』】、。，！？：；,.!?:;’”]/u;
-
 class Gap extends WidgetType {
     constructor(readonly width: number) { super(); }
     eq(other: Gap) { return this.width === other.width; }
@@ -26,103 +23,183 @@ class Break extends WidgetType {
     toDOM(view: EditorView) { return view.dom.ownerDocument.win.createEl('br', { cls: 'an-kp-live-break' }); }
 }
 
-/** The first editable beta deliberately supports only complete, single-source-line plain paragraphs. */
-function candidates(state: EditorState) {
-    const result: { from: number; to: number; text: string }[] = [];
-    if (state.doc.length > 300000) return result;
-    let fence = '', htmlEnd: RegExp | null = null, frontmatter = state.doc.line(1).text.trim() === '---';
-    for (let n = 1; n <= state.doc.lines; n++) {
-        const line = state.doc.line(n), text = line.text;
-        if (frontmatter) { if (n > 1 && /^(---|\.\.\.)\s*$/.test(text)) frontmatter = false; continue; }
-        if (htmlEnd) { if (htmlEnd.test(text)) htmlEnd = null; continue; }
-        if (!fence && /^\s*<!--/.test(text)) { if (!text.includes('-->')) htmlEnd = /-->/; continue; }
-        const html = !fence && /^\s*<(script|style|pre|textarea|div|table|section|details)\b/i.exec(text);
-        if (html) { const end = new RegExp(`</${html[1]}\\s*>`, 'i'); if (!end.test(text)) htmlEnd = end; continue; }
-        const marker = /^\s{0,3}(`{3,}|~{3,})/.exec(text);
-        if (marker) { if (!fence) fence = marker[1]; else if (marker[1][0] === fence[0] && marker[1].length >= fence.length) fence = ''; continue; }
-        if (fence || text.length < 80 || text.length > 3000 || /^\s/.test(text) || /[#>*_`[\]$\\|<>&\u00a0\u202f\u2060\ufeff\t\p{Script=Arabic}\p{Script=Hebrew}\u202a-\u202e\u2066-\u2069]/u.test(text) || /^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)/.test(text) || /\s{2}$/.test(text)) continue;
-        // Blank boundaries exclude multiline prose, list continuations, setext headings and callouts.
-        if (n > 1 && state.doc.line(n - 1).text.trim() || n < state.doc.lines && state.doc.line(n + 1).text.trim()) continue;
-        result.push({ from: line.from, to: line.to, text });
+// Apply the selected breaks through marks, never by changing a native
+// CodeMirror math widget. A single formula can span several visual rows.
+const mathTheme = EditorView.baseTheme(Object.fromEntries(
+    Array.from({ length: MAX_MATH_BREAKS }, (_, i) => [
+        `.an-kp-split-${i + 1} mjx-container > mjx-math > mjx-break:nth-of-type(${i + 1})`,
+        { fontSize: '0 !important', letterSpacing: '0 !important', whiteSpace: 'pre !important',
+          '&::after': { content: '"\\A"', whiteSpace: 'pre' } }
+    ])
+));
+
+function paragraphParts(text: string, math: MathSpan[]) {
+    const parts: TextPart[] = [];
+    let start = 0;
+    for (const span of math) {
+        if (!span.closed || span.display) return null;
+        parts.push(...textParts(text.slice(start, span.from), start));
+        parts.push({ kind: 'inline', math: true, start: span.from, end: span.to, text: '' });
+        start = span.to;
     }
-    return result;
+    parts.push(...textParts(text.slice(start), start));
+    return parts;
+}
+
+function eligible(text: string, math: MathSpan[]) {
+    if (text.length > 3000 || text.length < (math.length ? 3 : 80) || /^\s|^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)|\s{2}$/.test(text)) return false;
+    let from = 0;
+    const unsupported = /[#>*_`[\]$\\|<>&\u00a0\u202f\u2060\ufeff\t\p{Script=Arabic}\p{Script=Hebrew}\u202a-\u202e\u2066-\u2069]/u;
+    for (const span of math) {
+        if (unsupported.test(text.slice(from, span.from))) return false;
+        from = span.to;
+    }
+    return !unsupported.test(text.slice(from));
+}
+function standalone(state: EditorState, from: number) {
+    const line = state.doc.lineAt(from);
+    return (line.number === 1 || !state.doc.line(line.number - 1).text.trim()) &&
+        (line.number === state.doc.lines || !state.doc.line(line.number + 1).text.trim());
 }
 function active(state: EditorState, plan: { from: number; to: number }) {
     return state.selection.ranges.some(range => range.from <= plan.to && range.to >= plan.from);
 }
-function planParagraph(text: string, offset: number, width: number, context: CanvasRenderingContext2D, em: number, indent: number, letterSpacing = 0, wordSpacing = 0): Plan | null {
+function planParagraph(text: string, offset: number, width: number, context: CanvasRenderingContext2D,
+    em: number, indent: number, letterSpacing: number, wordSpacing: number, math: MathSpan[],
+    elements: HTMLElement[], cache: FormulaCache, key: string): Plan | null {
     if (!Intl.Segmenter) return null;
-    const parts: { text: string; from: number; to: number; kind: string }[] = [];
-    for (const part of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) {
-        const kind = part.segment === ' ' ? 'space' : cjk.test(part.segment) ? 'cjk' : 'word';
-        const previous = parts.at(-1);
-        if (previous?.kind === kind && kind !== 'cjk' && !opening.test(part.segment) && !closing.test(part.segment)) { previous.text += part.segment; previous.to = part.index + part.segment.length; }
-        else parts.push({ text: part.segment, from: part.index, to: part.index + part.segment.length, kind });
-    }
+    const parts = paragraphParts(text, math);
+    if (!parts) return null;
     const tokens: Token[] = [];
+    let formula = 0;
     for (let i = 0; i < parts.length; i++) {
         const part = parts[i], previous = parts[i - 1], next = parts[i + 1];
-        if (previous && previous.kind !== 'space' && part.kind !== 'space' && (previous.kind === 'cjk' || part.kind === 'cjk') && !opening.test(previous.text) && !closing.test(part.text))
-            tokens.push({ from: part.from, to: part.from, item: { type: 'glue', width: 0, stretch: em * .12, shrink: 0 } });
-        // Older WebKit canvas implementations omit tracking properties. Count
-        // graphemes rather than UTF-16 code units for that bounded fallback.
+        const { start: from, end: to } = part;
+        if (previous && intercharacterGap(previous, part)) tokens.push({ from, to: from, item: characterGap(em, previous, part) });
+        if (part.kind === 'inline') {
+            const element = elements[formula++];
+            const pieces = formulaPieces(element, cache);
+            if (pieces) {
+                for (const piece of pieces) {
+                    tokens.push({ from, to, item: { type: 'box', width: piece.width, math: true } });
+                    if (piece.boundary) tokens.push({ from, to, item: mathGap(piece), boundary: piece.boundary });
+                }
+            } else {
+                if (element.getClientRects().length !== 1) return null;
+                const css = element.ownerDocument.defaultView!.getComputedStyle(element);
+                const width = element.getBoundingClientRect().width + (parseFloat(css.marginLeft) || 0) + (parseFloat(css.marginRight) || 0);
+                if (!(width > 0)) return null;
+                tokens.push({ from, to, item: { type: 'box', width, math: true } });
+            }
+            continue;
+        }
         const natural = context.measureText(part.text).width
             + (!('letterSpacing' in context) ? [...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(part.text)].length * letterSpacing : 0)
             + (!('wordSpacing' in context) && part.kind === 'space' ? part.text.length * wordSpacing : 0);
-        tokens.push({ from: part.from, to: part.to, item: part.kind === 'space' && !opening.test(previous?.text || '') && !closing.test(next?.text || '') ? { type: 'glue', width: natural, stretch: Math.max(natural * .65, em * .12), shrink: natural * .4 } : { type: 'box', width: natural } });
+        tokens.push({ from, to, item: textItem(part, natural, em, previous, next) });
     }
     if (tokens.length > 900) return null;
-    const solution = solveParagraph(tokens.map(token => token.item), [width - indent - 1, width - 1]);
-    if (!solution || solution.lines.length < 2) return null;
+    const solution = fitProse(tokens.map(token => token.item), [width - indent - 1, width - 1], 0, em, math.length > 0);
+    if (!solution || solution.lines.length < 2 && !tokens.some(token => needsMathSpacing(token.item))) return null;
     const decorations: Range<Decoration>[] = [];
+    const splits = new Map<number, string[]>();
     let cursor = 0;
     for (let i = 0; i < solution.lines.length; i++) {
         const line = solution.lines[i], end = solution.lines[i + 1]?.from ?? tokens.length;
-        const startPos = tokens[cursor].from, endPos = tokens[end - 1].to;
-        if (endPos > startPos) decorations.push(Decoration.mark({ class: 'an-kp-live-line' }).range(offset + startPos, offset + endPos));
-        let last = line.to - 1; while (last >= line.from && tokens[last].item.type !== 'box') last--;
+        let last = line.to - 1;
+        while (last >= line.from && tokens[last].item.type !== 'box') last--;
         for (; cursor < end; cursor++) {
             const token = tokens[cursor], item = token.item;
-            if (item.type !== 'glue') continue;
+            if (item.type !== 'glue' || token.boundary) continue;
             const gap = cursor < line.from || cursor > last ? 0 : Math.max(0, item.width + line.ratio * (line.ratio < 0 ? item.shrink : item.stretch));
-            if (token.from === token.to) { if (gap) decorations.push(Decoration.widget({ widget: new Gap(gap), side: -1 }).range(offset + token.from)); }
-            else decorations.push(Decoration.mark({ class: 'an-kp-live-gap', attributes: { style: `width:${gap}px` } }).range(offset + token.from, offset + token.to));
+            if (token.from === token.to) {
+                if (gap) decorations.push(Decoration.widget({ widget: new Gap(gap), side: -1 }).range(offset + token.from));
+            } else decorations.push(Decoration.mark({ class: 'an-kp-live-gap', attributes: { style: `width:${gap}px` } }).range(offset + token.from, offset + token.to));
         }
-        if (i < solution.lines.length - 1) decorations.push(Decoration.widget({ widget: new Break(), side: -1 }).range(offset + endPos));
+        if (line.final) continue;
+        const split = tokens[line.to];
+        if (split?.boundary) {
+            const classes = splits.get(split.from) ?? [];
+            classes.push('an-kp-split-' + split.boundary);
+            splits.set(split.from, classes);
+        } else {
+            decorations.push(Decoration.widget({ widget: new Break(), side: -1 }).range(offset + tokens[end - 1].to));
+        }
     }
-    return { from: offset, to: offset + text.length, decorations };
+    decorations.push(Decoration.mark({ class: 'an-kp-live-line', inclusive: true }).range(offset, offset + text.length));
+    for (const span of math) {
+        const classes = splits.get(span.from);
+        // Match both edges of CodeMirror's replacement, including a formula
+        // at the start or end of a paragraph.
+        if (classes) decorations.push(Decoration.mark({ class: classes.join(' '), inclusive: true }).range(offset + span.from, offset + span.to));
+    }
+    return { from: offset, to: offset + text.length, key, decorations };
 }
 
 /** All editable nodes remain owned by CodeMirror; layout never changes document text. */
 export function createLiveParagraphExtension(plugin: AcademicNotes) {
     const enabled = (state: EditorState) => plugin.settings.kpLivePreview && !plugin.previewPaused && !!state.field(editorLivePreviewField, false);
-    // IME composition must never be interrupted by a synchronous transaction.
-    // CodeMirror's own composition handlers may be registered after this plugin's
-    // during editor creation, so any dispatch from these DOM callbacks is deferred
-    // to a macrotask, after the host has committed the composed text.
-    const decorate = (state: EditorState, prose: ReturnType<typeof proseLines>, plans: Plan[], isComposing: boolean) => {
-        const ranges = enabled(state) && !isComposing ? plans.filter(plan => !active(state, plan)).flatMap(plan => plan.decorations) : [];
-        if (!plugin.previewPaused && (enabled(state) || plugin.settings.paragraphIndent) && state.field(editorLivePreviewField, false))
-            for (const line of prose) ranges.push(Decoration.line({ class: 'an-prose-line' + (line.start ? ' an-prose-start' : '') }).range(line.from));
+    const needsProse = (state: EditorState) => !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent) && !!state.field(editorLivePreviewField, false);
+    const inactive = { plans: [], decorations: Decoration.none, prose: [], indent: false };
+    const decorate = (state: EditorState, prose: ReturnType<typeof proseLines>, plans: Plan[]) => {
+        const ranges = enabled(state) ? plans.filter(plan => !active(state, plan)).flatMap(plan => plan.decorations) : [];
+        for (const line of prose) ranges.push(Decoration.line({ class: 'an-prose-line' + (line.start ? ' an-prose-start' : '') }).range(line.from));
         return Decoration.set(ranges, true);
     };
-    const field = StateField.define<{ plans: Plan[]; composing: boolean; decorations: DecorationSet; prose: ReturnType<typeof proseLines> }>({
-        create: state => { const prose = proseLines(state); return { plans: [], composing: false, decorations: decorate(state, prose, [], false), prose }; },
+    const field = StateField.define<{ plans: Plan[]; decorations: DecorationSet; prose: ReturnType<typeof proseLines>; indent: boolean }>({
+        create(state) {
+            if (!needsProse(state)) return inactive;
+            const prose = proseLines(state);
+            return { plans: [], decorations: decorate(state, prose, []), prose, indent: plugin.settings.paragraphIndent };
+        },
         update(value, tr) {
-            let plans = tr.docChanged ? [] : value.plans, isComposing = value.composing;
-            const prose = tr.docChanged ? proseLines(tr.state) : value.prose;
-            for (const effect of tr.effects) { if (effect.is(measured)) plans = effect.value; if (effect.is(composing)) isComposing = effect.value; }
-            return { plans, composing: isComposing, decorations: decorate(tr.state, prose, plans, isComposing), prose };
+            if (!needsProse(tr.state)) return inactive;
+            // Old row widths plus the new first-line padding can temporarily
+            // expand the editor's intrinsic width. Remeasure from native flow.
+            const indent = plugin.settings.paragraphIndent;
+            let plans = value.indent === indent && enabled(tr.state) ? value.plans : [];
+            const prose = tr.docChanged || value === inactive ? proseLines(tr.state) : value.prose;
+            if (tr.docChanged && plans.length) {
+                const starts = new Set(prose.map(row => row.from));
+                const retained: Plan[] = [];
+                for (const plan of plans) {
+                    if (tr.changes.touchesRange(Math.max(0, plan.from - 1), Math.min(tr.startState.doc.length, plan.to + 1))) continue;
+                    const from = tr.changes.mapPos(plan.from);
+                    if (!starts.has(from) || !standalone(tr.state, from)) continue;
+                    const delta = from - plan.from;
+                    retained.push(delta === 0 ? plan : {
+                        ...plan, from, to: plan.to + delta,
+                        decorations: plan.decorations.map(range => range.value.range(range.from + delta, range.to + delta))
+                    });
+                }
+                plans = retained;
+            }
+            for (const effect of tr.effects) if (effect.is(measured)) plans = effect.value;
+            return { plans, decorations: decorate(tr.state, prose, plans), prose, indent };
         },
         provide: field => EditorView.decorations.from(field, value => value.decorations)
     });
     const worker = ViewPlugin.fromClass(class {
         destroyed = false; observer: ResizeObserver; theme: MutationObserver; idle: ReturnType<typeof editorIdleScheduler>;
-        composing = false; compositionPending = false;
+        compositionPending = false;
+        readonly formulas: FormulaCache = new Map();
+        readonly mathChanges: MutationObserver;
+        metricsRevision = 0;
+        readonly skipped = new WeakMap<HTMLElement, string>();
         constructor(readonly view: EditorView) {
             this.idle = editorIdleScheduler(view.dom, () => this.requestLayout(), 90);
             this.observer = new ResizeObserver(() => this.schedule()); this.observer.observe(view.contentDOM);
-            this.theme = new MutationObserver(() => this.schedule());
+            this.theme = new MutationObserver(this.fonts);
+            this.mathChanges = new MutationObserver(records => {
+                for (const record of records) {
+                    const node = record.target as Element;
+                    if (node.closest?.('.math') || [...record.addedNodes].some(n => n.nodeType === 1 && (n as Element).matches('.math,mjx-container'))) {
+                        this.schedule();
+                        break;
+                    }
+                }
+            });
+            this.mathChanges.observe(view.contentDOM, { childList: true, subtree: true });
             const doc = view.dom.ownerDocument;
             this.theme.observe(doc.body, { attributes: true, attributeFilter: ['class', 'style'] });
             this.theme.observe(doc.head, { childList: true, subtree: true, characterData: true, attributes: true });
@@ -131,79 +208,112 @@ export function createLiveParagraphExtension(plugin: AcademicNotes) {
             view.dom.ownerDocument.fonts?.addEventListener('loadingdone', this.fonts);
             this.schedule();
         }
-        start = () => {
-            // No decoration can be present while both optional layouts are off.
-            if (this.destroyed || !this.decorated || this.compositionPending) return;
-            this.compositionPending = true;
-            this.view.dom.ownerDocument.win.setTimeout(() => {
-                if (this.destroyed || !this.compositionPending || this.composing) return;
-                this.composing = true;
-                this.view.dispatch({ effects: composing.of(true) });
-            }, 0);
-        };
+        // The selection already suppresses the active paragraph. Freeze all
+        // other plans in place while the native input method owns the view.
+        start = () => { this.compositionPending = true; };
         end = () => {
-            if (this.destroyed || (!this.compositionPending && !this.composing)) return;
             this.compositionPending = false;
-            this.view.dom.ownerDocument.win.setTimeout(() => {
-                if (this.destroyed || this.compositionPending) return;
-                if (this.composing) { this.composing = false; this.view.dispatch({ effects: composing.of(false) }); }
-                this.schedule();
-            }, 0);
+            this.schedule();
         };
-        get decorated() { return !!this.view.state.field(editorLivePreviewField, false) && !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent); }
-        fonts = () => this.schedule();
+        fonts = () => {
+            this.metricsRevision++;
+            this.formulas.clear();
+            this.schedule();
+        };
         update(update: ViewUpdate) {
-            if (update.docChanged || update.selectionSet || update.viewportChanged || update.transactions.some(tr => tr.effects.some(effect => effect.is(plugin.refreshEffect)))) this.schedule();
+            if (update.docChanged || update.selectionSet || update.viewportChanged ||
+                update.transactions.some(tr => tr.effects.some(effect => effect.is(plugin.refreshEffect) || effect.is(measured)))) this.schedule();
         }
         schedule() {
             this.idle.schedule();
         }
         requestLayout() {
-            if (this.destroyed || this.compositionPending || this.composing || this.view.composing || this.view.compositionStarted) return;
+            if (this.destroyed || this.compositionPending || this.view.composing || this.view.compositionStarted) return;
             // Nothing to decorate: never dispatch a no-op transaction on idle.
-            if (plugin.previewPaused || !this.view.state.field(editorLivePreviewField, false) || !plugin.settings.kpLivePreview && !plugin.settings.paragraphIndent) return;
-            this.view.requestMeasure({ key: this, read: view => ({ doc: view.state.doc, plans: this.measure(view) }), write: result => {
-                // requestMeasure writes run inside a view update. Dispatch only after it finishes,
-                // discard positions if the source changed or an IME composition began meanwhile.
-                queueMicrotask(() => { if (!this.destroyed && this.idle.isIdle() && !this.compositionPending && !this.composing && !this.view.composing && !this.view.compositionStarted && this.view.state.doc === result.doc) this.view.dispatch({ effects: measured.of(result.plans) }); });
-            } });
+            if (!enabled(this.view.state)) return;
+            this.view.requestMeasure({
+                key: this,
+                read: view => this.idle.isIdle() ? { state: view.state, plans: this.measure(view) } : null,
+                write: result => {
+                    if (!result) return;
+                    // CodeMirror is still updating. A new selection, touch or
+                    // composition can invalidate even a just-measured plan.
+                    queueMicrotask(() => {
+                        if (this.destroyed || !this.idle.isIdle() || this.compositionPending ||
+                            this.view.composing || this.view.compositionStarted) return;
+                        if (this.view.state !== result.state) { this.schedule(); return; }
+                        const old = result.state.field(field).plans;
+                        if (old.length === result.plans.length && old.every((plan, i) => plan === result.plans[i])) return;
+                        this.view.dispatch({ effects: measured.of(result.plans) });
+                    });
+                }
+            });
         }
         measure(view: EditorView) {
-            if (this.compositionPending || this.composing || !enabled(view.state) || view.composing || view.compositionStarted || view.state.field(field).composing) return [];
-            const context = view.dom.ownerDocument.win.createEl('canvas').getContext('2d'); if (!context) return [];
+            const state = view.state, previous = state.field(field);
+            if (this.compositionPending || !enabled(state) || view.composing || view.compositionStarted) return [];
+            const context = view.dom.ownerDocument.win.createEl('canvas').getContext('2d');
+            if (!context) return [];
             const plans: Plan[] = [];
-            for (const row of view.contentDOM.querySelectorAll<HTMLElement>('.cm-line')) setParagraphStatus(row, 'unsupported-content');
-            let characters = 0;
-            for (const paragraph of candidates(view.state)) {
-                if (!view.visibleRanges.some(range => range.from <= paragraph.to && range.to >= paragraph.from)) continue;
-                characters += paragraph.text.length; if (characters > 12000) break;
-                const dom = view.domAtPos(paragraph.from + 1).node;
+            const retained = new Map(previous.plans.map(plan => [plan.from, plan]));
+            const deadline = performance.now() + 5;
+            let characters = 0, changed = 0, pending = false;
+            for (const row of previous.prose) {
+                if (row.from > view.viewport.to) break;
+                if (row.from < view.viewport.from) continue;
+                const paragraph = state.doc.lineAt(row.from);
+                if (paragraph.length > 3000 || !standalone(state, row.from)) continue;
+                const dom = view.domAtPos(row.from + 1).node;
                 const element = (dom.nodeType === 1 ? dom as HTMLElement : dom.parentElement)?.closest<HTMLElement>('.cm-line');
-                if (!element) continue;
-                if (active(view.state, paragraph)) { setParagraphStatus(element, 'editing'); continue; }
+                if (!element || element.closest('.callout,.cm-codeblock') || !view.visibleRanges.some(r => r.from <= paragraph.to && r.to >= row.from)) continue;
+                if (active(state, paragraph)) { setParagraphStatus(element, 'editing'); continue; }
+                const text = paragraph.text;
+                const math = text.includes('$') ? scanMath(text, true) : [];
+                if (!eligible(text, math)) { setParagraphStatus(element, 'unsupported-content'); continue; }
+                const elements = math.length ? [...element.querySelectorAll<HTMLElement>('.math')] : [];
+                if (math.length !== elements.length || elements.some(node => !node.querySelector('mjx-container') || node.querySelector('mjx-merror'))) continue;
+                characters += text.length;
+                if (characters > 12000 || plans.length >= 40) break;
                 const style = view.dom.ownerDocument.defaultView!.getComputedStyle(element);
                 const indent = parseFloat(style.textIndent) || 0;
                 if (style.direction !== 'ltr' || style.writingMode !== 'horizontal-tb' || indent < 0 || !style.textIndent.endsWith('px') || style.fontVariantCaps !== 'normal' || style.textAlign === 'center' || style.textAlign === 'right') { setParagraphStatus(element, 'unsupported-style'); continue; }
                 const letterSpacing = parseFloat(style.letterSpacing) || 0, wordSpacing = parseFloat(style.wordSpacing) || 0;
                 if (!Number.isFinite(letterSpacing + wordSpacing) || Math.abs(letterSpacing) > 4 || Math.abs(wordSpacing) > 20) continue;
+                const width = element.getBoundingClientRect().width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+                if (width < 100) { setParagraphStatus(element, 'narrow'); continue; }
+                const key = JSON.stringify([text, width, indent, style.font, style.fontFamily, style.fontSize, style.fontWeight,
+                    letterSpacing, wordSpacing, this.metricsRevision, elements.map(el => el.textContent)]);
+                const old = retained.get(row.from);
+                if (old?.key === key) {
+                    // Some themes change the size of inline widgets after
+                    // shaping. Keep the native wrap until the metrics change.
+                    if (element.querySelector('.an-kp-live-line') && element.scrollWidth > element.clientWidth + 2) {
+                        this.skipped.set(element, key);
+                        setParagraphStatus(element, 'cannot-fit');
+                    } else plans.push(old);
+                    continue;
+                }
+                if (this.skipped.get(element) === key) continue;
+                if (changed > 0 && performance.now() > deadline) { pending = true; continue; }
+                changed++;
                 if ('letterSpacing' in context) context.letterSpacing = letterSpacing + 'px';
                 if ('wordSpacing' in context) context.wordSpacing = wordSpacing + 'px';
                 if (['auto','normal','none'].includes(style.fontKerning)) context.fontKerning = style.fontKerning as CanvasFontKerning;
                 context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-                const width = element.getBoundingClientRect().width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-                if (width < 100) { setParagraphStatus(element, 'narrow'); continue; }
-                const plan = planParagraph(paragraph.text, paragraph.from, width, context, parseFloat(style.fontSize) || 16, indent, letterSpacing, wordSpacing);
+                const plan = planParagraph(text, row.from, width, context, parseFloat(style.fontSize) || 16,
+                    indent, letterSpacing, wordSpacing, math, elements, this.formulas, key);
                 if (plan) plans.push(plan);
+                else this.skipped.set(element, key);
                 setParagraphStatus(element, plan ? 'optimized' : 'cannot-fit');
-                if (plans.length >= 40) break;
             }
+            if (pending) this.schedule();
             return plans;
         }
         destroy() {
-            this.destroyed = true; this.idle.dispose(); this.observer.disconnect(); this.theme.disconnect();
+            this.destroyed = true; this.idle.dispose(); this.observer.disconnect(); this.theme.disconnect(); this.mathChanges.disconnect(); this.formulas.clear();
             this.view.contentDOM.removeEventListener('compositionstart', this.start); this.view.contentDOM.removeEventListener('compositionend', this.end);
             this.view.dom.ownerDocument.fonts?.removeEventListener('loadingdone', this.fonts);
         }
     });
-    return [field, worker, EditorView.editorAttributes.of(view => ({ class: [enabled(view.state) ? 'an-kp-native-justify' : '', !plugin.previewPaused && plugin.settings.paragraphIndent && view.state.field(editorLivePreviewField, false) ? 'an-prose-indent-enabled' : ''].filter(Boolean).join(' ') }))];
+    return [field, worker, mathTheme, EditorView.editorAttributes.of(view => ({ class: [enabled(view.state) ? 'an-kp-native-justify' : '', !plugin.previewPaused && plugin.settings.paragraphIndent && view.state.field(editorLivePreviewField, false) ? 'an-prose-indent-enabled' : ''].filter(Boolean).join(' ') }))];
 }

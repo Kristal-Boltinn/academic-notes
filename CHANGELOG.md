@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.16.0 — 2026-12-12
+
+- Keep a 0.2 em gap between CJK characters and inline math in optimized paragraphs, with or without a typed space. Keep Latin word spaces at their measured width next to math and attach closing punctuation without editing the source.
+- Optimize long inline equations together with their surrounding text in Reading view, inactive Live Preview paragraphs, and desktop PDF export. Use top-level MathJax CHTML break opportunities and prefer text boundaries and relations over binary operators.
+- Handle Chinese punctuation between formulas, keep short formulas together, and limit excessive spacing on math-heavy lines. Match the spacing between adjacent reading paragraphs to a blank editor line when both view options are enabled.
+- Keep the active paragraph native. Reuse unaffected editor plans, cache formula measurements, and defer reflow during touch scrolling, momentum and text composition.
+- Recalculate line breaks when toggling the optional two-em first-line indent. Only the first line gives up space for the indent.
+- Keep numbered references visible after editing a line in Live Preview. Thanks to [dmalyuta](https://github.com/dmalyuta) for [PR #5](https://github.com/Kristal-Boltinn/academic-notes/pull/5).
+
 ## 2.15.7 — 2026-10-31
 
 - Stop dropping full-width/IME punctuation on Windows at startup: composition handlers now defer their state updates instead of dispatching synchronously, and paragraph layout issues no transaction while the optional typography features are off or a composition is active.

@@ -52,6 +52,33 @@ export async function runKpBrowserRegressions() {
         check(inline.querySelector('a') === link && inline.querySelector('strong') === bold && formula.querySelector('svg') === svg && glyph?.id === glyphId, 'Original link, formatting and math glyph nodes must retain identity');
         link.click(); check(clicks === 1 && link.dataset.href === 'chapter#^theorem' && inline.textContent === inlineText, 'Original link listener, metadata and full text must survive layout');
         restoreParagraphs(inline); check(nodesEqual(inline, inlineNodes), 'Inline elements and text nodes must restore in exact source order');
+
+        const sequence = paragraph(host, '', 375);
+        for (let index = 0; index < 10; index++) {
+            const math = document.createElement('span');
+            math.className = 'math math-inline';
+            math.append(renderMath('a_{' + index + '}=b_{' + index + '}', false));
+            sequence.append(math, index === 9 ? '。' : '，');
+        }
+        await finishRenderMath();
+        const sequenceNodes = [...sequence.childNodes];
+        // Size to just over three expressions regardless of the platform font.
+        const firstThree = document.createRange();
+        firstThree.setStartBefore(sequenceNodes[0]);
+        firstThree.setEndAfter(sequenceNodes[5]);
+        sequence.style.whiteSpace = 'nowrap';
+        const sequenceWidth = Math.ceil(firstThree.getBoundingClientRect().width) + 2;
+        sequence.style.whiteSpace = 'normal';
+        sequence.style.width = sequenceWidth + 'px';
+        check(layoutParagraphs(sequence).processed === 1 && linesFit(sequence), 'A comma-separated formula sequence must offer breaks between expressions');
+        const counts = [...sequence.querySelectorAll('.an-kp-line')].map(line => {
+            check(line.firstElementChild?.matches('.math') && line.firstChild === line.firstElementChild,
+                'Each row must begin with a formula, keeping its separator on the same row');
+            return line.querySelectorAll('.math').length;
+        });
+        check(counts.join(',') === '3,3,3,1', 'Each full row must use the available width: ' + counts);
+        restoreParagraphs(sequence);
+        check(nodesEqual(sequence, sequenceNodes), 'Restoration must retain the original formula nodes and separators');
         const updated = paragraph(host, english.repeat(2), 350);
         check(layoutParagraphs(updated).processed === 1, 'Host-update fixture must be optimized');
         updated.querySelector('.an-kp-line')!.append(' Updated by the host.');

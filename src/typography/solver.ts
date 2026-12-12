@@ -1,10 +1,10 @@
 /** Knuth–Plass paragraph optimization using measured boxes, flexible gaps and break penalties. */
 export type KpItem =
-    | { type: 'box'; width: number }
-    | { type: 'glue'; width: number; stretch: number; shrink: number }
+    | { type: 'box'; width: number; math?: boolean }
+    | { type: 'glue'; width: number; stretch: number; shrink: number; breakCost?: number; mathSpace?: boolean }
     | { type: 'penalty'; width: number; cost: number; flagged?: boolean };
 
-export interface KpLine { from: number; to: number; ratio: number; final: boolean }
+export interface KpLine { from: number; to: number; ratio: number; final: boolean; slack?: number }
 export interface KpSolution { lines: KpLine[]; demerits: number }
 
 export const KP_FORCED = -10000;
@@ -37,10 +37,10 @@ interface State {
  * Finds a minimum-demerit set of breaks. An infeasible or expensive paragraph returns null.
  * A two-element width array specifies the first line's width and the remaining lines' width.
  * finalReserve holds space for an end marker; emergencyStretch widens break tolerance.
- * Returned ratios always fill actual visible gaps; non-final lines stay justified.
+ * mathEm allows a bounded gap ratio and reports any unavoidable residual as slack.
  * Breakpoint glue is discarded; a selected penalty contributes its width only to that line.
  */
-export function solveParagraph(items: KpItem[], width: number | number[], finalReserve = 0, emergencyStretch = 0): KpSolution | null {
+export function solveParagraph(items: KpItem[], width: number | number[], finalReserve = 0, emergencyStretch = 0, mathEm = 0): KpSolution | null {
     if (!Array.isArray(items) || !items.length || items.length > MAX_ITEMS) return null;
     const widths = typeof width === 'number' ? [width, width] : width;
     if (!Array.isArray(widths) || widths.length < 1 || widths.length > 2 ||
@@ -48,8 +48,8 @@ export function solveParagraph(items: KpItem[], width: number | number[], finalR
     const firstWidth = widths[0], followingWidth = widths[1] ?? firstWidth;
     const widest = Math.max(firstWidth, followingWidth);
     if (!Number.isFinite(finalReserve) || finalReserve < 0 || finalReserve >= widest) return null;
-    if (!Number.isFinite(emergencyStretch) || emergencyStretch < 0) return null;
-    const sums = [0], stretches = [0], shrinks = [0], boxes = [0], ends = [0];
+    if (!Number.isFinite(emergencyStretch) || emergencyStretch < 0 || !Number.isFinite(mathEm) || mathEm < 0) return null;
+    const sums = [0], stretches = [0], shrinks = [0], boxes = [0], ends = [0], formulaWidths = [0];
     let lastBox = -1;
     for (let index = 0; index < items.length; index++) {
         const item = items[index];
@@ -58,6 +58,7 @@ export function solveParagraph(items: KpItem[], width: number | number[], finalR
             if (item.width > widest + EPSILON) return null;
             lastBox = index;
         } else if (item.type === 'glue') {
+            if (item.breakCost !== undefined && (!Number.isFinite(item.breakCost) || item.breakCost < 0)) return null;
             if (!Number.isFinite(item.stretch) || !Number.isFinite(item.shrink) ||
                 item.stretch < 0 || item.shrink < 0 || item.shrink > item.width) return null;
         } else if (item.type === 'penalty') {
@@ -67,6 +68,7 @@ export function solveParagraph(items: KpItem[], width: number | number[], finalR
         stretches.push(stretches[index] + (item.type === 'glue' ? item.stretch : 0));
         shrinks.push(shrinks[index] + (item.type === 'glue' ? item.shrink : 0));
         boxes.push(boxes[index] + (item.type === 'box' ? 1 : 0));
+        if (mathEm) formulaWidths.push(formulaWidths[index] + (item.type === 'box' && item.math ? item.width : 0));
         ends.push(lastBox + 1);
         if (![sums[index + 1], stretches[index + 1], shrinks[index + 1]].every(Number.isFinite)) return null;
     }
@@ -79,8 +81,8 @@ export function solveParagraph(items: KpItem[], width: number | number[], finalR
     const points: Breakpoint[] = [{ to: first, next: first, naturalEnd: first, cost: 0, extraWidth: 0, flagged: false, forced: false, final: false }];
     for (let index = first; index < items.length; index++) {
         const item = items[index];
-        if (item.type === 'glue' && index < lastBox && items[index - 1]?.type === 'box') {
-            points.push({ to: index, next: nextContent(index + 1), naturalEnd: ends[index], cost: 0, extraWidth: 0, flagged: false, forced: false, final: false });
+        if (item.type === 'glue' && (item.breakCost ?? 0) < KP_FORBIDDEN && index < lastBox && items[index - 1]?.type === 'box') {
+            points.push({ to: index, next: nextContent(index + 1), naturalEnd: ends[index], cost: item.breakCost ?? 0, extraWidth: 0, flagged: !!item.breakCost, forced: false, final: false });
         } else if (item.type === 'penalty' && item.cost < KP_FORBIDDEN && (index < lastBox || item.cost <= KP_FORCED)) {
             const final = index > lastBox;
             points.push({ to: index + 1, next: nextContent(index + 1), naturalEnd: ends[index], cost: item.cost, extraWidth: item.width, flagged: item.flagged === true, forced: item.cost <= KP_FORCED, final });
@@ -111,23 +113,34 @@ export function solveParagraph(items: KpItem[], width: number | number[], finalR
                 const target = (previous.lineCount === 0 ? firstWidth : followingWidth) - (point.final ? finalReserve : 0);
                 if (target <= 0) continue;
                 const difference = target - natural;
-                let ratio = 0;
+                let ratio = 0, slack = 0;
                 if (difference < -EPSILON) {
                     if (shrink <= 0) continue;
                     ratio = difference / shrink;
                 } else if (!point.final && difference > EPSILON) {
-                    // Never accept a short indivisible unit with no gap to justify.
-                    if (visibleStretch <= 0) continue;
-                    ratio = difference / stretch;
+                    // Bound spacing on split equations and rows where math
+                    // occupies most of the column. Use the target width here
+                    // so a short formula alone cannot justify a very short row.
+                    const mathWidth = mathEm > 0 ? formulaWidths[naturalEnd] - formulaWidths[from] : 0;
+                    const sparse = previous.flagged || point.flagged || mathWidth > target / 2 ||
+                        (mathWidth > 0 && visibleStretch <= EPSILON && natural >= target * .7);
+                    if (mathEm > 0 && sparse && difference > visibleStretch * 1.6) {
+                        ratio = visibleStretch > 0 ? 1.6 : 0;
+                        slack = difference - ratio * visibleStretch;
+                    } else {
+                        if (visibleStretch <= 0) continue;
+                        ratio = difference / stretch;
+                    }
                 }
                 if (!Number.isFinite(ratio) || ratio < -1 - EPSILON || ratio > 2.5 + EPSILON) continue;
                 ratio = Math.max(-1, Math.min(2.5, ratio));
                 // Emergency tolerance affects feasibility only. Draw and score the
                 // actual spacing so it cannot become invisible right-edge whitespace.
-                if (!point.final && difference > EPSILON && emergencyStretch) ratio = difference / visibleStretch;
+                if (!point.final && difference > EPSILON && emergencyStretch && !slack) ratio = difference / visibleStretch;
                 const fitness = ratio < -.5 ? 0 : ratio <= .5 ? 1 : ratio <= 1 ? 2 : 3;
                 const badness = 100 * Math.abs(ratio) ** 3;
                 let demerits = (10 + badness) ** 2;
+                if (slack) demerits += 200000 + 100000 * (slack / mathEm) ** 2;
                 if (point.cost >= 0) demerits += point.cost ** 2;
                 else if (!point.forced) demerits -= point.cost ** 2;
                 if (previous.lineCount && Math.abs(previous.fitness - fitness) > 1) demerits += 10000;
@@ -140,7 +153,7 @@ export function solveParagraph(items: KpItem[], width: number | number[], finalR
                 if (!Number.isFinite(score)) continue;
                 if (!best[fitness] || score < best[fitness].score) {
                     best[fitness] = { score, fitness, flagged: point.flagged, lineCount: previous.lineCount + 1,
-                        line: { from, to: point.to, ratio, final: point.final }, previous };
+                        line: { from, to: point.to, ratio, final: point.final, ...(slack ? { slack } : {}) }, previous };
                 }
             }
         }

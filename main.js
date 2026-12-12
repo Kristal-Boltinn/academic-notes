@@ -1,4 +1,4 @@
-/* Academic Notes 2.15.7 | MIT | generated from src/main.ts */
+/* Academic Notes 2.16.0 | MIT | generated from src/main.ts */
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -3177,7 +3177,7 @@ var require_binary = __commonJS({
     var node_buffer = require("buffer");
     var Scalar = require_Scalar();
     var stringifyString = require_stringifyString();
-    var binary = {
+    var binary2 = {
       identify: (value) => value instanceof Uint8Array,
       // Buffer inherits from Uint8Array
       default: false,
@@ -3232,7 +3232,7 @@ var require_binary = __commonJS({
         return stringifyString.stringifyString({ comment, type, value: str }, ctx, onComment, onChompKeep);
       }
     };
-    exports2.binary = binary;
+    exports2.binary = binary2;
   }
 });
 
@@ -3737,7 +3737,7 @@ var require_schema3 = __commonJS({
     var _null = require_null();
     var seq = require_seq();
     var string = require_string();
-    var binary = require_binary();
+    var binary2 = require_binary();
     var bool = require_bool2();
     var float = require_float2();
     var int = require_int2();
@@ -3760,7 +3760,7 @@ var require_schema3 = __commonJS({
       float.floatNaN,
       float.floatExp,
       float.float,
-      binary.binary,
+      binary2.binary,
       merge.merge,
       omap.omap,
       pairs.pairs,
@@ -3786,7 +3786,7 @@ var require_tags = __commonJS({
     var int = require_int();
     var schema = require_schema();
     var schema$1 = require_schema2();
-    var binary = require_binary();
+    var binary2 = require_binary();
     var merge = require_merge();
     var omap = require_omap();
     var pairs = require_pairs();
@@ -3801,7 +3801,7 @@ var require_tags = __commonJS({
       ["yaml-1.1", schema$2.schema]
     ]);
     var tagsByName = {
-      binary: binary.binary,
+      binary: binary2.binary,
       bool: bool.boolTag,
       float: float.float,
       floatExp: float.floatExp,
@@ -3821,7 +3821,7 @@ var require_tags = __commonJS({
       timestamp: timestamp.timestamp
     };
     var coreKnownTags = {
-      "tag:yaml.org,2002:binary": binary.binary,
+      "tag:yaml.org,2002:binary": binary2.binary,
       "tag:yaml.org,2002:merge": merge.merge,
       "tag:yaml.org,2002:omap": omap.omap,
       "tag:yaml.org,2002:pairs": pairs.pairs,
@@ -22742,7 +22742,7 @@ var require_lengths = __commonJS({
       return m.toFixed(3).replace(/\.?0+$/, "") + "em";
     }
     exports2.emRounded = emRounded;
-    function px(m, M, em2) {
+    function px2(m, M, em2) {
       if (M === void 0) {
         M = -exports2.BIGDIMEN;
       }
@@ -22756,7 +22756,7 @@ var require_lengths = __commonJS({
         return "0";
       return m.toFixed(1).replace(/\.0$/, "") + "px";
     }
-    exports2.px = px;
+    exports2.px = px2;
   }
 });
 
@@ -41185,9 +41185,9 @@ var require_svg = __commonJS({
       };
       SVG3.prototype.createRoot = function(wrapper) {
         var _a = wrapper.getOuterBBox(), w = _a.w, h = _a.h, d = _a.d, pwidth = _a.pwidth;
-        var px = wrapper.metrics.em / 1e3;
-        var W = Math.max(w, px);
-        var H = Math.max(h + d, px);
+        var px2 = wrapper.metrics.em / 1e3;
+        var W = Math.max(w, px2);
+        var H = Math.max(h + d, px2);
         var g = this.svg("g", {
           stroke: "currentColor",
           fill: "currentColor",
@@ -59561,7 +59561,7 @@ var require_svgPath = __commonJS({
     var operators_1 = require_operators();
     var cx = 0;
     var cy = 0;
-    var px = 0;
+    var px2 = 0;
     var py = 0;
     var sx = 0;
     var sy = 0;
@@ -59651,7 +59651,7 @@ var require_svgPath = __commonJS({
       return ret;
     };
     var apply3 = function(commands) {
-      cx = cy = px = py = sx = sy = 0;
+      cx = cy = px2 = py = sx = sy = 0;
       var cmds = [];
       for (var i = 0; i < commands.length; i++) {
         var c = commands[i];
@@ -59670,7 +59670,7 @@ var require_svgPath = __commonJS({
       M: function(a) {
         cx = a[0];
         cy = a[1];
-        px = py = null;
+        px2 = py = null;
         sx = cx;
         sy = cy;
         return operators_1.moveTo(cx, cy);
@@ -59678,7 +59678,7 @@ var require_svgPath = __commonJS({
       m: function(a) {
         cx += a[0];
         cy += a[1];
-        px = py = null;
+        px2 = py = null;
         sx = cx;
         sy = cy;
         return operators_1.moveTo(cx, cy);
@@ -59686,44 +59686,44 @@ var require_svgPath = __commonJS({
       C: function(a) {
         cx = a[4];
         cy = a[5];
-        px = a[2];
+        px2 = a[2];
         py = a[3];
         return operators_1.appendBezierCurve(a[0], a[1], a[2], a[3], a[4], a[5]);
       },
       c: function(a) {
         var cmd = operators_1.appendBezierCurve(a[0] + cx, a[1] + cy, a[2] + cx, a[3] + cy, a[4] + cx, a[5] + cy);
-        px = cx + a[2];
+        px2 = cx + a[2];
         py = cy + a[3];
         cx += a[4];
         cy += a[5];
         return cmd;
       },
       S: function(a) {
-        if (px === null || py === null) {
-          px = cx;
+        if (px2 === null || py === null) {
+          px2 = cx;
           py = cy;
         }
-        var cmd = operators_1.appendBezierCurve(cx - (px - cx), cy - (py - cy), a[0], a[1], a[2], a[3]);
-        px = a[0];
+        var cmd = operators_1.appendBezierCurve(cx - (px2 - cx), cy - (py - cy), a[0], a[1], a[2], a[3]);
+        px2 = a[0];
         py = a[1];
         cx = a[2];
         cy = a[3];
         return cmd;
       },
       s: function(a) {
-        if (px === null || py === null) {
-          px = cx;
+        if (px2 === null || py === null) {
+          px2 = cx;
           py = cy;
         }
-        var cmd = operators_1.appendBezierCurve(cx - (px - cx), cy - (py - cy), cx + a[0], cy + a[1], cx + a[2], cy + a[3]);
-        px = cx + a[0];
+        var cmd = operators_1.appendBezierCurve(cx - (px2 - cx), cy - (py - cy), cx + a[0], cy + a[1], cx + a[2], cy + a[3]);
+        px2 = cx + a[0];
         py = cy + a[1];
         cx += a[2];
         cy += a[3];
         return cmd;
       },
       Q: function(a) {
-        px = a[0];
+        px2 = a[0];
         py = a[1];
         cx = a[2];
         cy = a[3];
@@ -59731,36 +59731,36 @@ var require_svgPath = __commonJS({
       },
       q: function(a) {
         var cmd = operators_1.appendQuadraticCurve(a[0] + cx, a[1] + cy, a[2] + cx, a[3] + cy);
-        px = cx + a[0];
+        px2 = cx + a[0];
         py = cy + a[1];
         cx += a[2];
         cy += a[3];
         return cmd;
       },
       T: function(a) {
-        if (px === null || py === null) {
-          px = cx;
+        if (px2 === null || py === null) {
+          px2 = cx;
           py = cy;
         } else {
-          px = cx - (px - cx);
+          px2 = cx - (px2 - cx);
           py = cy - (py - cy);
         }
-        var cmd = operators_1.appendQuadraticCurve(px, py, a[0], a[1]);
-        px = cx - (px - cx);
+        var cmd = operators_1.appendQuadraticCurve(px2, py, a[0], a[1]);
+        px2 = cx - (px2 - cx);
         py = cy - (py - cy);
         cx = a[0];
         cy = a[1];
         return cmd;
       },
       t: function(a) {
-        if (px === null || py === null) {
-          px = cx;
+        if (px2 === null || py === null) {
+          px2 = cx;
           py = cy;
         } else {
-          px = cx - (px - cx);
+          px2 = cx - (px2 - cx);
           py = cy - (py - cy);
         }
-        var cmd = operators_1.appendQuadraticCurve(px, py, cx + a[0], cy + a[1]);
+        var cmd = operators_1.appendQuadraticCurve(px2, py, cx + a[0], cy + a[1]);
         cx += a[0];
         cy += a[1];
         return cmd;
@@ -59782,33 +59782,33 @@ var require_svgPath = __commonJS({
       L: function(a) {
         cx = a[0];
         cy = a[1];
-        px = py = null;
+        px2 = py = null;
         return operators_1.lineTo(cx, cy);
       },
       l: function(a) {
         cx += a[0];
         cy += a[1];
-        px = py = null;
+        px2 = py = null;
         return operators_1.lineTo(cx, cy);
       },
       H: function(a) {
         cx = a[0];
-        px = py = null;
+        px2 = py = null;
         return operators_1.lineTo(cx, cy);
       },
       h: function(a) {
         cx += a[0];
-        px = py = null;
+        px2 = py = null;
         return operators_1.lineTo(cx, cy);
       },
       V: function(a) {
         cy = a[0];
-        px = py = null;
+        px2 = py = null;
         return operators_1.lineTo(cx, cy);
       },
       v: function(a) {
         cy += a[0];
-        px = py = null;
+        px2 = py = null;
         return operators_1.lineTo(cx, cy);
       },
       Z: function() {
@@ -59841,9 +59841,9 @@ var require_svgPath = __commonJS({
       var cosTh = Math.cos(th);
       rx = Math.abs(rx);
       ry = Math.abs(ry);
-      px = cosTh * (ox - x) * 0.5 + sinTh * (oy - y) * 0.5;
+      px2 = cosTh * (ox - x) * 0.5 + sinTh * (oy - y) * 0.5;
       py = cosTh * (oy - y) * 0.5 - sinTh * (ox - x) * 0.5;
-      var pl = px * px / (rx * rx) + py * py / (ry * ry);
+      var pl = px2 * px2 / (rx * rx) + py * py / (ry * ry);
       if (pl > 1) {
         pl = Math.sqrt(pl);
         rx *= pl;
@@ -65036,8 +65036,8 @@ function parseAlgorithm(source, title) {
   if (source.length > 3e4) throw new Error("Algorithm source exceeds 30,000 characters.");
   let nesting = 0;
   for (const token of (source + (title || "")).matchAll(/(?<!\\)[{}]|\\(?:if|for|forall|while|repeat|upon|function|procedure|endif|endfor|endwhile|until|endupon|endfunction|endprocedure)\b/gi)) {
-    const closing2 = token[0] === "}" || /^\\(?:end|until)/i.test(token[0]);
-    nesting = Math.max(0, nesting + (closing2 ? -1 : 1));
+    const closing = token[0] === "}" || /^\\(?:end|until)/i.test(token[0]);
+    nesting = Math.max(0, nesting + (closing ? -1 : 1));
     if (nesting > 80) throw new Error("Algorithm nesting exceeds 80 levels.");
   }
   let lineNumbers;
@@ -65402,7 +65402,7 @@ var ENGLISH = {
   "\u7B97\u6CD5\u8BED\u6CD5\u9519\u8BEF\uFF0C\u5DF2\u505C\u6B62\u5BFC\u51FA\u3002": "Algorithm syntax error; export stopped.",
   "\u6B63\u6587\u9996\u884C\u7F29\u8FDB\u4E24\u4E2A\u6C49\u5B57": "Indent the first line of prose by two characters",
   "\u9605\u8BFB\u3001\u5B9E\u65F6\u9884\u89C8\u53CA\u5BFC\u51FA\u4E2D\u7684\u6587\u5B57\u6BB5\u843D\u9996\u884C\u7F29\u8FDB 2em\uFF1B\u4E0D\u5199\u5165\u7A7A\u683C\uFF0C\u9ED8\u8BA4\u5173\u95ED\u3002\u6807\u9898\u3001\u5217\u8868\u3001\u4EE3\u7801\u3001\u56FE\u6CE8\u548C\u8868\u683C\u4E0D\u7F29\u8FDB\u3002": "Indent prose by 2em in Reading view, Live Preview and exports. No spaces are written to notes; off by default. Headings, lists, code, captions and tables are excluded.",
-  "\u652F\u6301 Proof\u3001Remark\u3001\u5B9A\u7406\u7B49\u73AF\u5883\u53CA\u9996\u884C\u7F29\u8FDB\uFF0C\u4FDD\u7559\u6807\u9898\u3001\u516C\u5F0F\u548C\u8BC1\u660E\u7ED3\u675F\u65B9\u6846\u3002\u5B9E\u65F6\u9884\u89C8\u4E2D\u6B63\u5728\u7F16\u8F91\u7684\u6BB5\u843D\u4F7F\u7528\u539F\u751F\u4E24\u7AEF\u5BF9\u9F50\uFF1B\u672A\u7F16\u8F91\u7684\u53EA\u8BFB\u73AF\u5883\u53EF\u4F7F\u7528 KP\u3002\u5217\u8868\u3001\u56FE\u7247\u3001\u663E\u5F0F\u6362\u884C\u548C\u4E0D\u652F\u6301\u6216\u8FC7\u957F\u7684\u5185\u5BB9\u4F7F\u7528\u6D4F\u89C8\u5668\u6392\u7248\uFF1B\u6682\u4E0D\u81EA\u52A8\u65AD\u8BCD\u3002": "Supports Proof, Remark and theorem prose with first-line indentation, preserving titles, math and QED. Actively edited prose uses native justification; inactive read-only callouts can use KP. Lists, images, explicit breaks and unsupported or oversized content use browser layout. No automatic hyphenation yet.",
+  "\u957F\u884C\u5185\u516C\u5F0F\u53EF\u5728 MathJax \u63D0\u4F9B\u7684\u5173\u7CFB\u7B26\u6216\u8FD0\u7B97\u7B26\u5904\u6362\u884C\u3002\u5206\u5F0F\u3001\u4E0A\u4E0B\u6807\u548C\u77ED\u516C\u5F0F\u4FDD\u6301\u5B8C\u6574\u3002\u4E24\u79CD\u89C6\u56FE\u540C\u65F6\u5F00\u542F\u65F6\uFF0C\u76F8\u90BB\u6B63\u6587\u6BB5\u843D\u4E4B\u95F4\u7559\u4E00\u884C\u3002\u5217\u8868\u3001\u56FE\u7247\u3001\u663E\u5F0F\u6362\u884C\u548C\u8FC7\u957F\u7684\u6BB5\u843D\u7531\u6D4F\u89C8\u5668\u6392\u7248\u3002": "Long inline equations can wrap at MathJax relation or operator breaks. Fractions, scripts and short formulas stay together. Enabling both views adds one line of space between adjacent prose paragraphs. Lists, images, explicit breaks and oversized paragraphs use native wrapping.",
   "\u8BCA\u65AD\u8DEF\u5F84\u88AB\u6587\u4EF6\u5939\u5360\u7528\u3002": "The diagnostic path is occupied by a folder.",
   "\u8BCA\u65AD\u6587\u4EF6\u5199\u5165\u540E\u6821\u9A8C\u5931\u8D25\u3002": "Diagnostic file verification failed after writing.",
   "\u67E5\u770B\u8BB0\u5F55": "View recording",
@@ -65421,7 +65421,7 @@ var ENGLISH = {
   "\u505C\u6B62\u5E76\u4FDD\u5B58": "Stop and save",
   "\u6BB5\u843D\u6392\u7248\uFF08Beta\uFF09": "Paragraph typography (Beta)",
   "\u5B9E\u65F6\u9884\u89C8\u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C": "Use Knuth\u2013Plass line breaking in Live Preview",
-  "\u4F18\u5316\u672A\u7F16\u8F91\u7684\u5355\u884C\u666E\u901A\u6BB5\u843D\u548C\u53EA\u8BFB\u6570\u5B66\u73AF\u5883\u6B63\u6587\uFF1B\u73AF\u5883\u5185\u652F\u6301\u516C\u5F0F\u548C\u94FE\u63A5\u3002\u5149\u6807\u6216\u9009\u533A\u8FDB\u5165\u65F6\u6062\u590D\u539F\u751F\u6392\u7248\uFF0C\u7F16\u8F91\u6807\u9898\u65F6\u4FDD\u6301\u539F\u751F\u3002\u9ED8\u8BA4\u5173\u95ED\u3002": "Optimize inactive single-line plain paragraphs and read-only mathematical callout prose, including inline math and links in callouts. Restore native layout on caret or selection entry; retain native title editing. Off by default.",
+  "\u4F18\u5316\u672A\u7F16\u8F91\u7684\u5355\u884C\u6B63\u6587\u53CA\u5176\u4E2D\u7684\u884C\u5185\u516C\u5F0F\uFF0C\u4E5F\u9002\u7528\u4E8E\u53EA\u8BFB\u6570\u5B66\u73AF\u5883\u3002\u5149\u6807\u6216\u9009\u533A\u8FDB\u5165\u6BB5\u843D\u65F6\u6062\u590D\u539F\u751F\u65AD\u884C\uFF0C\u89E6\u6478\u6EDA\u52A8\u505C\u6B62\u540E\u518D\u6392\u7248\u3002\u9ED8\u8BA4\u5173\u95ED\u3002": "Optimize inactive single-line paragraphs with inline math and read-only math callouts. Editing or selecting a paragraph restores native wrapping. Reflow waits for touch scrolling to settle. Off by default.",
   "\u9605\u8BFB\u89C6\u56FE\u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C": "Use Knuth\u2013Plass line breaking in Reading view",
   "\u6574\u6BB5\u4F18\u5316\u6B63\u6587\u53CA\u6570\u5B66\u73AF\u5883\u7684\u65AD\u884C\u548C\u95F4\u8DDD\uFF1B\u7A97\u53E3\u5BBD\u5EA6\u53D8\u5316\u540E\u91CD\u65B0\u6392\u7248\u3002\u9ED8\u8BA4\u5173\u95ED\uFF0C\u5B9E\u65F6\u9884\u89C8\u4E0E\u6E90\u7801\u4E0D\u53D7\u5F71\u54CD\u3002": "Optimize line breaks and spacing across prose and mathematical callouts; reflow after width changes. Off by default. Live Preview and source editing are unaffected.",
   "PDF \u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C": "Use Knuth\u2013Plass line breaking in PDF",
@@ -66176,13 +66176,13 @@ function parse(path, source, cache = {}, opts = {}) {
     const locations = anchors.get(m[1]) || [];
     locations.push(ln);
     anchors.set(m[1], locations);
-    const standalone = /^\^[\w-]+\s*$/.test(q.body.trim());
+    const standalone2 = /^\^[\w-]+\s*$/.test(q.body.trim());
     let rec;
-    if (standalone) {
-      const candidates2 = records.filter((r) => r.endLine < ln && r.depth <= q.depth && lines.slice(r.endLine + 1, ln).every((x) => !quote(x).body.trim()));
-      candidates2.push(...callouts.filter((r) => r.depth === q.depth + 1 && r.endLine < ln && lines.slice(r.endLine + 1, ln).every((x) => !quote(x).body.trim())));
-      candidates2.sort((a, b) => b.endLine - a.endLine || a.depth - b.depth || (a.kind === "theorem" ? -1 : 1));
-      rec = candidates2[0];
+    if (standalone2) {
+      const candidates = records.filter((r) => r.endLine < ln && r.depth <= q.depth && lines.slice(r.endLine + 1, ln).every((x) => !quote(x).body.trim()));
+      candidates.push(...callouts.filter((r) => r.depth === q.depth + 1 && r.endLine < ln && lines.slice(r.endLine + 1, ln).every((x) => !quote(x).body.trim())));
+      candidates.sort((a, b) => b.endLine - a.endLine || a.depth - b.depth || (a.kind === "theorem" ? -1 : 1));
+      rec = candidates[0];
       if (!rec)
         rec = callouts.filter((r) => r.line < ln && r.endLine >= ln && r.depth === q.depth).sort((a, b) => b.line - a.line)[0];
       if (!rec)
@@ -68322,8 +68322,8 @@ function prepare(root, options = {}) {
         continue;
       const here = norm(ch.dataset.path || ""), hash = raw.indexOf("#");
       const file = hash < 0 ? raw : raw.slice(0, hash), sub = hash < 0 ? "" : raw.slice(hash + 1);
-      const candidates2 = a.dataset.phbCanonical === "true" ? [norm(file)] : file ? [norm(file), norm(here.split("/").slice(0, -1).join("/") + "/" + file)] : [here];
-      let target = candidates2.find((p) => maps.has(p));
+      const candidates = a.dataset.phbCanonical === "true" ? [norm(file)] : file ? [norm(file), norm(here.split("/").slice(0, -1).join("/") + "/" + file)] : [here];
+      let target = candidates.find((p) => maps.has(p));
       if (!target && file && a.dataset.phbCanonical !== "true") {
         const base = norm(file).split("/").pop(), choices = [...maps.keys()].filter((p) => p.split("/").pop() === base);
         if (choices.length === 1)
@@ -68425,15 +68425,15 @@ var MAX_ITEMS = 1200;
 var MAX_CANDIDATES = 650;
 var MAX_OPERATIONS = 2e5;
 var EPSILON = 1e-7;
-function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0) {
+function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0, mathEm = 0) {
   if (!Array.isArray(items) || !items.length || items.length > MAX_ITEMS) return null;
   const widths = typeof width === "number" ? [width, width] : width;
   if (!Array.isArray(widths) || widths.length < 1 || widths.length > 2 || [...widths].some((value) => !Number.isFinite(value) || value <= 0)) return null;
   const firstWidth = widths[0], followingWidth = widths[1] ?? firstWidth;
   const widest = Math.max(firstWidth, followingWidth);
   if (!Number.isFinite(finalReserve) || finalReserve < 0 || finalReserve >= widest) return null;
-  if (!Number.isFinite(emergencyStretch) || emergencyStretch < 0) return null;
-  const sums = [0], stretches = [0], shrinks = [0], boxes = [0], ends = [0];
+  if (!Number.isFinite(emergencyStretch) || emergencyStretch < 0 || !Number.isFinite(mathEm) || mathEm < 0) return null;
+  const sums = [0], stretches = [0], shrinks = [0], boxes = [0], ends = [0], formulaWidths = [0];
   let lastBox = -1;
   for (let index = 0; index < items.length; index++) {
     const item = items[index];
@@ -68442,6 +68442,7 @@ function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0) {
       if (item.width > widest + EPSILON) return null;
       lastBox = index;
     } else if (item.type === "glue") {
+      if (item.breakCost !== void 0 && (!Number.isFinite(item.breakCost) || item.breakCost < 0)) return null;
       if (!Number.isFinite(item.stretch) || !Number.isFinite(item.shrink) || item.stretch < 0 || item.shrink < 0 || item.shrink > item.width) return null;
     } else if (item.type === "penalty") {
       if (!Number.isFinite(item.cost) || item.flagged !== void 0 && typeof item.flagged !== "boolean") return null;
@@ -68450,6 +68451,7 @@ function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0) {
     stretches.push(stretches[index] + (item.type === "glue" ? item.stretch : 0));
     shrinks.push(shrinks[index] + (item.type === "glue" ? item.shrink : 0));
     boxes.push(boxes[index] + (item.type === "box" ? 1 : 0));
+    if (mathEm) formulaWidths.push(formulaWidths[index] + (item.type === "box" && item.math ? item.width : 0));
     ends.push(lastBox + 1);
     if (![sums[index + 1], stretches[index + 1], shrinks[index + 1]].every(Number.isFinite)) return null;
   }
@@ -68462,8 +68464,8 @@ function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0) {
   const points = [{ to: first, next: first, naturalEnd: first, cost: 0, extraWidth: 0, flagged: false, forced: false, final: false }];
   for (let index = first; index < items.length; index++) {
     const item = items[index];
-    if (item.type === "glue" && index < lastBox && items[index - 1]?.type === "box") {
-      points.push({ to: index, next: nextContent(index + 1), naturalEnd: ends[index], cost: 0, extraWidth: 0, flagged: false, forced: false, final: false });
+    if (item.type === "glue" && (item.breakCost ?? 0) < KP_FORBIDDEN && index < lastBox && items[index - 1]?.type === "box") {
+      points.push({ to: index, next: nextContent(index + 1), naturalEnd: ends[index], cost: item.breakCost ?? 0, extraWidth: 0, flagged: !!item.breakCost, forced: false, final: false });
     } else if (item.type === "penalty" && item.cost < KP_FORBIDDEN && (index < lastBox || item.cost <= KP_FORCED)) {
       const final = index > lastBox;
       points.push({ to: index + 1, next: nextContent(index + 1), naturalEnd: ends[index], cost: item.cost, extraWidth: item.width, flagged: item.flagged === true, forced: item.cost <= KP_FORCED, final });
@@ -68493,20 +68495,28 @@ function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0) {
         const target = (previous.lineCount === 0 ? firstWidth : followingWidth) - (point.final ? finalReserve : 0);
         if (target <= 0) continue;
         const difference = target - natural2;
-        let ratio = 0;
+        let ratio = 0, slack = 0;
         if (difference < -EPSILON) {
           if (shrink <= 0) continue;
           ratio = difference / shrink;
         } else if (!point.final && difference > EPSILON) {
-          if (visibleStretch <= 0) continue;
-          ratio = difference / stretch;
+          const mathWidth = mathEm > 0 ? formulaWidths[naturalEnd] - formulaWidths[from] : 0;
+          const sparse = previous.flagged || point.flagged || mathWidth > target / 2 || mathWidth > 0 && visibleStretch <= EPSILON && natural2 >= target * 0.7;
+          if (mathEm > 0 && sparse && difference > visibleStretch * 1.6) {
+            ratio = visibleStretch > 0 ? 1.6 : 0;
+            slack = difference - ratio * visibleStretch;
+          } else {
+            if (visibleStretch <= 0) continue;
+            ratio = difference / stretch;
+          }
         }
         if (!Number.isFinite(ratio) || ratio < -1 - EPSILON || ratio > 2.5 + EPSILON) continue;
         ratio = Math.max(-1, Math.min(2.5, ratio));
-        if (!point.final && difference > EPSILON && emergencyStretch) ratio = difference / visibleStretch;
+        if (!point.final && difference > EPSILON && emergencyStretch && !slack) ratio = difference / visibleStretch;
         const fitness = ratio < -0.5 ? 0 : ratio <= 0.5 ? 1 : ratio <= 1 ? 2 : 3;
         const badness = 100 * Math.abs(ratio) ** 3;
         let demerits = (10 + badness) ** 2;
+        if (slack) demerits += 2e5 + 1e5 * (slack / mathEm) ** 2;
         if (point.cost >= 0) demerits += point.cost ** 2;
         else if (!point.forced) demerits -= point.cost ** 2;
         if (previous.lineCount && Math.abs(previous.fitness - fitness) > 1) demerits += 1e4;
@@ -68522,7 +68532,7 @@ function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0) {
             fitness,
             flagged: point.flagged,
             lineCount: previous.lineCount + 1,
-            line: { from, to: point.to, ratio, final: point.final },
+            line: { from, to: point.to, ratio, final: point.final, ...slack ? { slack } : {} },
             previous
           };
         }
@@ -68541,6 +68551,246 @@ function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0) {
   for (let node = winner; node?.line; node = node.previous) lines.push(node.line);
   lines.reverse();
   return { lines, demerits: winner.score };
+}
+
+// src/typography/inline.ts
+var CJK = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+var OPENING = /^[([{（［｛〈《「『【〔〖〘〚‘“]$/u;
+var CLOSING = /^[)\]}）］｝〉》」』】〕〗〙〛、。，．！？：；,.!?:;’”…ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ]$/u;
+var NONBREAKING = /[\u00a0\u202f\u2060\ufeff]/u;
+var CJK_PUNCTUATION = /^[、。，．！？：；（）［］｛｝〈〉《》「」『』【】〔〕〖〗〘〙〚〛]$/u;
+var segmenter;
+function textParts(value, offset = 0) {
+  segmenter ??= new Intl.Segmenter(void 0, { granularity: "grapheme" });
+  const units = [];
+  for (const part of segmenter.segment(value)) {
+    const text = part.segment;
+    const kind = /^[\t\r\n ]+$/u.test(text) ? "space" : CJK.test(text) ? "cjk" : OPENING.test(text) || CLOSING.test(text) ? "punct" : "word";
+    const previous = units.at(-1);
+    const start = offset + part.index;
+    if (previous && (kind === "word" || kind === "space") && previous.kind === kind) {
+      previous.text += text;
+      previous.end = start + text.length;
+    } else units.push({ start, end: start + text.length, text, kind });
+  }
+  return units;
+}
+function legalBoundary(left, right) {
+  if (!left || !right) return true;
+  const tail = left.math ? "" : left.text.slice(-1), head = right.math ? "" : right.text[0] || "";
+  return !OPENING.test(tail) && !CLOSING.test(head) && !NONBREAKING.test(tail) && !NONBREAKING.test(head);
+}
+function intercharacterGap(left, right) {
+  if (left.kind === "space" || right.kind === "space") return false;
+  return (left.kind === "cjk" || right.kind === "cjk" || left.kind === "punct" && CJK_PUNCTUATION.test(left.text) || right.kind === "punct" && CJK_PUNCTUATION.test(right.text) || left.kind === "punct" && /[,;]/.test(left.text) && right.kind === "inline") && legalBoundary(left, right);
+}
+function formulaSpace(left, right, em, natural2) {
+  if (!left.math && !right.math) return;
+  const other = left.math ? right : left;
+  if (!legalBoundary(left, right)) {
+    if (other.kind !== "punct") return;
+    return { type: "glue", width: 0, stretch: 0, shrink: 0, mathSpace: true, breakCost: KP_FORBIDDEN };
+  }
+  let width;
+  if (other.kind === "cjk") width = em * 0.2;
+  else if (other.kind === "punct" && CJK_PUNCTUATION.test(other.text)) {
+    width = /^[、。，．！？：；]$/u.test(other.text) ? 0 : em * 0.1;
+  } else if (other.kind === "word" || other.math) width = natural2;
+  else return;
+  return { type: "glue", width, stretch: 0, shrink: 0, mathSpace: true };
+}
+function textItem(part, width, em, previous, next) {
+  if (part.kind === "space") {
+    if (previous && next && !part.text.includes("	")) {
+      const gap = formulaSpace(previous, next, em, width);
+      if (gap) return gap;
+    }
+    if (legalBoundary(previous, next)) return { type: "glue", width, stretch: Math.max(width * 0.65, em * 0.12), shrink: width * 0.4 };
+  }
+  return { type: "box", width };
+}
+function characterGap(em, left, right) {
+  return formulaSpace(left, right, em, 0) ?? { type: "glue", width: 0, stretch: em * 0.12, shrink: 0 };
+}
+function needsMathSpacing(item) {
+  return item.type === "glue" && item.mathSpace;
+}
+function fitProse(items, widths, reserve, em, math) {
+  const result = solveParagraph(items, widths, reserve, 0, math ? em : 0);
+  if (result || !(math || reserve > 0 || Array.isArray(widths))) return result;
+  return solveParagraph(items, widths, reserve, em * 2, math ? em : 0);
+}
+var MAX_MATH_BREAKS = 48;
+var relation = /^[=≠≡≈≃≅∼<>≤≥≪≫∈∉∋⊂⊃⊆⊇⊊⊋⊥∥→←↔⇒⇐⇔↦∝≔]$/u;
+var binary = /^[+−\-±∓×÷⋅·∪∩⊕⊗∧∨]$/u;
+var px = (value) => parseFloat(value) || 0;
+function formulaPieces(node, cache) {
+  const container = node.matches("mjx-container") ? node : node.querySelector(":scope > mjx-container");
+  if (!container || container.matches('[display="true"]')) return null;
+  const math = container.querySelector(":scope > mjx-math");
+  if (!math || math.children.length < 3 || math.children.length > 256 || !math.querySelector(":scope > mjx-break") || math.querySelector("a,mjx-merror,br") || container.children.length !== 1 || node !== container && node.children.length !== 1) return null;
+  const win = node.ownerDocument.defaultView;
+  const style = win.getComputedStyle(math), outer = win.getComputedStyle(node);
+  const tex = math.getAttribute("data-latex");
+  const key2 = tex && tex.length < 1024 ? JSON.stringify([
+    tex,
+    math.childElementCount,
+    math.className,
+    style.font,
+    style.fontSize,
+    style.fontFamily,
+    style.letterSpacing,
+    style.wordSpacing,
+    outer.font,
+    outer.fontSize,
+    outer.marginLeft,
+    outer.marginRight,
+    container.className,
+    container.getAttribute("style"),
+    math.getAttribute("style"),
+    math.textContent
+  ]) : "";
+  const cached = key2 && cache.get(key2);
+  if (cached) return cached;
+  const pieces = [];
+  let width = px(outer.marginLeft), boundary = 0;
+  const em = px(style.fontSize);
+  for (const child of math.children) {
+    if (child.matches("mjx-break")) {
+      if (++boundary > MAX_MATH_BREAKS) return null;
+      const next = child.nextElementSibling;
+      const sign = next?.matches("mjx-mo") ? next.textContent?.trim() || "" : "";
+      const cost = relation.test(sign) ? 65 : binary.test(sign) ? 145 : 0;
+      const size = child.getAttribute("size");
+      const gap = size === "3" ? em * 4 / 18 : size === "4" ? em * 5 / 18 : child.getBoundingClientRect().width;
+      if (width > 0 && cost) {
+        pieces.push({ width, gap, cost, boundary });
+        width = 0;
+      } else width += gap;
+    } else {
+      const css2 = win.getComputedStyle(child);
+      const box = child.getBoundingClientRect();
+      if (!Number.isFinite(box.width) || child.getClientRects().length !== 1) return null;
+      width += box.width + px(css2.marginLeft) + px(css2.marginRight);
+    }
+  }
+  width += px(outer.marginRight);
+  if (!pieces.length || !(width > 0)) return null;
+  pieces.push({ width, gap: 0, cost: 0, boundary: 0 });
+  const total = pieces.reduce((sum, piece) => sum + piece.width + piece.gap, 0);
+  if (total <= em * 5) pieces.splice(0, pieces.length, { width: total, gap: 0, cost: 0, boundary: 0 });
+  if (key2 && node.ownerDocument.fonts.status === "loaded") {
+    if (cache.size >= 192) {
+      const oldest = cache.keys().next();
+      if (!oldest.done) cache.delete(oldest.value);
+    }
+    cache.set(key2, pieces);
+  }
+  return pieces;
+}
+function mathGap(piece) {
+  return { type: "glue", width: piece.gap, stretch: 0, shrink: 0, breakCost: piece.cost };
+}
+
+// src/typography/fragments.ts
+function splitFormula(first, boundaries) {
+  const math = first.querySelector("mjx-math");
+  const breaks = [...math.querySelectorAll(":scope > mjx-break")];
+  if (boundaries.some((n, i) => !breaks[n - 1] || i > 0 && n <= boundaries[i - 1])) {
+    throw new Error("MathJax break changed during layout");
+  }
+  const result = [first];
+  for (let index = boundaries.length - 1; index >= 0; index--) {
+    const start = breaks[boundaries[index] - 1];
+    let part = math.cloneNode(false);
+    part.removeAttribute("id");
+    const body = part;
+    for (let ancestor = math.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      const shell = ancestor.cloneNode(false);
+      shell.removeAttribute("id");
+      shell.appendChild(part);
+      part = shell;
+      if (ancestor === first) break;
+    }
+    part.classList.add("an-kp-continuation");
+    while (math.lastChild && math.lastChild !== start) body.prepend(math.lastChild);
+    body.prepend(start);
+    result[index + 1] = part;
+  }
+  return result;
+}
+function joinFormulas(p) {
+  const parts = p.querySelectorAll(".an-kp-line .an-kp-continuation");
+  if (!parts.length) return;
+  let previous = null;
+  for (const math of p.querySelectorAll(".an-kp-line mjx-container > mjx-math")) {
+    const shell = math.closest(".an-kp-continuation");
+    if (shell && previous) {
+      previous.append(...math.childNodes);
+      shell.remove();
+    } else previous = math;
+  }
+}
+
+// src/typography/reading-queue.ts
+var queues = /* @__PURE__ */ new WeakMap();
+function readingQueue(doc) {
+  const existing = queues.get(doc);
+  if (existing) return existing;
+  const win = doc.defaultView;
+  const pending2 = /* @__PURE__ */ new Set();
+  const subscribers = /* @__PURE__ */ new Set();
+  const cache = /* @__PURE__ */ new Map();
+  let frame;
+  const drain = () => {
+    frame = void 0;
+    if (!idle.isIdle()) return;
+    const until = performance.now() + 5;
+    for (const job of pending2) {
+      pending2.delete(job);
+      job();
+      if (performance.now() >= until) break;
+    }
+    if (pending2.size) frame = win.requestAnimationFrame(drain);
+  };
+  const idle = editorIdleScheduler(doc.body, () => {
+    if (pending2.size && frame === void 0) drain();
+  }, 65);
+  const invalidate = () => {
+    cache.clear();
+    for (const refresh of subscribers) refresh();
+  };
+  const theme = new MutationObserver(invalidate);
+  theme.observe(doc.body, { attributes: true, attributeFilter: ["class", "style"] });
+  theme.observe(doc.head, { childList: true, characterData: true, subtree: true });
+  doc.fonts.addEventListener("loadingdone", invalidate);
+  const loaded = (event) => {
+    if (event.target?.tagName === "LINK") invalidate();
+  };
+  doc.addEventListener("load", loaded, true);
+  const queue = {
+    cache,
+    add(job) {
+      if (!pending2.size && frame === void 0) idle.schedule();
+      pending2.add(job);
+    },
+    subscribe(refresh) {
+      subscribers.add(refresh);
+    },
+    remove(job, refresh) {
+      pending2.delete(job);
+      subscribers.delete(refresh);
+      if (subscribers.size) return;
+      idle.dispose();
+      if (frame !== void 0) win.cancelAnimationFrame(frame);
+      theme.disconnect();
+      doc.fonts.removeEventListener("loadingdone", invalidate);
+      doc.removeEventListener("load", loaded, true);
+      queues.delete(doc);
+    }
+  };
+  queues.set(doc, queue);
+  return queue;
 }
 
 // src/typography/status.ts
@@ -68874,10 +69124,6 @@ function editableContext(root, readonlyCallout) {
   if (!root.closest(EDITOR)) return root.isContentEditable;
   return !readonlyCallout || !readonlyCallout.contains(root) || !readonlyCallout.closest('[contenteditable="false"]') || readonlyCallout.isContentEditable || !!readonlyCallout.querySelector(':scope > .callout-content :is([contenteditable="true"],[contenteditable="plaintext-only"],input,textarea)') || root.isContentEditable;
 }
-var CJK = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
-var OPENING = /^[([{（［｛〈《「『【〔〖〘〚‘“]$/u;
-var CLOSING = /^[)\]}）］｝〉》」』】〕〗〙〛、。，．！？：；,.!?:;’”…ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ]$/u;
-var NONBREAKING = /[\u00a0\u202f\u2060\ufeff]/u;
 function paragraphs(root) {
   return [...root.matches("p") ? [root] : [], ...root.querySelectorAll("p")];
 }
@@ -68896,6 +69142,7 @@ function isOwned(p, state) {
   return p.textContent === state.text && p.childNodes.length === state.lines.length && state.lines.every((line, index) => p.childNodes[index] === line);
 }
 function unwrapLines(p) {
+  joinFormulas(p);
   const content = [];
   for (const line of [...p.children]) for (const node of [...line.childNodes]) {
     if (node.nodeType === 1 && node.matches("span.an-kp-space")) content.push(...node.childNodes);
@@ -68909,8 +69156,10 @@ function restore(p, owner) {
   if (state) {
     if (owner && state.owner !== owner) return;
     setParagraphStatus(p, "native");
-    if (isOwned(p, state)) p.replaceChildren(...state.nodes);
-    else if (p.childNodes.length === state.lines.length && state.lines.every((line, index) => p.childNodes[index] === line)) unwrapLines(p);
+    if (isOwned(p, state)) {
+      joinFormulas(p);
+      p.replaceChildren(...state.nodes);
+    } else if (p.childNodes.length === state.lines.length && state.lines.every((line, index) => p.childNodes[index] === line)) unwrapLines(p);
     if (state.marker === null) p.removeAttribute("data-an-kp");
     else p.setAttribute("data-an-kp", state.marker);
     if (!state.hadClass) p.classList.remove("an-kp-paragraph");
@@ -68951,26 +69200,6 @@ function ineligible(p, readonlyCallout) {
   }
   return null;
 }
-function textUnits(node) {
-  const Segmenter = Intl.Segmenter;
-  if (!Segmenter) return null;
-  const parts = [...new Segmenter(void 0, { granularity: "grapheme" }).segment(node.data)];
-  const units = [];
-  for (const part of parts) {
-    const text = part.segment, kind = /^[\t\r\n ]+$/u.test(text) ? "space" : CJK.test(text) ? "cjk" : OPENING.test(text) || CLOSING.test(text) ? "punct" : "word";
-    const previous = units.at(-1);
-    if (previous && (kind === "word" || kind === "space") && previous.kind === kind) {
-      previous.text += text;
-      previous.end = part.index + text.length;
-    } else units.push({ node, start: part.index, end: part.index + text.length, text, kind });
-  }
-  return units;
-}
-function legalBoundary(left, right) {
-  if (!left || !right) return true;
-  const tail = Array.from(left.text).at(-1) || "", head = Array.from(right.text)[0] || "";
-  return !OPENING.test(tail) && !CLOSING.test(head) && !NONBREAKING.test(tail) && !NONBREAKING.test(head);
-}
 function contentWidth(p) {
   const style = p.ownerDocument.defaultView.getComputedStyle(p);
   return p.getBoundingClientRect().width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) - (parseFloat(style.borderLeftWidth) || 0) - (parseFloat(style.borderRightWidth) || 0);
@@ -69000,7 +69229,7 @@ function endReserve(p) {
     probe.remove();
   }
 }
-function measure(p, units) {
+function measure(p, units, cache) {
   const style = p.ownerDocument.defaultView.getComputedStyle(p), em = parseFloat(style.fontSize) || 16;
   const before = p.getAttribute("class");
   const range = p.ownerDocument.createRange(), tokens = [];
@@ -69009,19 +69238,26 @@ function measure(p, units) {
     if (p.ownerDocument.defaultView.getComputedStyle(p).whiteSpace !== "nowrap") return null;
     for (let index = 0; index < units.length; index++) {
       const unit = units[index], previous = units[index - 1], next = units[index + 1];
-      if (previous && previous.kind !== "space" && unit.kind !== "space" && (previous.kind === "cjk" || unit.kind === "cjk") && legalBoundary(previous, unit)) tokens.push({ item: { type: "glue", width: 0, stretch: em * 0.12, shrink: 0 } });
-      if (unit.start !== void 0) {
+      if (previous && intercharacterGap(previous, unit)) tokens.push({ item: characterGap(em, previous, unit) });
+      if (unit.kind === "inline") {
+        const element = unit.node;
+        const pieces = unit.math && formulaPieces(element, cache);
+        if (pieces) {
+          for (const piece of pieces) {
+            tokens.push({ item: { type: "box", width: piece.width, math: true }, unit });
+            if (piece.boundary) tokens.push({ item: mathGap(piece), boundary: piece.boundary });
+          }
+        } else {
+          const css2 = p.ownerDocument.defaultView.getComputedStyle(element);
+          const width = element.getBoundingClientRect().width + (parseFloat(css2.marginLeft) || 0) + (parseFloat(css2.marginRight) || 0);
+          tokens.push({ item: { type: "box", width, math: unit.math }, unit });
+        }
+      } else {
         range.setStart(unit.node, unit.start);
         range.setEnd(unit.node, unit.end);
-      } else range.selectNode(unit.node);
-      let width = range.getBoundingClientRect().width;
-      if (unit.kind === "inline") {
-        const inline = p.ownerDocument.defaultView.getComputedStyle(unit.node);
-        width = unit.node.getBoundingClientRect().width + (parseFloat(inline.marginLeft) || 0) + (parseFloat(inline.marginRight) || 0);
+        const width = range.getBoundingClientRect().width;
+        tokens.push({ item: textItem(unit, width, em, previous, next), unit });
       }
-      if (!Number.isFinite(width) || width < 0) return null;
-      const item = unit.kind === "space" && legalBoundary(previous, next) ? { type: "glue", width, stretch: Math.max(width * 0.65, em * 0.12), shrink: width * 0.4 } : { type: "box", width };
-      tokens.push({ item, unit });
       if (tokens.length > MAX_ITEMS2) return null;
     }
     return tokens;
@@ -69046,10 +69282,10 @@ function alignRenderedLine(line, gaps) {
     const residual = box.right - right2;
     if (Math.abs(residual) <= 0.5) return true;
     if (!Number.isFinite(residual) || Math.abs(residual) > box.width * 0.15) return false;
-    const eligible = gaps.filter((gap) => residual > 0 ? gap.stretch > 0 : parseFloat(gap.node.style.width) > 0);
-    const weight = eligible.reduce((sum, gap) => sum + (residual > 0 ? gap.stretch : parseFloat(gap.node.style.width)), 0);
+    const eligible2 = gaps.filter((gap) => residual > 0 ? gap.stretch > 0 : parseFloat(gap.node.style.width) > 0);
+    const weight = eligible2.reduce((sum, gap) => sum + (residual > 0 ? gap.stretch : parseFloat(gap.node.style.width)), 0);
     if (!weight || residual < -weight) return false;
-    for (const gap of eligible) {
+    for (const gap of eligible2) {
       const width = parseFloat(gap.node.style.width), share = residual > 0 ? gap.stretch : width;
       gap.node.style.width = Math.max(0, width + residual * share / weight) + "px";
     }
@@ -69063,14 +69299,27 @@ function apply2(p, tokens, width, owner) {
   if (widths === null || indent >= (Array.isArray(widths) ? widths[0] : widths) - 40) return "fallback";
   if (indent) widths = [(Array.isArray(widths) ? widths[0] : widths) - indent, width];
   const items = tokens.map((token) => token.item);
-  const solution = solveParagraph(items, widths, reserve) || (reserve > 0 || Array.isArray(widths) || tokens.some((token) => token.unit?.kind === "inline") ? solveParagraph(items, widths, reserve, (parseFloat(p.ownerDocument.defaultView.getComputedStyle(p).fontSize) || 16) * 2) : null);
+  const em = parseFloat(p.ownerDocument.defaultView.getComputedStyle(p).fontSize) || 16;
+  const hasMath = items.some((item) => item.type === "box" && item.math);
+  const solution = fitProse(items, widths, reserve, em, hasMath);
   if (!solution) {
     traceLayout(p, "kp.fit", { solved: false });
     return "fallback";
   }
-  if (solution.lines.length < 2) return "skip";
+  if (solution.lines.length < 2 && !items.some(needsMathSpacing)) return "skip";
   const original = [...p.childNodes], text = p.textContent;
   const state = { nodes: original, lines: [], owner, marker: p.getAttribute("data-an-kp"), hadClass: p.classList.contains("an-kp-paragraph"), hadQed: p.classList.contains("an-kp-qed"), classAttribute: p.getAttribute("class"), text };
+  const cuts = /* @__PURE__ */ new Map();
+  for (const line of solution.lines) {
+    const boundary = tokens[line.to]?.boundary;
+    if (!boundary) continue;
+    const unit = tokens[line.to - 1].unit;
+    const indices = cuts.get(unit) ?? [];
+    indices.push(boundary);
+    cuts.set(unit, indices);
+  }
+  const parts = /* @__PURE__ */ new Map();
+  for (const [unit, boundaries] of cuts) parts.set(unit, splitFormula(unit.node, boundaries));
   let cursor = 0;
   const lineGaps = [];
   for (let index = 0; index < solution.lines.length; index++) {
@@ -69083,6 +69332,7 @@ function apply2(p, tokens, width, owner) {
     while (lastBox >= line.from && tokens[lastBox].item.type !== "box") lastBox--;
     for (; cursor < end; cursor++) {
       const token = tokens[cursor], unit = token.unit;
+      if (token.boundary) continue;
       if (token.item.type === "glue" || unit?.kind === "space") {
         const gap = makeSpan(p.ownerDocument, "an-kp-space");
         if (unit) gap.appendChild(p.ownerDocument.createTextNode(unit.text));
@@ -69090,11 +69340,12 @@ function apply2(p, tokens, width, owner) {
         const item = token.item;
         const value = !visible2 ? 0 : item.type === "glue" ? item.width + line.ratio * (line.ratio < 0 ? item.shrink : item.stretch) : item.width;
         gap.style.width = Math.max(0, value) + "px";
-        if (visible2 && item.type === "glue") gaps.push({ node: gap, stretch: item.stretch });
+        if (visible2 && item.type === "glue" && !item.mathSpace) gaps.push({ node: gap, stretch: item.stretch });
         node.appendChild(gap);
       } else if (unit) {
-        const rendered = unit.start === void 0 ? unit.node : p.ownerDocument.createTextNode(unit.text);
-        if (cursor === lastBox && rendered.nodeType === 1 && rendered.matches(".math,.phb-math,mjx-container")) {
+        if (cursor > line.from && tokens[cursor - 1]?.boundary) continue;
+        const rendered = unit.start === void 0 ? parts.get(unit)?.shift() ?? unit.node : p.ownerDocument.createTextNode(unit.text);
+        if (tokens[lastBox]?.unit === unit && rendered.nodeType === 1 && rendered.matches(".math,.phb-math,mjx-container")) {
           const end2 = makeSpan(p.ownerDocument, "an-kp-math-end");
           end2.appendChild(rendered);
           node.appendChild(end2);
@@ -69109,7 +69360,7 @@ function apply2(p, tokens, width, owner) {
   p.classList.add("an-kp-paragraph");
   saved.set(p, state);
   if (reserve) p.classList.add("an-kp-qed");
-  const calibrated = state.lines.slice(0, -1).every((line, index) => alignRenderedLine(line, lineGaps[index]));
+  const calibrated = state.lines.slice(0, -1).every((line, index) => !!solution.lines[index].slack || alignRenderedLine(line, lineGaps[index]));
   const overflow = Math.max(0, ...state.lines.map((line) => line.scrollWidth - line.getBoundingClientRect().width));
   traceLayout(p, "kp.fit", { solved: true, calibrated, overflow, indent });
   if (p.textContent !== text || !calibrated || overflow > 2) {
@@ -69118,7 +69369,7 @@ function apply2(p, tokens, width, owner) {
   }
   return "processed";
 }
-function layout(root, owner, readonlyCallout) {
+function layout(root, owner, readonlyCallout, cache = /* @__PURE__ */ new Map()) {
   const report = { processed: 0, skipped: 0, fallback: 0 };
   if (root.closest(EXCLUDED) || editableContext(root, readonlyCallout) || hasParagraphSelection(root)) {
     for (const p of paragraphs(root)) setParagraphStatus(p, root.closest(EXCLUDED) ? "excluded" : editableContext(root, readonlyCallout) ? "editing" : "selection");
@@ -69149,13 +69400,17 @@ function layout(root, owner, readonlyCallout) {
     let unsupported = false;
     for (const node of p.childNodes) {
       if (node.nodeType === 3) {
-        const parts = textUnits(node);
-        if (!parts) {
+        if (!Intl.Segmenter) {
           unsupported = true;
           break;
         }
-        units.push(...parts);
-      } else if (node.nodeType === 1) units.push({ node, text: node.textContent || "", kind: "inline" });
+        for (const part of textParts(node.data)) units.push({ ...part, node });
+      } else if (node.nodeType === 1) units.push({
+        node,
+        text: node.textContent || "",
+        kind: "inline",
+        math: node.matches(".math,.math-inline,.phb-math,mjx-container")
+      });
       else {
         unsupported = true;
         break;
@@ -69166,7 +69421,7 @@ function layout(root, owner, readonlyCallout) {
       report.skipped++;
       continue;
     }
-    const estimated = units.length + units.filter((unit, index) => index > 0 && units[index - 1].kind !== "space" && unit.kind !== "space" && (units[index - 1].kind === "cjk" || unit.kind === "cjk") && legalBoundary(units[index - 1], unit)).length;
+    const estimated = units.length + units.filter((unit, index) => index > 0 && intercharacterGap(units[index - 1], unit)).length;
     if (total + estimated > MAX_TOTAL_ITEMS) {
       setParagraphStatus(p, "limit");
       report.skipped++;
@@ -69174,7 +69429,7 @@ function layout(root, owner, readonlyCallout) {
     }
     total += estimated;
     attempted++;
-    const tokens = measure(p, units);
+    const tokens = measure(p, units, cache);
     if (!tokens) {
       setParagraphStatus(p, "measure-failed");
       report.fallback++;
@@ -69197,68 +69452,90 @@ function createParagraphLayoutController(root, options = {}) {
   if (!win || root.closest(EXCLUDED) || editableContext(root)) return { refresh() {
   }, dispose() {
   } };
-  let disposed = false, deferredSelection = false, timer, lastWidth = root.getBoundingClientRect().width;
+  const queue = readingQueue(doc);
+  let disposed = false, deferredSelection = false, measureWidth = false, lastWidth = root.getBoundingClientRect().width;
+  const pending2 = /* @__PURE__ */ new Set();
   const enabled = () => typeof options.enabled === "function" ? options.enabled() : options.enabled !== false;
   const observe = () => changes.observe(root, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class", "style", "contenteditable", "hidden", "src", "width", "height"] });
   const run = () => {
-    timer = void 0;
-    if (disposed || editableContext(root)) return;
+    if (disposed || editableContext(root)) {
+      pending2.clear();
+      return;
+    }
     if (hasParagraphSelection(root)) {
       deferredSelection = true;
       return;
     }
     deferredSelection = false;
+    if (measureWidth) {
+      lastWidth = root.getBoundingClientRect().width;
+      measureWidth = false;
+    }
+    const next = pending2.values().next();
+    if (next.done) return;
+    const p = next.value;
+    pending2.delete(p);
+    if (pending2.size) queue.add(run);
+    if (!root.contains(p)) return;
     changes.disconnect();
     try {
-      if (enabled()) layout(root, owner);
-      else for (const p of paragraphs(root)) restore(p, owner);
-      lastWidth = root.getBoundingClientRect().width;
+      if (enabled()) layout(p, owner, void 0, queue.cache);
+      else restore(p, owner);
     } catch (error) {
-      for (const p of paragraphs(root)) restore(p, owner);
+      restore(p, owner);
       options.onError?.(error);
     } finally {
       if (!disposed) observe();
     }
   };
   const refresh = () => {
-    if (!disposed && timer === void 0) timer = win.setTimeout(run, 70);
+    if (disposed) return;
+    measureWidth = true;
+    pending2.clear();
+    for (const p of paragraphs(root)) pending2.add(p);
+    if (pending2.size) queue.add(run);
   };
-  const changes = new MutationObserver(refresh);
+  const changes = new MutationObserver((records) => {
+    for (const record of records) {
+      const element = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      const paragraph2 = element?.closest("p");
+      if (!paragraph2 || !root.contains(paragraph2)) {
+        refresh();
+        return;
+      }
+      pending2.add(paragraph2);
+    }
+    if (pending2.size) queue.add(run);
+  });
   const resize = new ResizeObserver(() => {
     const width = root.getBoundingClientRect().width;
-    if (Math.abs(width - lastWidth) > 0.5) refresh();
+    if (Math.abs(width - lastWidth) > 0.5) {
+      lastWidth = width;
+      refresh();
+    }
   });
-  const theme = new MutationObserver(refresh);
-  const css2 = new MutationObserver(refresh);
-  const resource = (event) => {
-    const target = event.target;
-    if (target && (target.tagName === "LINK" || root.contains(target))) refresh();
-  };
   const selection = () => {
-    if (deferredSelection && !hasParagraphSelection(root)) refresh();
+    if (deferredSelection && !hasParagraphSelection(root)) queue.add(run);
   };
   observe();
   resize.observe(root);
-  theme.observe(doc.body, { attributes: true, attributeFilter: ["class", "style"] });
-  css2.observe(doc.head, { childList: true, characterData: true, subtree: true });
-  doc.fonts.addEventListener("loadingdone", refresh);
-  doc.addEventListener("load", resource, true);
+  queue.subscribe(refresh);
+  root.addEventListener("load", refresh, true);
   doc.addEventListener("selectionchange", selection);
-  void doc.fonts.ready.then(refresh);
   refresh();
-  return { refresh, dispose() {
-    if (disposed) return;
-    disposed = true;
-    win.clearTimeout(timer);
-    changes.disconnect();
-    resize.disconnect();
-    theme.disconnect();
-    css2.disconnect();
-    doc.fonts.removeEventListener("loadingdone", refresh);
-    doc.removeEventListener("load", resource, true);
-    doc.removeEventListener("selectionchange", selection);
-    if (!editableContext(root)) for (const p of paragraphs(root)) restore(p, owner);
-  } };
+  return {
+    refresh,
+    dispose() {
+      disposed = true;
+      pending2.clear();
+      queue.remove(run, refresh);
+      changes.disconnect();
+      resize.disconnect();
+      root.removeEventListener("load", refresh, true);
+      doc.removeEventListener("selectionchange", selection);
+      if (!editableContext(root)) for (const p of paragraphs(root)) restore(p, owner);
+    }
+  };
 }
 
 // src/rendering/adapters.ts
@@ -69421,8 +69698,8 @@ function renderFragment(el, note, graph2, infoFor) {
     const info = infoFor(node);
     if (!info || !Number.isInteger(info.lineStart))
       return null;
-    const candidates2 = records.filter((r) => !used.has(r) && r.line >= info.lineStart && r.line <= info.lineEnd);
-    const rec = candidates2[0];
+    const candidates = records.filter((r) => !used.has(r) && r.line >= info.lineStart && r.line <= info.lineEnd);
+    const rec = candidates[0];
     if (rec)
       used.add(rec);
     return rec;
@@ -69465,7 +69742,7 @@ function renderFragment(el, note, graph2, infoFor) {
   }
   used.clear();
   for (const mjx of allNodes(el, 'mjx-container:not([display="true"])')) {
-    if (mjx.closest(".an-algorithm,.an-diagram-block,.an-reference-preview")) continue;
+    if (mjx.closest(".an-algorithm,.an-diagram-block,.an-reference-preview,.an-kp-continuation")) continue;
     const r = pick(mjx, note.inlineMath || []);
     if (r) mathChanged = mathRecord(mjx, r, note, graph2) || mathChanged;
   }
@@ -69646,7 +69923,8 @@ function createLiveExtension(plugin) {
       this.observer.disconnect();
       try {
         if (plugin.settings.livePreview && !plugin.previewPaused) renderFragment(view.contentDOM, note, plugin.graph, infoFor);
-        let attempted = 0;
+        let attempted = 0, reflowed = false;
+        const deadline = performance.now() + 5;
         this.deferredSelection = false;
         for (const box of view.contentDOM.querySelectorAll(".callout")) {
           if (box.dataset.callout === "algorithm") continue;
@@ -69670,7 +69948,7 @@ function createLiveExtension(plugin) {
           if (!content) continue;
           const title = box.querySelector(":scope > .callout-title"), win = box.ownerDocument.defaultView;
           const style = win.getComputedStyle(content), titleStyle = title && win.getComputedStyle(title);
-          const key2 = [
+          const layoutKey = () => [
             enabled,
             plugin.settings.paragraphIndent,
             note.source.slice(from, to),
@@ -69687,12 +69965,19 @@ function createLiveExtension(plugin) {
             titleStyle?.font
           ].join("|");
           const previous = this.layouts.get(box);
-          if (previous?.key === key2 && previous.nodes.length === content.childNodes.length && previous.nodes.every((node, index) => content.childNodes[index] === node)) continue;
+          if (previous && previous.nodes.length === content.childNodes.length && previous.nodes.every((node, index) => content.childNodes[index] === node) && previous.key === layoutKey()) continue;
+          if (enabled && reflowed && performance.now() >= deadline) {
+            this.schedule();
+            break;
+          }
           restoreParagraphs(box);
           markMathContinuations(box, note, infoFor);
           traceLayout(box, "live.layout", { enabled });
-          if (enabled) layoutReadOnlyCallout(box);
-          this.layouts.set(box, { key: key2, nodes: [...content.childNodes] });
+          if (enabled) {
+            layoutReadOnlyCallout(box);
+            reflowed = true;
+          }
+          this.layouts.set(box, { key: layoutKey(), nodes: [...content.childNodes] });
         }
       } finally {
         if (!this.disposed) this.observer.observe(view.contentDOM, { childList: true, subtree: true });
@@ -69719,6 +70004,17 @@ var import_view2 = require("@codemirror/view");
 var import_obsidian6 = require("obsidian");
 
 // src/typography/prose.ts
+function hasTablePipe(text) {
+  if (!text.includes("|")) return false;
+  const plain2 = text.replace(/\[\[[^\]]+\]\]/g, "");
+  if (!plain2.includes("$")) return plain2.includes("|");
+  let from = 0;
+  for (const span of scanMath(plain2)) {
+    if (plain2.slice(from, span.from).includes("|")) return true;
+    from = span.to;
+  }
+  return plain2.slice(from).includes("|");
+}
 function proseLines(state) {
   const lines = [];
   if (state.doc.length > 3e5) return lines;
@@ -69772,7 +70068,7 @@ function proseLines(state) {
       continue;
     }
     if (/^\^[\w-]+\s*$/.test(text) && previousDepth === depth) continue;
-    if (list || !text.trim() || /^\s|^(?:#{1,6}\s|\[!|\^[\w-]+\s*$|[-+*]\s|\d+[.)]\s|[-=_*]{3,}\s*$|!\[)/.test(text) || /\|/.test(text.replace(/\[\[[^\]]+\]\]/g, ""))) {
+    if (list || !text.trim() || /^\s|^(?:#{1,6}\s|\[!|\^[\w-]+\s*$|[-+*]\s|\d+[.)]\s|[-=_*]{3,}\s*$|!\[)/.test(text) || hasTablePipe(text)) {
       previousProse = false;
       previousDepth = depth;
       continue;
@@ -69790,10 +70086,6 @@ function proseLines(state) {
 
 // src/typography/live.ts
 var measured = import_state2.StateEffect.define();
-var composing = import_state2.StateEffect.define();
-var cjk = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
-var opening = /[([{（［｛〈《「『【‘“]$/u;
-var closing = /^[)\]}）］｝〉》」』】、。，！？：；,.!?:;’”]/u;
 var Gap = class extends import_view2.WidgetType {
   constructor(width) {
     super();
@@ -69819,108 +70111,150 @@ var Break = class extends import_view2.WidgetType {
     return view.dom.ownerDocument.win.createEl("br", { cls: "an-kp-live-break" });
   }
 };
-function candidates(state) {
-  const result = [];
-  if (state.doc.length > 3e5) return result;
-  let fence = "", htmlEnd = null, frontmatter2 = state.doc.line(1).text.trim() === "---";
-  for (let n = 1; n <= state.doc.lines; n++) {
-    const line = state.doc.line(n), text = line.text;
-    if (frontmatter2) {
-      if (n > 1 && /^(---|\.\.\.)\s*$/.test(text)) frontmatter2 = false;
-      continue;
+var mathTheme = import_view2.EditorView.baseTheme(Object.fromEntries(
+  Array.from({ length: MAX_MATH_BREAKS }, (_, i) => [
+    `.an-kp-split-${i + 1} mjx-container > mjx-math > mjx-break:nth-of-type(${i + 1})`,
+    {
+      fontSize: "0 !important",
+      letterSpacing: "0 !important",
+      whiteSpace: "pre !important",
+      "&::after": { content: '"\\A"', whiteSpace: "pre" }
     }
-    if (htmlEnd) {
-      if (htmlEnd.test(text)) htmlEnd = null;
-      continue;
-    }
-    if (!fence && /^\s*<!--/.test(text)) {
-      if (!text.includes("-->")) htmlEnd = /-->/;
-      continue;
-    }
-    const html = !fence && /^\s*<(script|style|pre|textarea|div|table|section|details)\b/i.exec(text);
-    if (html) {
-      const end = new RegExp(`</${html[1]}\\s*>`, "i");
-      if (!end.test(text)) htmlEnd = end;
-      continue;
-    }
-    const marker = /^\s{0,3}(`{3,}|~{3,})/.exec(text);
-    if (marker) {
-      if (!fence) fence = marker[1];
-      else if (marker[1][0] === fence[0] && marker[1].length >= fence.length) fence = "";
-      continue;
-    }
-    if (fence || text.length < 80 || text.length > 3e3 || /^\s/.test(text) || /[#>*_`[\]$\\|<>&\u00a0\u202f\u2060\ufeff\t\p{Script=Arabic}\p{Script=Hebrew}\u202a-\u202e\u2066-\u2069]/u.test(text) || /^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)/.test(text) || /\s{2}$/.test(text)) continue;
-    if (n > 1 && state.doc.line(n - 1).text.trim() || n < state.doc.lines && state.doc.line(n + 1).text.trim()) continue;
-    result.push({ from: line.from, to: line.to, text });
+  ])
+));
+function paragraphParts(text, math) {
+  const parts = [];
+  let start = 0;
+  for (const span of math) {
+    if (!span.closed || span.display) return null;
+    parts.push(...textParts(text.slice(start, span.from), start));
+    parts.push({ kind: "inline", math: true, start: span.from, end: span.to, text: "" });
+    start = span.to;
   }
-  return result;
+  parts.push(...textParts(text.slice(start), start));
+  return parts;
+}
+function eligible(text, math) {
+  if (text.length > 3e3 || text.length < (math.length ? 3 : 80) || /^\s|^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)|\s{2}$/.test(text)) return false;
+  let from = 0;
+  const unsupported = /[#>*_`[\]$\\|<>&\u00a0\u202f\u2060\ufeff\t\p{Script=Arabic}\p{Script=Hebrew}\u202a-\u202e\u2066-\u2069]/u;
+  for (const span of math) {
+    if (unsupported.test(text.slice(from, span.from))) return false;
+    from = span.to;
+  }
+  return !unsupported.test(text.slice(from));
+}
+function standalone(state, from) {
+  const line = state.doc.lineAt(from);
+  return (line.number === 1 || !state.doc.line(line.number - 1).text.trim()) && (line.number === state.doc.lines || !state.doc.line(line.number + 1).text.trim());
 }
 function active2(state, plan) {
   return state.selection.ranges.some((range) => range.from <= plan.to && range.to >= plan.from);
 }
-function planParagraph(text, offset, width, context, em, indent, letterSpacing = 0, wordSpacing = 0) {
+function planParagraph(text, offset, width, context, em, indent, letterSpacing, wordSpacing, math, elements, cache, key2) {
   if (!Intl.Segmenter) return null;
-  const parts = [];
-  for (const part of new Intl.Segmenter(void 0, { granularity: "grapheme" }).segment(text)) {
-    const kind = part.segment === " " ? "space" : cjk.test(part.segment) ? "cjk" : "word";
-    const previous = parts.at(-1);
-    if (previous?.kind === kind && kind !== "cjk" && !opening.test(part.segment) && !closing.test(part.segment)) {
-      previous.text += part.segment;
-      previous.to = part.index + part.segment.length;
-    } else parts.push({ text: part.segment, from: part.index, to: part.index + part.segment.length, kind });
-  }
+  const parts = paragraphParts(text, math);
+  if (!parts) return null;
   const tokens = [];
+  let formula = 0;
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i], previous = parts[i - 1], next = parts[i + 1];
-    if (previous && previous.kind !== "space" && part.kind !== "space" && (previous.kind === "cjk" || part.kind === "cjk") && !opening.test(previous.text) && !closing.test(part.text))
-      tokens.push({ from: part.from, to: part.from, item: { type: "glue", width: 0, stretch: em * 0.12, shrink: 0 } });
+    const { start: from, end: to } = part;
+    if (previous && intercharacterGap(previous, part)) tokens.push({ from, to: from, item: characterGap(em, previous, part) });
+    if (part.kind === "inline") {
+      const element = elements[formula++];
+      const pieces = formulaPieces(element, cache);
+      if (pieces) {
+        for (const piece of pieces) {
+          tokens.push({ from, to, item: { type: "box", width: piece.width, math: true } });
+          if (piece.boundary) tokens.push({ from, to, item: mathGap(piece), boundary: piece.boundary });
+        }
+      } else {
+        if (element.getClientRects().length !== 1) return null;
+        const css2 = element.ownerDocument.defaultView.getComputedStyle(element);
+        const width2 = element.getBoundingClientRect().width + (parseFloat(css2.marginLeft) || 0) + (parseFloat(css2.marginRight) || 0);
+        if (!(width2 > 0)) return null;
+        tokens.push({ from, to, item: { type: "box", width: width2, math: true } });
+      }
+      continue;
+    }
     const natural2 = context.measureText(part.text).width + (!("letterSpacing" in context) ? [...new Intl.Segmenter(void 0, { granularity: "grapheme" }).segment(part.text)].length * letterSpacing : 0) + (!("wordSpacing" in context) && part.kind === "space" ? part.text.length * wordSpacing : 0);
-    tokens.push({ from: part.from, to: part.to, item: part.kind === "space" && !opening.test(previous?.text || "") && !closing.test(next?.text || "") ? { type: "glue", width: natural2, stretch: Math.max(natural2 * 0.65, em * 0.12), shrink: natural2 * 0.4 } : { type: "box", width: natural2 } });
+    tokens.push({ from, to, item: textItem(part, natural2, em, previous, next) });
   }
   if (tokens.length > 900) return null;
-  const solution = solveParagraph(tokens.map((token) => token.item), [width - indent - 1, width - 1]);
-  if (!solution || solution.lines.length < 2) return null;
+  const solution = fitProse(tokens.map((token) => token.item), [width - indent - 1, width - 1], 0, em, math.length > 0);
+  if (!solution || solution.lines.length < 2 && !tokens.some((token) => needsMathSpacing(token.item))) return null;
   const decorations = [];
+  const splits = /* @__PURE__ */ new Map();
   let cursor = 0;
   for (let i = 0; i < solution.lines.length; i++) {
     const line = solution.lines[i], end = solution.lines[i + 1]?.from ?? tokens.length;
-    const startPos = tokens[cursor].from, endPos = tokens[end - 1].to;
-    if (endPos > startPos) decorations.push(import_view2.Decoration.mark({ class: "an-kp-live-line" }).range(offset + startPos, offset + endPos));
     let last = line.to - 1;
     while (last >= line.from && tokens[last].item.type !== "box") last--;
     for (; cursor < end; cursor++) {
       const token = tokens[cursor], item = token.item;
-      if (item.type !== "glue") continue;
+      if (item.type !== "glue" || token.boundary) continue;
       const gap = cursor < line.from || cursor > last ? 0 : Math.max(0, item.width + line.ratio * (line.ratio < 0 ? item.shrink : item.stretch));
       if (token.from === token.to) {
         if (gap) decorations.push(import_view2.Decoration.widget({ widget: new Gap(gap), side: -1 }).range(offset + token.from));
       } else decorations.push(import_view2.Decoration.mark({ class: "an-kp-live-gap", attributes: { style: `width:${gap}px` } }).range(offset + token.from, offset + token.to));
     }
-    if (i < solution.lines.length - 1) decorations.push(import_view2.Decoration.widget({ widget: new Break(), side: -1 }).range(offset + endPos));
+    if (line.final) continue;
+    const split = tokens[line.to];
+    if (split?.boundary) {
+      const classes = splits.get(split.from) ?? [];
+      classes.push("an-kp-split-" + split.boundary);
+      splits.set(split.from, classes);
+    } else {
+      decorations.push(import_view2.Decoration.widget({ widget: new Break(), side: -1 }).range(offset + tokens[end - 1].to));
+    }
   }
-  return { from: offset, to: offset + text.length, decorations };
+  decorations.push(import_view2.Decoration.mark({ class: "an-kp-live-line", inclusive: true }).range(offset, offset + text.length));
+  for (const span of math) {
+    const classes = splits.get(span.from);
+    if (classes) decorations.push(import_view2.Decoration.mark({ class: classes.join(" "), inclusive: true }).range(offset + span.from, offset + span.to));
+  }
+  return { from: offset, to: offset + text.length, key: key2, decorations };
 }
 function createLiveParagraphExtension(plugin) {
   const enabled = (state) => plugin.settings.kpLivePreview && !plugin.previewPaused && !!state.field(import_obsidian6.editorLivePreviewField, false);
-  const decorate = (state, prose, plans, isComposing) => {
-    const ranges = enabled(state) && !isComposing ? plans.filter((plan) => !active2(state, plan)).flatMap((plan) => plan.decorations) : [];
-    if (!plugin.previewPaused && (enabled(state) || plugin.settings.paragraphIndent) && state.field(import_obsidian6.editorLivePreviewField, false))
-      for (const line of prose) ranges.push(import_view2.Decoration.line({ class: "an-prose-line" + (line.start ? " an-prose-start" : "") }).range(line.from));
+  const needsProse = (state) => !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent) && !!state.field(import_obsidian6.editorLivePreviewField, false);
+  const inactive = { plans: [], decorations: import_view2.Decoration.none, prose: [], indent: false };
+  const decorate = (state, prose, plans) => {
+    const ranges = enabled(state) ? plans.filter((plan) => !active2(state, plan)).flatMap((plan) => plan.decorations) : [];
+    for (const line of prose) ranges.push(import_view2.Decoration.line({ class: "an-prose-line" + (line.start ? " an-prose-start" : "") }).range(line.from));
     return import_view2.Decoration.set(ranges, true);
   };
   const field = import_state2.StateField.define({
-    create: (state) => {
+    create(state) {
+      if (!needsProse(state)) return inactive;
       const prose = proseLines(state);
-      return { plans: [], composing: false, decorations: decorate(state, prose, [], false), prose };
+      return { plans: [], decorations: decorate(state, prose, []), prose, indent: plugin.settings.paragraphIndent };
     },
     update(value, tr) {
-      let plans = tr.docChanged ? [] : value.plans, isComposing = value.composing;
-      const prose = tr.docChanged ? proseLines(tr.state) : value.prose;
-      for (const effect of tr.effects) {
-        if (effect.is(measured)) plans = effect.value;
-        if (effect.is(composing)) isComposing = effect.value;
+      if (!needsProse(tr.state)) return inactive;
+      const indent = plugin.settings.paragraphIndent;
+      let plans = value.indent === indent && enabled(tr.state) ? value.plans : [];
+      const prose = tr.docChanged || value === inactive ? proseLines(tr.state) : value.prose;
+      if (tr.docChanged && plans.length) {
+        const starts = new Set(prose.map((row) => row.from));
+        const retained = [];
+        for (const plan of plans) {
+          if (tr.changes.touchesRange(Math.max(0, plan.from - 1), Math.min(tr.startState.doc.length, plan.to + 1))) continue;
+          const from = tr.changes.mapPos(plan.from);
+          if (!starts.has(from) || !standalone(tr.state, from)) continue;
+          const delta = from - plan.from;
+          retained.push(delta === 0 ? plan : {
+            ...plan,
+            from,
+            to: plan.to + delta,
+            decorations: plan.decorations.map((range) => range.value.range(range.from + delta, range.to + delta))
+          });
+        }
+        plans = retained;
       }
-      return { plans, composing: isComposing, decorations: decorate(tr.state, prose, plans, isComposing), prose };
+      for (const effect of tr.effects) if (effect.is(measured)) plans = effect.value;
+      return { plans, decorations: decorate(tr.state, prose, plans), prose, indent };
     },
     provide: (field2) => import_view2.EditorView.decorations.from(field2, (value) => value.decorations)
   });
@@ -69928,34 +70262,38 @@ function createLiveParagraphExtension(plugin) {
     constructor(view) {
       this.view = view;
       this.destroyed = false;
-      this.composing = false;
       this.compositionPending = false;
+      this.formulas = /* @__PURE__ */ new Map();
+      this.metricsRevision = 0;
+      this.skipped = /* @__PURE__ */ new WeakMap();
+      // The selection already suppresses the active paragraph. Freeze all
+      // other plans in place while the native input method owns the view.
       this.start = () => {
-        if (this.destroyed || !this.decorated || this.compositionPending) return;
         this.compositionPending = true;
-        this.view.dom.ownerDocument.win.setTimeout(() => {
-          if (this.destroyed || !this.compositionPending || this.composing) return;
-          this.composing = true;
-          this.view.dispatch({ effects: composing.of(true) });
-        }, 0);
       };
       this.end = () => {
-        if (this.destroyed || !this.compositionPending && !this.composing) return;
         this.compositionPending = false;
-        this.view.dom.ownerDocument.win.setTimeout(() => {
-          if (this.destroyed || this.compositionPending) return;
-          if (this.composing) {
-            this.composing = false;
-            this.view.dispatch({ effects: composing.of(false) });
-          }
-          this.schedule();
-        }, 0);
+        this.schedule();
       };
-      this.fonts = () => this.schedule();
+      this.fonts = () => {
+        this.metricsRevision++;
+        this.formulas.clear();
+        this.schedule();
+      };
       this.idle = editorIdleScheduler(view.dom, () => this.requestLayout(), 90);
       this.observer = new ResizeObserver(() => this.schedule());
       this.observer.observe(view.contentDOM);
-      this.theme = new MutationObserver(() => this.schedule());
+      this.theme = new MutationObserver(this.fonts);
+      this.mathChanges = new MutationObserver((records) => {
+        for (const record of records) {
+          const node = record.target;
+          if (node.closest?.(".math") || [...record.addedNodes].some((n) => n.nodeType === 1 && n.matches(".math,mjx-container"))) {
+            this.schedule();
+            break;
+          }
+        }
+      });
+      this.mathChanges.observe(view.contentDOM, { childList: true, subtree: true });
       const doc = view.dom.ownerDocument;
       this.theme.observe(doc.body, { attributes: true, attributeFilter: ["class", "style"] });
       this.theme.observe(doc.head, { childList: true, subtree: true, characterData: true, attributes: true });
@@ -69964,42 +70302,64 @@ function createLiveParagraphExtension(plugin) {
       view.dom.ownerDocument.fonts?.addEventListener("loadingdone", this.fonts);
       this.schedule();
     }
-    get decorated() {
-      return !!this.view.state.field(import_obsidian6.editorLivePreviewField, false) && !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent);
-    }
     update(update) {
-      if (update.docChanged || update.selectionSet || update.viewportChanged || update.transactions.some((tr) => tr.effects.some((effect) => effect.is(plugin.refreshEffect)))) this.schedule();
+      if (update.docChanged || update.selectionSet || update.viewportChanged || update.transactions.some((tr) => tr.effects.some((effect) => effect.is(plugin.refreshEffect) || effect.is(measured)))) this.schedule();
     }
     schedule() {
       this.idle.schedule();
     }
     requestLayout() {
-      if (this.destroyed || this.compositionPending || this.composing || this.view.composing || this.view.compositionStarted) return;
-      if (plugin.previewPaused || !this.view.state.field(import_obsidian6.editorLivePreviewField, false) || !plugin.settings.kpLivePreview && !plugin.settings.paragraphIndent) return;
-      this.view.requestMeasure({ key: this, read: (view) => ({ doc: view.state.doc, plans: this.measure(view) }), write: (result) => {
-        queueMicrotask(() => {
-          if (!this.destroyed && this.idle.isIdle() && !this.compositionPending && !this.composing && !this.view.composing && !this.view.compositionStarted && this.view.state.doc === result.doc) this.view.dispatch({ effects: measured.of(result.plans) });
-        });
-      } });
+      if (this.destroyed || this.compositionPending || this.view.composing || this.view.compositionStarted) return;
+      if (!enabled(this.view.state)) return;
+      this.view.requestMeasure({
+        key: this,
+        read: (view) => this.idle.isIdle() ? { state: view.state, plans: this.measure(view) } : null,
+        write: (result) => {
+          if (!result) return;
+          queueMicrotask(() => {
+            if (this.destroyed || !this.idle.isIdle() || this.compositionPending || this.view.composing || this.view.compositionStarted) return;
+            if (this.view.state !== result.state) {
+              this.schedule();
+              return;
+            }
+            const old = result.state.field(field).plans;
+            if (old.length === result.plans.length && old.every((plan, i) => plan === result.plans[i])) return;
+            this.view.dispatch({ effects: measured.of(result.plans) });
+          });
+        }
+      });
     }
     measure(view) {
-      if (this.compositionPending || this.composing || !enabled(view.state) || view.composing || view.compositionStarted || view.state.field(field).composing) return [];
+      const state = view.state, previous = state.field(field);
+      if (this.compositionPending || !enabled(state) || view.composing || view.compositionStarted) return [];
       const context = view.dom.ownerDocument.win.createEl("canvas").getContext("2d");
       if (!context) return [];
       const plans = [];
-      for (const row of view.contentDOM.querySelectorAll(".cm-line")) setParagraphStatus(row, "unsupported-content");
-      let characters = 0;
-      for (const paragraph2 of candidates(view.state)) {
-        if (!view.visibleRanges.some((range) => range.from <= paragraph2.to && range.to >= paragraph2.from)) continue;
-        characters += paragraph2.text.length;
-        if (characters > 12e3) break;
-        const dom = view.domAtPos(paragraph2.from + 1).node;
+      const retained = new Map(previous.plans.map((plan) => [plan.from, plan]));
+      const deadline = performance.now() + 5;
+      let characters = 0, changed = 0, pending2 = false;
+      for (const row of previous.prose) {
+        if (row.from > view.viewport.to) break;
+        if (row.from < view.viewport.from) continue;
+        const paragraph2 = state.doc.lineAt(row.from);
+        if (paragraph2.length > 3e3 || !standalone(state, row.from)) continue;
+        const dom = view.domAtPos(row.from + 1).node;
         const element = (dom.nodeType === 1 ? dom : dom.parentElement)?.closest(".cm-line");
-        if (!element) continue;
-        if (active2(view.state, paragraph2)) {
+        if (!element || element.closest(".callout,.cm-codeblock") || !view.visibleRanges.some((r) => r.from <= paragraph2.to && r.to >= row.from)) continue;
+        if (active2(state, paragraph2)) {
           setParagraphStatus(element, "editing");
           continue;
         }
+        const text = paragraph2.text;
+        const math = text.includes("$") ? scanMath(text, true) : [];
+        if (!eligible(text, math)) {
+          setParagraphStatus(element, "unsupported-content");
+          continue;
+        }
+        const elements = math.length ? [...element.querySelectorAll(".math")] : [];
+        if (math.length !== elements.length || elements.some((node) => !node.querySelector("mjx-container") || node.querySelector("mjx-merror"))) continue;
+        characters += text.length;
+        if (characters > 12e3 || plans.length >= 40) break;
         const style = view.dom.ownerDocument.defaultView.getComputedStyle(element);
         const indent = parseFloat(style.textIndent) || 0;
         if (style.direction !== "ltr" || style.writingMode !== "horizontal-tb" || indent < 0 || !style.textIndent.endsWith("px") || style.fontVariantCaps !== "normal" || style.textAlign === "center" || style.textAlign === "right") {
@@ -70008,20 +70368,61 @@ function createLiveParagraphExtension(plugin) {
         }
         const letterSpacing = parseFloat(style.letterSpacing) || 0, wordSpacing = parseFloat(style.wordSpacing) || 0;
         if (!Number.isFinite(letterSpacing + wordSpacing) || Math.abs(letterSpacing) > 4 || Math.abs(wordSpacing) > 20) continue;
-        if ("letterSpacing" in context) context.letterSpacing = letterSpacing + "px";
-        if ("wordSpacing" in context) context.wordSpacing = wordSpacing + "px";
-        if (["auto", "normal", "none"].includes(style.fontKerning)) context.fontKerning = style.fontKerning;
-        context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const width = element.getBoundingClientRect().width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
         if (width < 100) {
           setParagraphStatus(element, "narrow");
           continue;
         }
-        const plan = planParagraph(paragraph2.text, paragraph2.from, width, context, parseFloat(style.fontSize) || 16, indent, letterSpacing, wordSpacing);
+        const key2 = JSON.stringify([
+          text,
+          width,
+          indent,
+          style.font,
+          style.fontFamily,
+          style.fontSize,
+          style.fontWeight,
+          letterSpacing,
+          wordSpacing,
+          this.metricsRevision,
+          elements.map((el) => el.textContent)
+        ]);
+        const old = retained.get(row.from);
+        if (old?.key === key2) {
+          if (element.querySelector(".an-kp-live-line") && element.scrollWidth > element.clientWidth + 2) {
+            this.skipped.set(element, key2);
+            setParagraphStatus(element, "cannot-fit");
+          } else plans.push(old);
+          continue;
+        }
+        if (this.skipped.get(element) === key2) continue;
+        if (changed > 0 && performance.now() > deadline) {
+          pending2 = true;
+          continue;
+        }
+        changed++;
+        if ("letterSpacing" in context) context.letterSpacing = letterSpacing + "px";
+        if ("wordSpacing" in context) context.wordSpacing = wordSpacing + "px";
+        if (["auto", "normal", "none"].includes(style.fontKerning)) context.fontKerning = style.fontKerning;
+        context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const plan = planParagraph(
+          text,
+          row.from,
+          width,
+          context,
+          parseFloat(style.fontSize) || 16,
+          indent,
+          letterSpacing,
+          wordSpacing,
+          math,
+          elements,
+          this.formulas,
+          key2
+        );
         if (plan) plans.push(plan);
+        else this.skipped.set(element, key2);
         setParagraphStatus(element, plan ? "optimized" : "cannot-fit");
-        if (plans.length >= 40) break;
       }
+      if (pending2) this.schedule();
       return plans;
     }
     destroy() {
@@ -70029,12 +70430,14 @@ function createLiveParagraphExtension(plugin) {
       this.idle.dispose();
       this.observer.disconnect();
       this.theme.disconnect();
+      this.mathChanges.disconnect();
+      this.formulas.clear();
       this.view.contentDOM.removeEventListener("compositionstart", this.start);
       this.view.contentDOM.removeEventListener("compositionend", this.end);
       this.view.dom.ownerDocument.fonts?.removeEventListener("loadingdone", this.fonts);
     }
   });
-  return [field, worker, import_view2.EditorView.editorAttributes.of((view) => ({ class: [enabled(view.state) ? "an-kp-native-justify" : "", !plugin.previewPaused && plugin.settings.paragraphIndent && view.state.field(import_obsidian6.editorLivePreviewField, false) ? "an-prose-indent-enabled" : ""].filter(Boolean).join(" ") }))];
+  return [field, worker, mathTheme, import_view2.EditorView.editorAttributes.of((view) => ({ class: [enabled(view.state) ? "an-kp-native-justify" : "", !plugin.previewPaused && plugin.settings.paragraphIndent && view.state.field(import_obsidian6.editorLivePreviewField, false) ? "an-prose-indent-enabled" : ""].filter(Boolean).join(" ") }))];
 }
 
 // src/ui/book.ts
@@ -70961,8 +71364,8 @@ var ReferenceSuggest = class extends import_obsidian9.EditorSuggest {
     if (!m) return null;
     this.kind = m[1];
     this.math = inMath(editor, cursor);
-    const closing2 = m[0].includes("{") && editor.getLine(cursor.line).charAt(cursor.ch) === "}";
-    return { start: { line: cursor.line, ch: cursor.ch - m[0].length }, end: closing2 ? { line: cursor.line, ch: cursor.ch + 1 } : cursor, query: (m[2] || "").trim() };
+    const closing = m[0].includes("{") && editor.getLine(cursor.line).charAt(cursor.ch) === "}";
+    return { start: { line: cursor.line, ch: cursor.ch - m[0].length }, end: closing ? { line: cursor.line, ch: cursor.ch + 1 } : cursor, query: (m[2] || "").trim() };
   }
   getSuggestions(ctx) {
     return referenceSuggestions(this.plugin, this.kind, ctx.file.path, ctx.query, void 0, this.limit);
@@ -71613,9 +72016,9 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     toggle("paragraphIndent", t("\u6B63\u6587\u9996\u884C\u7F29\u8FDB\u4E24\u4E2A\u6C49\u5B57"), t("\u9605\u8BFB\u3001\u5B9E\u65F6\u9884\u89C8\u53CA\u5BFC\u51FA\u4E2D\u7684\u6587\u5B57\u6BB5\u843D\u9996\u884C\u7F29\u8FDB 2em\uFF1B\u4E0D\u5199\u5165\u7A7A\u683C\uFF0C\u9ED8\u8BA4\u5173\u95ED\u3002\u6807\u9898\u3001\u5217\u8868\u3001\u4EE3\u7801\u3001\u56FE\u6CE8\u548C\u8868\u683C\u4E0D\u7F29\u8FDB\u3002"));
     heading(t("Knuth\u2013Plass \u65AD\u884C\uFF08Beta\uFF09"));
     toggle("kpReading", t("\u9605\u8BFB\u89C6\u56FE\u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u6574\u6BB5\u4F18\u5316\u6B63\u6587\u53CA\u6570\u5B66\u73AF\u5883\u7684\u65AD\u884C\u548C\u95F4\u8DDD\uFF1B\u7A97\u53E3\u5BBD\u5EA6\u53D8\u5316\u540E\u91CD\u65B0\u6392\u7248\u3002\u9ED8\u8BA4\u5173\u95ED\uFF0C\u5B9E\u65F6\u9884\u89C8\u4E0E\u6E90\u7801\u4E0D\u53D7\u5F71\u54CD\u3002"));
-    toggle("kpLivePreview", t("\u5B9E\u65F6\u9884\u89C8\u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u4F18\u5316\u672A\u7F16\u8F91\u7684\u5355\u884C\u666E\u901A\u6BB5\u843D\u548C\u53EA\u8BFB\u6570\u5B66\u73AF\u5883\u6B63\u6587\uFF1B\u73AF\u5883\u5185\u652F\u6301\u516C\u5F0F\u548C\u94FE\u63A5\u3002\u5149\u6807\u6216\u9009\u533A\u8FDB\u5165\u65F6\u6062\u590D\u539F\u751F\u6392\u7248\uFF0C\u7F16\u8F91\u6807\u9898\u65F6\u4FDD\u6301\u539F\u751F\u3002\u9ED8\u8BA4\u5173\u95ED\u3002"));
+    toggle("kpLivePreview", t("\u5B9E\u65F6\u9884\u89C8\u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u4F18\u5316\u672A\u7F16\u8F91\u7684\u5355\u884C\u6B63\u6587\u53CA\u5176\u4E2D\u7684\u884C\u5185\u516C\u5F0F\uFF0C\u4E5F\u9002\u7528\u4E8E\u53EA\u8BFB\u6570\u5B66\u73AF\u5883\u3002\u5149\u6807\u6216\u9009\u533A\u8FDB\u5165\u6BB5\u843D\u65F6\u6062\u590D\u539F\u751F\u65AD\u884C\uFF0C\u89E6\u6478\u6EDA\u52A8\u505C\u6B62\u540E\u518D\u6392\u7248\u3002\u9ED8\u8BA4\u5173\u95ED\u3002"));
     if (import_obsidian12.Platform.isDesktopApp) toggle("kpPdf", t("PDF \u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u5728\u6700\u7EC8\u6253\u5370\u5BBD\u5EA6\u4E0B\u91CD\u65B0\u6392\u7248\u6B63\u6587\u53CA\u6570\u5B66\u73AF\u5883\uFF1BHTML \u5FEB\u7167\u4FDD\u7559\u6D4F\u89C8\u5668\u6392\u7248\u3002"));
-    description(t("\u652F\u6301 Proof\u3001Remark\u3001\u5B9A\u7406\u7B49\u73AF\u5883\u53CA\u9996\u884C\u7F29\u8FDB\uFF0C\u4FDD\u7559\u6807\u9898\u3001\u516C\u5F0F\u548C\u8BC1\u660E\u7ED3\u675F\u65B9\u6846\u3002\u5B9E\u65F6\u9884\u89C8\u4E2D\u6B63\u5728\u7F16\u8F91\u7684\u6BB5\u843D\u4F7F\u7528\u539F\u751F\u4E24\u7AEF\u5BF9\u9F50\uFF1B\u672A\u7F16\u8F91\u7684\u53EA\u8BFB\u73AF\u5883\u53EF\u4F7F\u7528 KP\u3002\u5217\u8868\u3001\u56FE\u7247\u3001\u663E\u5F0F\u6362\u884C\u548C\u4E0D\u652F\u6301\u6216\u8FC7\u957F\u7684\u5185\u5BB9\u4F7F\u7528\u6D4F\u89C8\u5668\u6392\u7248\uFF1B\u6682\u4E0D\u81EA\u52A8\u65AD\u8BCD\u3002"));
+    description(t("\u957F\u884C\u5185\u516C\u5F0F\u53EF\u5728 MathJax \u63D0\u4F9B\u7684\u5173\u7CFB\u7B26\u6216\u8FD0\u7B97\u7B26\u5904\u6362\u884C\u3002\u5206\u5F0F\u3001\u4E0A\u4E0B\u6807\u548C\u77ED\u516C\u5F0F\u4FDD\u6301\u5B8C\u6574\u3002\u4E24\u79CD\u89C6\u56FE\u540C\u65F6\u5F00\u542F\u65F6\uFF0C\u76F8\u90BB\u6B63\u6587\u6BB5\u843D\u4E4B\u95F4\u7559\u4E00\u884C\u3002\u5217\u8868\u3001\u56FE\u7247\u3001\u663E\u5F0F\u6362\u884C\u548C\u8FC7\u957F\u7684\u6BB5\u843D\u7531\u6D4F\u89C8\u5668\u6392\u7248\u3002"));
     group = "numbering";
     toggle("numbered", t("\u5B9A\u7406\u7C7B\u73AF\u5883\u81EA\u52A8\u7F16\u53F7"), t("Proof\u3001Remark\u3001Solution \u9ED8\u8BA4\u4E0D\u8BA1\u6570\u3002"));
     select("equationMode", t("\u516C\u5F0F\u81EA\u52A8\u7F16\u53F7"), { referenced: t("\u4EC5\u88AB\u5F15\u7528\u7684\u516C\u5F0F\uFF08\u5168\u5E93\u5224\u65AD\uFF09"), all: t("\u6240\u6709\u72EC\u7ACB\u516C\u5F0F\u5757"), none: t("\u5173\u95ED\u81EA\u52A8\u7F16\u53F7") }, t("\u4FDD\u7559\u663E\u5F0F \\tag\uFF1B\u53EA\u6709\u8FDB\u5165\u81EA\u52A8\u7F16\u53F7\u7684\u516C\u5F0F\u624D\u589E\u52A0\u8BA1\u6570\u5668\u3002"));
@@ -71720,7 +72123,7 @@ function createFloatLayout(options) {
   const actions = options.mode === "shrink-move" ? ["shrink", "move"] : options.mode === "move-shrink" ? ["move", "shrink"] : options.mode === "off" ? [] : [options.mode];
   let inactive = !template || !actions.length;
   if (!template && actions.length) report.fallback = "missing-probes";
-  const blocks = /* @__PURE__ */ new Map(), accepted = [], candidates2 = [];
+  const blocks = /* @__PURE__ */ new Map(), accepted = [], candidates = [];
   let pending2 = null, serial = 0;
   const plain2 = (node) => !!node?.matches("p") && !!node.textContent?.trim() && !node.querySelector('img,.math-block,mjx-container[display="true"],.callout,table,pre,iframe');
   const block = (node) => {
@@ -71746,7 +72149,7 @@ function createFloatLayout(options) {
     const following = [];
     for (let next = figure.nextElementSibling; plain2(next) && following.length < 3; next = next.nextElementSibling) following.push(next);
     figure.classList.add("an-float-figure");
-    candidates2.push({ figure: block(figure), previous: block(previous), following: following.map(block), done: false, action: 0 });
+    candidates.push({ figure: block(figure), previous: block(previous), following: following.map(block), done: false, action: 0 });
   }
   const samePage = (item, positions) => positions[item.start] && positions[item.end] && positions[item.start].page === positions[item.end].page;
   const valid = (trial, positions) => {
@@ -71789,7 +72192,7 @@ function createFloatLayout(options) {
         dirty = true;
       }
     }
-    for (const c of candidates2) {
+    for (const c of candidates) {
       if (c.done) continue;
       const previous = positions[c.previous.end], picture = positions[c.figure.start];
       if (!previous || !picture || !positions[c.figure.end]) return rollback("missing-measurements");
@@ -71838,7 +72241,7 @@ function createFloatLayout(options) {
 }
 
 // academic-typography:client
-var client_default = `var AcademicParagraphLayout=(()=>{var G=Object.defineProperty;var ae=Object.getOwnPropertyDescriptor;var le=Object.getOwnPropertyNames;var ce=Object.prototype.hasOwnProperty;var ue=(e,t)=>{for(var i in t)G(e,i,{get:t[i],enumerable:!0})},de=(e,t,i,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of le(t))!ce.call(e,r)&&r!==i&&G(e,r,{get:()=>t[r],enumerable:!(n=ae(t,r))||n.enumerable});return e};var pe=e=>de(G({},"__esModule",{value:!0}),e);var De={};ue(De,{createParagraphLayoutController:()=>He,hasParagraphSelection:()=>z,layoutParagraphs:()=>Re,layoutReadOnlyCallout:()=>Ae,restoreParagraphs:()=>Ee});function J(e,t,i=0,n=0){if(!Array.isArray(e)||!e.length||e.length>1200)return null;let r=typeof t=="number"?[t,t]:t;if(!Array.isArray(r)||r.length<1||r.length>2||[...r].some(s=>!Number.isFinite(s)||s<=0))return null;let a=r[0],l=r[1]??a,f=Math.max(a,l);if(!Number.isFinite(i)||i<0||i>=f||!Number.isFinite(n)||n<0)return null;let c=[0],h=[0],b=[0],u=[0],p=[0],m=-1;for(let s=0;s<e.length;s++){let o=e[s];if(!o||!Number.isFinite(o.width)||o.width<0)return null;if(o.type==="box"){if(o.width>f+1e-7)return null;m=s}else if(o.type==="glue"){if(!Number.isFinite(o.stretch)||!Number.isFinite(o.shrink)||o.stretch<0||o.shrink<0||o.shrink>o.width)return null}else if(o.type==="penalty"){if(!Number.isFinite(o.cost)||o.flagged!==void 0&&typeof o.flagged!="boolean")return null}else return null;if(c.push(c[s]+(o.type==="penalty"?0:o.width)),h.push(h[s]+(o.type==="glue"?o.stretch:0)),b.push(b[s]+(o.type==="glue"?o.shrink:0)),u.push(u[s]+(o.type==="box"?1:0)),p.push(m+1),![c[s+1],h[s+1],b[s+1]].every(Number.isFinite))return null}if(m<0)return null;let L=s=>{for(;s<e.length&&e[s].type==="glue";)s++;return s},y=L(0),d=[{to:y,next:y,naturalEnd:y,cost:0,extraWidth:0,flagged:!1,forced:!1,final:!1}];for(let s=y;s<e.length;s++){let o=e[s];if(o.type==="glue"&&s<m&&e[s-1]?.type==="box")d.push({to:s,next:L(s+1),naturalEnd:p[s],cost:0,extraWidth:0,flagged:!1,forced:!1,final:!1});else if(o.type==="penalty"&&o.cost<1e4&&(s<m||o.cost<=-1e4)){let w=s>m;if(d.push({to:s+1,next:L(s+1),naturalEnd:p[s],cost:o.cost,extraWidth:o.width,flagged:o.flagged===!0,forced:o.cost<=-1e4,final:w}),w)break}if(d.length>650)return null}if(d.at(-1).final||d.push({to:e.length,next:e.length,naturalEnd:m+1,cost:0,extraWidth:0,flagged:!1,forced:!0,final:!0}),d.length>650)return null;let g=[[void 0,{score:0,fitness:1,flagged:!1,lineCount:0},void 0,void 0]],N=0,v=0;for(let s=1;s<d.length;s++){let o=d[s],w=new Array(4);for(let k=s-1;k>=N;k--){if(++v>2e5)return null;let C=d[k].next,F=o.naturalEnd;if(C>=F||u[F]===u[C])continue;let B=c[F]-c[C]+o.extraWidth,_=b[F]-b[C];if(B-_>f+1e-7)break;let U=h[F]-h[C],se=U+n;for(let T of g[k]){if(!T)continue;if(++v>2e5)return null;let q=(T.lineCount===0?a:l)-(o.final?i:0);if(q<=0)continue;let H=q-B,E=0;if(H<-1e-7){if(_<=0)continue;E=H/_}else if(!o.final&&H>1e-7){if(U<=0)continue;E=H/se}if(!Number.isFinite(E)||E<-1-1e-7||E>2.5+1e-7)continue;E=Math.max(-1,Math.min(2.5,E)),!o.final&&H>1e-7&&n&&(E=H/U);let O=E<-.5?0:E<=.5?1:E<=1?2:3,D=(10+100*Math.abs(E)**3)**2;o.cost>=0?D+=o.cost**2:o.forced||(D-=o.cost**2),T.lineCount&&Math.abs(T.fitness-O)>1&&(D+=1e4),T.flagged&&o.flagged&&(D+=1e4),o.final&&T.lineCount&&B<q*.18&&(D+=1800*(1-B/(q*.18)));let X=T.score+D;Number.isFinite(X)&&(!w[O]||X<w[O].score)&&(w[O]={score:X,fitness:O,flagged:o.flagged,lineCount:T.lineCount+1,line:{from:C,to:o.to,ratio:E,final:o.final},previous:T})}}if(g.push(w),o.forced){if(!w.some(Boolean))return null;N=s}}let S=g.at(-1).filter(s=>!!s);if(!S.length)return null;let M=S.reduce((s,o)=>s.score<=o.score?s:o),R=[];for(let s=M;s?.line;s=s.previous)R.push(s.line);return R.reverse(),{lines:R,demerits:M.score}}var fe=new WeakMap;function x(e,t){fe.set(e,t)}var he=new WeakMap;function V(e,t,i={}){he.get(e.ownerDocument)?.trace(e,t,i)}function me(e){return!!e.closest('.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]')||e.isContentEditable}function Y(e){if(!me(e))return!1;let t=e.closest(".callout")||e;if(t.isContentEditable)return!0;let i=t.querySelector(":scope > .callout-title");for(let a of t.querySelectorAll('[contenteditable="true"],[contenteditable="plaintext-only"],input,textarea,select'))if(!i?.contains(a))return!0;let n=t.ownerDocument.activeElement;if(n&&t.contains(n)&&(n.matches("input,textarea,select")||n.isContentEditable))return!0;let r=t.ownerDocument.getSelection();return!!r&&!!(r.anchorNode&&t.contains(r.anchorNode)||r.focusNode&&t.contains(r.focusNode))}var W=new WeakMap,ge=120,be=4e3,ne=900,Z=12e3,ve='.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]',j='.an-algorithm,.callout[data-callout="algorithm"],table,li,figcaption,.phb-toc,.phb-frontmatter,.an-diagram-block,.an-diagram-caption,.callout-title,.an-media';function P(e,t){return e.closest(ve)&&(!t||!t.contains(e)||!t.closest('[contenteditable="false"]')||t.isContentEditable||!!t.querySelector(':scope > .callout-content :is([contenteditable="true"],[contenteditable="plaintext-only"],input,textarea)'))||e.isContentEditable}var ye=/^[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u,ie=/^[([{\uFF08\uFF3B\uFF5B\u3008\u300A\u300C\u300E\u3010\u3014\u3016\u3018\u301A\u2018\u201C]$/u,re=/^[)\\]}\uFF09\uFF3D\uFF5D\u3009\u300B\u300D\u300F\u3011\u3015\u3017\u3019\u301B\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B,.!?:;\u2019\u201D\u2026\u3041\u3043\u3045\u3047\u3049\u3063\u3083\u3085\u3087\u308E\u30A1\u30A3\u30A5\u30A7\u30A9\u30C3\u30E3\u30E5\u30E7\u30EE\u30F5\u30F6]$/u,ee=/[\\u00a0\\u202f\\u2060\\ufeff]/u;function A(e){return[...e.matches("p")?[e]:[],...e.querySelectorAll("p")]}function z(e){let t=e.ownerDocument.getSelection();if(!t||t.isCollapsed)return!1;for(let i=0;i<t.rangeCount;i++)try{if(t.getRangeAt(i).intersectsNode(e))return!0}catch{}return!1}function we(e,t){return e.textContent===t.text&&e.childNodes.length===t.lines.length&&t.lines.every((i,n)=>e.childNodes[n]===i)}function te(e){let t=[];for(let i of[...e.children])for(let n of[...i.childNodes])n.nodeType===1&&n.matches("span.an-kp-space")?t.push(...n.childNodes):n.nodeType===1&&n.matches("span.an-kp-math-end")?t.push(...n.childNodes):t.push(n);e.replaceChildren(...t)}function I(e,t){let i=W.get(e);if(i){if(t&&i.owner!==t)return;x(e,"native"),we(e,i)?e.replaceChildren(...i.nodes):e.childNodes.length===i.lines.length&&i.lines.every((n,r)=>e.childNodes[r]===n)&&te(e),i.marker===null?e.removeAttribute("data-an-kp"):e.setAttribute("data-an-kp",i.marker),i.hadClass||e.classList.remove("an-kp-paragraph"),i.hadQed||e.classList.remove("an-kp-qed"),i.classAttribute===null&&!e.classList.length&&e.removeAttribute("class"),W.delete(e)}else if(!t&&e.dataset.anKp==="1"){let n=[...e.children];if(!n.length||!n.every(r=>r.matches("span.an-kp-line")))return;te(e),e.removeAttribute("data-an-kp"),e.classList.remove("an-kp-paragraph","an-kp-qed"),e.classList.length||e.removeAttribute("class")}}function Ee(e){for(let t of A(e))I(t)}function oe(e){return e.matches('.callout:is([data-callout="proof"],[data-callout="pf"]) > .callout-content > p:last-child')&&e.ownerDocument.defaultView.getComputedStyle(e,"::after").content.replace(/["']/g,"")==="\\u25A1"}function Le(e,t){if(e.closest(j))return"excluded";if(P(e,t))return"editing";if(e.querySelector('[contenteditable],br,img,video,audio,iframe,button,input,textarea,select,canvas,pre,table,.math-block,mjx-container[display="true"],.phb-math[data-display="true"],.an-diagram-block'))return"unsupported-content";let i=e.ownerDocument.defaultView;if(!i)return"unsupported-style";let n=i.getComputedStyle(e);if(n.direction!=="ltr"||n.writingMode!=="horizontal-tb"||n.whiteSpace!=="normal"||!/^\\d+(?:\\.\\d+)?px$/.test(n.textIndent)||!["start","left","justify"].includes(n.textAlign))return"unsupported-style";for(let r of["::before","::after"]){let a=i.getComputedStyle(e,r).content;if(a&&!["none","normal",'""',"''"].includes(a)&&!(r==="::after"&&oe(e)))return"unsupported-style"}for(let r of e.children){if(!/^(A|EM|STRONG|B|I|S|DEL|MARK|U|SUB|SUP|CODE|SMALL|SPAN|MJX-CONTAINER|SVG)$/.test(r.tagName.toUpperCase()))return"unsupported-content";let a=i.getComputedStyle(r);if(a.cssFloat!=="none"||!["inline","inline-block","inline-flex"].includes(a.display)||a.position==="absolute"||a.position==="fixed")return"unsupported-style"}return null}function ke(e){let t=Intl.Segmenter;if(!t)return null;let i=[...new t(void 0,{granularity:"grapheme"}).segment(e.data)],n=[];for(let r of i){let a=r.segment,l=/^[\\t\\r\\n ]+$/u.test(a)?"space":ye.test(a)?"cjk":ie.test(a)||re.test(a)?"punct":"word",f=n.at(-1);f&&(l==="word"||l==="space")&&f.kind===l?(f.text+=a,f.end=r.index+a.length):n.push({node:e,start:r.index,end:r.index+a.length,text:a,kind:l})}return n}function $(e,t){if(!e||!t)return!0;let i=Array.from(e.text).at(-1)||"",n=Array.from(t.text)[0]||"";return!ie.test(i)&&!re.test(n)&&!ee.test(i)&&!ee.test(n)}function Se(e){let t=e.ownerDocument.defaultView.getComputedStyle(e);return e.getBoundingClientRect().width-(parseFloat(t.paddingLeft)||0)-(parseFloat(t.paddingRight)||0)-(parseFloat(t.borderLeftWidth)||0)-(parseFloat(t.borderRightWidth)||0)}function Te(e,t){let i=e.parentElement;if(!i?.matches(".callout-content"))return t;let n=i.parentElement?.querySelector(":scope > .callout-title");if(!n)return t;let r=e.ownerDocument.defaultView,a=r.getComputedStyle(n);if(a.cssFloat==="none")return t;let l=e.getBoundingClientRect(),f=n.getBoundingClientRect();if(f.bottom<=l.top+.5||f.top>=l.bottom)return t;let c=parseFloat(r.getComputedStyle(e).lineHeight);if(a.cssFloat!=="left"||!Number.isFinite(c)||f.top>l.top+1||f.bottom>l.top+c+1)return null;let h=t-Math.max(0,f.right-l.left+(parseFloat(a.marginRight)||0));return h>40?[h,t]:null}function xe(e){if(!oe(e))return 0;let t=K(e.ownerDocument,"an-kp-qed-probe");t.textContent="\\u25A1",e.appendChild(t);try{return t.getBoundingClientRect().width+(parseFloat(e.ownerDocument.defaultView.getComputedStyle(t).marginInlineStart)||0)}finally{t.remove()}}function Me(e,t){let i=e.ownerDocument.defaultView.getComputedStyle(e),n=parseFloat(i.fontSize)||16,r=e.getAttribute("class"),a=e.ownerDocument.createRange(),l=[];e.classList.add("an-kp-measure");try{if(e.ownerDocument.defaultView.getComputedStyle(e).whiteSpace!=="nowrap")return null;for(let f=0;f<t.length;f++){let c=t[f],h=t[f-1],b=t[f+1];h&&h.kind!=="space"&&c.kind!=="space"&&(h.kind==="cjk"||c.kind==="cjk")&&$(h,c)&&l.push({item:{type:"glue",width:0,stretch:n*.12,shrink:0}}),c.start!==void 0?(a.setStart(c.node,c.start),a.setEnd(c.node,c.end)):a.selectNode(c.node);let u=a.getBoundingClientRect().width;if(c.kind==="inline"){let m=e.ownerDocument.defaultView.getComputedStyle(c.node);u=c.node.getBoundingClientRect().width+(parseFloat(m.marginLeft)||0)+(parseFloat(m.marginRight)||0)}if(!Number.isFinite(u)||u<0)return null;let p=c.kind==="space"&&$(h,b)?{type:"glue",width:u,stretch:Math.max(u*.65,n*.12),shrink:u*.4}:{type:"box",width:u};if(l.push({item:p,unit:c}),l.length>ne)return null}return l}finally{r===null?e.removeAttribute("class"):e.setAttribute("class",r)}}function K(e,t){let i=e.createElement("span");return i.className=t,i}function Ce(e,t){let i=[...e.childNodes].reverse().find(a=>a.nodeType===3&&!!a.textContent?.trim()||a.nodeType===1&&!a.matches(".an-kp-space"));if(!i)return!1;let n=e.ownerDocument.createRange();n.selectNode(i);for(let a=0;a<3;a++){let l=e.getBoundingClientRect(),f=i.nodeType===1?i.getBoundingClientRect().right:n.getBoundingClientRect().right,c=l.right-f;if(Math.abs(c)<=.5)return!0;if(!Number.isFinite(c)||Math.abs(c)>l.width*.15)return!1;let h=t.filter(u=>c>0?u.stretch>0:parseFloat(u.node.style.width)>0),b=h.reduce((u,p)=>u+(c>0?p.stretch:parseFloat(p.node.style.width)),0);if(!b||c<-b)return!1;for(let u of h){let p=parseFloat(u.node.style.width),m=c>0?u.stretch:p;u.node.style.width=Math.max(0,p+c*m/b)+"px"}}let r=i.nodeType===1?i.getBoundingClientRect().right:n.getBoundingClientRect().right;return Math.abs(e.getBoundingClientRect().right-r)<2}function Ne(e,t,i,n){let r=Te(e,i),a=xe(e),l=parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).textIndent)||0;if(r===null||l>=(Array.isArray(r)?r[0]:r)-40)return"fallback";l&&(r=[(Array.isArray(r)?r[0]:r)-l,i]);let f=t.map(d=>d.item),c=J(f,r,a)||(a>0||Array.isArray(r)||t.some(d=>d.unit?.kind==="inline")?J(f,r,a,(parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).fontSize)||16)*2):null);if(!c)return V(e,"kp.fit",{solved:!1}),"fallback";if(c.lines.length<2)return"skip";let h=[...e.childNodes],b=e.textContent,u={nodes:h,lines:[],owner:n,marker:e.getAttribute("data-an-kp"),hadClass:e.classList.contains("an-kp-paragraph"),hadQed:e.classList.contains("an-kp-qed"),classAttribute:e.getAttribute("class"),text:b},p=0,m=[];for(let d=0;d<c.lines.length;d++){let g=c.lines[d],N=c.lines[d+1]?.from??t.length,v=K(e.ownerDocument,"an-kp-line"),S=[];d===0&&Array.isArray(r)&&(v.style.width=r[0]+l+"px"),d===0&&l&&(v.style.paddingInlineStart=l+"px");let M=g.to-1;for(;M>=g.from&&t[M].item.type!=="box";)M--;for(;p<N;p++){let R=t[p],s=R.unit;if(R.item.type==="glue"||s?.kind==="space"){let o=K(e.ownerDocument,"an-kp-space");s&&o.appendChild(e.ownerDocument.createTextNode(s.text));let w=p>=g.from&&p<=M,k=R.item,C=w?k.type==="glue"?k.width+g.ratio*(g.ratio<0?k.shrink:k.stretch):k.width:0;o.style.width=Math.max(0,C)+"px",w&&k.type==="glue"&&S.push({node:o,stretch:k.stretch}),v.appendChild(o)}else if(s){let o=s.start===void 0?s.node:e.ownerDocument.createTextNode(s.text);if(p===M&&o.nodeType===1&&o.matches(".math,.phb-math,mjx-container")){let w=K(e.ownerDocument,"an-kp-math-end");w.appendChild(o),v.appendChild(w)}else v.appendChild(o)}}u.lines.push(v),m.push(S)}e.replaceChildren(...u.lines),e.dataset.anKp="1",e.classList.add("an-kp-paragraph"),W.set(e,u),a&&e.classList.add("an-kp-qed");let L=u.lines.slice(0,-1).every((d,g)=>Ce(d,m[g])),y=Math.max(0,...u.lines.map(d=>d.scrollWidth-d.getBoundingClientRect().width));return V(e,"kp.fit",{solved:!0,calibrated:L,overflow:y,indent:l}),e.textContent!==b||!L||y>2?(I(e,n),"fallback"):"processed"}function Q(e,t,i){let n={processed:0,skipped:0,fallback:0};if(e.closest(j)||P(e,i)||z(e)){for(let l of A(e))x(l,e.closest(j)?"excluded":P(e,i)?"editing":"selection");return{processed:0,skipped:A(e).length,fallback:0}}let r=0,a=0;for(let l of A(e)){let f=W.get(l);if(t&&f?.owner&&f.owner!==t){n.skipped++;continue}I(l,t);let c=l.textContent||"",h=Le(l,i)||(c.trim()?c.length>be||a>=ge||r>=Z?"limit":null:"short");if(h){x(l,h),n.skipped++;continue}let b=Se(l);if(!Number.isFinite(b)||b<80){x(l,"narrow"),n.skipped++;continue}let u=[],p=!1;for(let d of l.childNodes)if(d.nodeType===3){let g=ke(d);if(!g){p=!0;break}u.push(...g)}else if(d.nodeType===1)u.push({node:d,text:d.textContent||"",kind:"inline"});else{p=!0;break}if(p||u.length>ne){x(l,p?"unsupported-content":"limit"),n.skipped++;continue}let m=u.length+u.filter((d,g)=>g>0&&u[g-1].kind!=="space"&&d.kind!=="space"&&(u[g-1].kind==="cjk"||d.kind==="cjk")&&$(u[g-1],d)).length;if(r+m>Z){x(l,"limit"),n.skipped++;continue}r+=m,a++;let L=Me(l,u);if(!L){x(l,"measure-failed"),n.fallback++;continue}let y=Ne(l,L,b,t);x(l,y==="processed"?"optimized":y==="fallback"?"cannot-fit":"short"),y==="processed"?n.processed++:y==="fallback"?n.fallback++:n.skipped++}return V(e,"kp.layout",n),n}function Re(e){return Q(e)}function Ae(e){return e.matches(".callout")&&!Y(e)?Q(e,void 0,e):{processed:0,skipped:0,fallback:0}}function He(e,t={}){let i={},n=e.ownerDocument,r=n.defaultView;if(!r||e.closest(j)||P(e))return{refresh(){},dispose(){}};let a=!1,l=!1,f,c=e.getBoundingClientRect().width,h=()=>typeof t.enabled=="function"?t.enabled():t.enabled!==!1,b=()=>m.observe(e,{childList:!0,characterData:!0,subtree:!0,attributes:!0,attributeFilter:["class","style","contenteditable","hidden","src","width","height"]}),u=()=>{if(f=void 0,!(a||P(e))){if(z(e)){l=!0;return}l=!1,m.disconnect();try{if(h())Q(e,i);else for(let v of A(e))I(v,i);c=e.getBoundingClientRect().width}catch(v){for(let S of A(e))I(S,i);t.onError?.(v)}finally{a||b()}}},p=()=>{!a&&f===void 0&&(f=r.setTimeout(u,70))},m=new MutationObserver(p),L=new ResizeObserver(()=>{let v=e.getBoundingClientRect().width;Math.abs(v-c)>.5&&p()}),y=new MutationObserver(p),d=new MutationObserver(p),g=v=>{let S=v.target;S&&(S.tagName==="LINK"||e.contains(S))&&p()},N=()=>{l&&!z(e)&&p()};return b(),L.observe(e),y.observe(n.body,{attributes:!0,attributeFilter:["class","style"]}),d.observe(n.head,{childList:!0,characterData:!0,subtree:!0}),n.fonts.addEventListener("loadingdone",p),n.addEventListener("load",g,!0),n.addEventListener("selectionchange",N),n.fonts.ready.then(p),p(),{refresh:p,dispose(){if(!a&&(a=!0,r.clearTimeout(f),m.disconnect(),L.disconnect(),y.disconnect(),d.disconnect(),n.fonts.removeEventListener("loadingdone",p),n.removeEventListener("load",g,!0),n.removeEventListener("selectionchange",N),!P(e)))for(let v of A(e))I(v,i)}}}return pe(De);})();
+var client_default = `var AcademicParagraphLayout=(()=>{var Y=Object.defineProperty;var Ne=Object.getOwnPropertyDescriptor;var Re=Object.getOwnPropertyNames;var Ae=Object.prototype.hasOwnProperty;var He=(e,t)=>{for(var r in t)Y(e,r,{get:t[r],enumerable:!0})},Pe=(e,t,r,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of Re(t))!Ae.call(e,n)&&n!==r&&Y(e,n,{get:()=>t[n],enumerable:!(i=Ne(t,n))||i.enumerable});return e};var De=e=>Pe(Y({},"__esModule",{value:!0}),e);var it={};He(it,{createParagraphLayoutController:()=>rt,hasParagraphSelection:()=>J,layoutParagraphs:()=>tt,layoutReadOnlyCallout:()=>nt,restoreParagraphs:()=>Ue});function Z(e,t,r=0,i=0,n=0){if(!Array.isArray(e)||!e.length||e.length>1200)return null;let o=typeof t=="number"?[t,t]:t;if(!Array.isArray(o)||o.length<1||o.length>2||[...o].some(d=>!Number.isFinite(d)||d<=0))return null;let l=o[0],s=o[1]??l,p=Math.max(l,s);if(!Number.isFinite(r)||r<0||r>=p||!Number.isFinite(i)||i<0||!Number.isFinite(n)||n<0)return null;let u=[0],c=[0],g=[0],m=[0],f=[0],h=[0],v=-1;for(let d=0;d<e.length;d++){let a=e[d];if(!a||!Number.isFinite(a.width)||a.width<0)return null;if(a.type==="box"){if(a.width>p+1e-7)return null;v=d}else if(a.type==="glue"){if(a.breakCost!==void 0&&(!Number.isFinite(a.breakCost)||a.breakCost<0)||!Number.isFinite(a.stretch)||!Number.isFinite(a.shrink)||a.stretch<0||a.shrink<0||a.shrink>a.width)return null}else if(a.type==="penalty"){if(!Number.isFinite(a.cost)||a.flagged!==void 0&&typeof a.flagged!="boolean")return null}else return null;if(u.push(u[d]+(a.type==="penalty"?0:a.width)),c.push(c[d]+(a.type==="glue"?a.stretch:0)),g.push(g[d]+(a.type==="glue"?a.shrink:0)),m.push(m[d]+(a.type==="box"?1:0)),n&&h.push(h[d]+(a.type==="box"&&a.math?a.width:0)),f.push(v+1),![u[d+1],c[d+1],g[d+1]].every(Number.isFinite))return null}if(v<0)return null;let b=d=>{for(;d<e.length&&e[d].type==="glue";)d++;return d},E=b(0),y=[{to:E,next:E,naturalEnd:E,cost:0,extraWidth:0,flagged:!1,forced:!1,final:!1}];for(let d=E;d<e.length;d++){let a=e[d];if(a.type==="glue"&&(a.breakCost??0)<1e4&&d<v&&e[d-1]?.type==="box")y.push({to:d,next:b(d+1),naturalEnd:f[d],cost:a.breakCost??0,extraWidth:0,flagged:!!a.breakCost,forced:!1,final:!1});else if(a.type==="penalty"&&a.cost<1e4&&(d<v||a.cost<=-1e4)){let k=d>v;if(y.push({to:d+1,next:b(d+1),naturalEnd:f[d],cost:a.cost,extraWidth:a.width,flagged:a.flagged===!0,forced:a.cost<=-1e4,final:k}),k)break}if(y.length>650)return null}if(y.at(-1).final||y.push({to:e.length,next:e.length,naturalEnd:v+1,cost:0,extraWidth:0,flagged:!1,forced:!0,final:!0}),y.length>650)return null;let S=[[void 0,{score:0,fitness:1,flagged:!1,lineCount:0},void 0,void 0]],w=0,x=0;for(let d=1;d<y.length;d++){let a=y[d],k=new Array(4);for(let T=d-1;T>=w;T--){if(++x>2e5)return null;let C=y[T].next,L=a.naturalEnd;if(C>=L||m[L]===m[C])continue;let D=u[L]-u[C]+a.extraWidth,Q=g[L]-g[C];if(D-Q>p+1e-7)break;let I=c[L]-c[C],Te=I+i;for(let R of S[T]){if(!R)continue;if(++x>2e5)return null;let B=(R.lineCount===0?l:s)-(a.final?r:0);if(B<=0)continue;let H=B-D,M=0,q=0;if(H<-1e-7){if(Q<=0)continue;M=H/Q}else if(!a.final&&H>1e-7){let se=n>0?h[L]-h[C]:0,Ce=R.flagged||a.flagged||se>B/2||se>0&&I<=1e-7&&D>=B*.7;if(n>0&&Ce&&H>I*1.6)M=I>0?1.6:0,q=H-M*I;else{if(I<=0)continue;M=H/Te}}if(!Number.isFinite(M)||M<-1-1e-7||M>2.5+1e-7)continue;M=Math.max(-1,Math.min(2.5,M)),!a.final&&H>1e-7&&i&&!q&&(M=H/I);let V=M<-.5?0:M<=.5?1:M<=1?2:3,F=(10+100*Math.abs(M)**3)**2;q&&(F+=2e5+1e5*(q/n)**2),a.cost>=0?F+=a.cost**2:a.forced||(F-=a.cost**2),R.lineCount&&Math.abs(R.fitness-V)>1&&(F+=1e4),R.flagged&&a.flagged&&(F+=1e4),a.final&&R.lineCount&&D<B*.18&&(F+=1800*(1-D/(B*.18)));let $=R.score+F;Number.isFinite($)&&(!k[V]||$<k[V].score)&&(k[V]={score:$,fitness:V,flagged:a.flagged,lineCount:R.lineCount+1,line:{from:C,to:a.to,ratio:M,final:a.final,...q?{slack:q}:{}},previous:R})}}if(S.push(k),a.forced){if(!k.some(Boolean))return null;w=d}}let P=S.at(-1).filter(d=>!!d);if(!P.length)return null;let N=P.reduce((d,a)=>d.score<=a.score?d:a),O=[];for(let d=N;d?.line;d=d.previous)O.push(d.line);return O.reverse(),{lines:O,demerits:N.score}}var Fe=/^[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u,ce=/^[([{\uFF08\uFF3B\uFF5B\u3008\u300A\u300C\u300E\u3010\u3014\u3016\u3018\u301A\u2018\u201C]$/u,ue=/^[)\\]}\uFF09\uFF3D\uFF5D\u3009\u300B\u300D\u300F\u3011\u3015\u3017\u3019\u301B\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B,.!?:;\u2019\u201D\u2026\u3041\u3043\u3045\u3047\u3049\u3063\u3083\u3085\u3087\u308E\u30A1\u30A3\u30A5\u30A7\u30A9\u30C3\u30E3\u30E5\u30E7\u30EE\u30F5\u30F6]$/u,ae=/[\\u00a0\\u202f\\u2060\\ufeff]/u,ee=/^[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF08\uFF09\uFF3B\uFF3D\uFF5B\uFF5D\u3008\u3009\u300A\u300B\u300C\u300D\u300E\u300F\u3010\u3011\u3014\u3015\u3016\u3017\u3018\u3019\u301A\u301B]$/u,le;function de(e,t=0){le??=new Intl.Segmenter(void 0,{granularity:"grapheme"});let r=[];for(let i of le.segment(e)){let n=i.segment,o=/^[\\t\\r\\n ]+$/u.test(n)?"space":Fe.test(n)?"cjk":ce.test(n)||ue.test(n)?"punct":"word",l=r.at(-1),s=t+i.index;l&&(o==="word"||o==="space")&&l.kind===o?(l.text+=n,l.end=s+n.length):r.push({start:s,end:s+n.length,text:n,kind:o})}return r}function te(e,t){if(!e||!t)return!0;let r=e.math?"":e.text.slice(-1),i=t.math?"":t.text[0]||"";return!ce.test(r)&&!ue.test(i)&&!ae.test(r)&&!ae.test(i)}function ne(e,t){return e.kind==="space"||t.kind==="space"?!1:(e.kind==="cjk"||t.kind==="cjk"||e.kind==="punct"&&ee.test(e.text)||t.kind==="punct"&&ee.test(t.text)||e.kind==="punct"&&/[,;]/.test(e.text)&&t.kind==="inline")&&te(e,t)}function pe(e,t,r,i){if(!e.math&&!t.math)return;let n=e.math?t:e;if(!te(e,t))return n.kind!=="punct"?void 0:{type:"glue",width:0,stretch:0,shrink:0,mathSpace:!0,breakCost:1e4};let o;if(n.kind==="cjk")o=r*.2;else if(n.kind==="punct"&&ee.test(n.text))o=/^[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B]$/u.test(n.text)?0:r*.1;else if(n.kind==="word"||n.math)o=i;else return;return{type:"glue",width:o,stretch:0,shrink:0,mathSpace:!0}}function fe(e,t,r,i,n){if(e.kind==="space"){if(i&&n&&!e.text.includes("	")){let o=pe(i,n,r,t);if(o)return o}if(te(i,n))return{type:"glue",width:t,stretch:Math.max(t*.65,r*.12),shrink:t*.4}}return{type:"box",width:t}}function he(e,t,r){return pe(t,r,e,0)??{type:"glue",width:0,stretch:e*.12,shrink:0}}function me(e){return e.type==="glue"&&e.mathSpace}function ge(e,t,r,i,n){let o=Z(e,t,r,0,n?i:0);return o||!(n||r>0||Array.isArray(t))?o:Z(e,t,r,i*2,n?i:0)}var Oe=48,Be=/^[=\u2260\u2261\u2248\u2243\u2245\u223C<>\u2264\u2265\u226A\u226B\u2208\u2209\u220B\u2282\u2283\u2286\u2287\u228A\u228B\u22A5\u2225\u2192\u2190\u2194\u21D2\u21D0\u21D4\u21A6\u221D\u2254]$/u,qe=/^[+\u2212\\-\xB1\u2213\xD7\xF7\u22C5\xB7\u222A\u2229\u2295\u2297\u2227\u2228]$/u,W=e=>parseFloat(e)||0;function be(e,t){let r=e.matches("mjx-container")?e:e.querySelector(":scope > mjx-container");if(!r||r.matches('[display="true"]'))return null;let i=r.querySelector(":scope > mjx-math");if(!i||i.children.length<3||i.children.length>256||!i.querySelector(":scope > mjx-break")||i.querySelector("a,mjx-merror,br")||r.children.length!==1||e!==r&&e.children.length!==1)return null;let n=e.ownerDocument.defaultView,o=n.getComputedStyle(i),l=n.getComputedStyle(e),s=i.getAttribute("data-latex"),p=s&&s.length<1024?JSON.stringify([s,i.childElementCount,i.className,o.font,o.fontSize,o.fontFamily,o.letterSpacing,o.wordSpacing,l.font,l.fontSize,l.marginLeft,l.marginRight,r.className,r.getAttribute("style"),i.getAttribute("style"),i.textContent]):"",u=p&&t.get(p);if(u)return u;let c=[],g=W(l.marginLeft),m=0,f=W(o.fontSize);for(let v of i.children)if(v.matches("mjx-break")){if(++m>Oe)return null;let b=v.nextElementSibling,E=b?.matches("mjx-mo")&&b.textContent?.trim()||"",y=Be.test(E)?65:qe.test(E)?145:0,S=v.getAttribute("size"),w=S==="3"?f*4/18:S==="4"?f*5/18:v.getBoundingClientRect().width;g>0&&y?(c.push({width:g,gap:w,cost:y,boundary:m}),g=0):g+=w}else{let b=n.getComputedStyle(v),E=v.getBoundingClientRect();if(!Number.isFinite(E.width)||v.getClientRects().length!==1)return null;g+=E.width+W(b.marginLeft)+W(b.marginRight)}if(g+=W(l.marginRight),!c.length||!(g>0))return null;c.push({width:g,gap:0,cost:0,boundary:0});let h=c.reduce((v,b)=>v+b.width+b.gap,0);if(h<=f*5&&c.splice(0,c.length,{width:h,gap:0,cost:0,boundary:0}),p&&e.ownerDocument.fonts.status==="loaded"){if(t.size>=192){let v=t.keys().next();v.done||t.delete(v.value)}t.set(p,c)}return c}function ve(e){return{type:"glue",width:e.gap,stretch:0,shrink:0,breakCost:e.cost}}function ye(e,t){let r=e.querySelector("mjx-math"),i=[...r.querySelectorAll(":scope > mjx-break")];if(t.some((o,l)=>!i[o-1]||l>0&&o<=t[l-1]))throw new Error("MathJax break changed during layout");let n=[e];for(let o=t.length-1;o>=0;o--){let l=i[t[o]-1],s=r.cloneNode(!1);s.removeAttribute("id");let p=s;for(let u=r.parentElement;u;u=u.parentElement){let c=u.cloneNode(!1);if(c.removeAttribute("id"),c.appendChild(s),s=c,u===e)break}for(s.classList.add("an-kp-continuation");r.lastChild&&r.lastChild!==l;)p.prepend(r.lastChild);p.prepend(l),n[o+1]=s}return n}function re(e){if(!e.querySelectorAll(".an-kp-line .an-kp-continuation").length)return;let r=null;for(let i of e.querySelectorAll(".an-kp-line mjx-container > mjx-math")){let n=i.closest(".an-kp-continuation");n&&r?(r.append(...i.childNodes),n.remove()):r=i}}function Ke(e){return!!e.closest('.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]')||e.isContentEditable}function we(e){if(!Ke(e))return!1;let t=e.closest(".callout")||e;if(t.isContentEditable)return!0;let r=t.querySelector(":scope > .callout-title");for(let o of t.querySelectorAll('[contenteditable="true"],[contenteditable="plaintext-only"],input,textarea,select'))if(!r?.contains(o))return!0;let i=t.ownerDocument.activeElement;if(i&&t.contains(i)&&(i.matches("input,textarea,select")||i.isContentEditable))return!0;let n=t.ownerDocument.getSelection();return!!n&&!!(n.anchorNode&&t.contains(n.anchorNode)||n.focusNode&&t.contains(n.focusNode))}function Ee(e,t,r=30){let i=e.ownerDocument,n=i.defaultView,o,l=!1,s=0,p=0,u=new Set,c=(b=r)=>{l||(n.clearTimeout(o),o=n.setTimeout(()=>{if(o=void 0,l||u.size||p)return;let E=s-Date.now();if(E>0){c(E);return}t()},b))},g=b=>{(b.pointerType==="touch"||b.pointerType==="pen")&&(u.add(b.pointerId),n.clearTimeout(o),o=void 0)},m=b=>{u.delete(b.pointerId)&&!u.size&&(s=Date.now()+180,c(180))},f=()=>{s=Date.now()+180,c(180)},h=b=>{b.type!=="touchstart"&&!p||(p=b.touches.length,p?(n.clearTimeout(o),o=void 0):(s=Date.now()+180,c(180)))},v=()=>{u.clear(),p=0,c()};return e.addEventListener("pointerdown",g,{passive:!0,capture:!0}),i.addEventListener("pointerup",m,{passive:!0,capture:!0}),i.addEventListener("pointercancel",m,{passive:!0,capture:!0}),e.addEventListener("scroll",f,{passive:!0,capture:!0}),e.addEventListener("touchstart",h,{passive:!0,capture:!0}),i.addEventListener("touchend",h,{passive:!0,capture:!0}),i.addEventListener("touchcancel",h,{passive:!0,capture:!0}),n.addEventListener("blur",v),{schedule:c,isIdle:()=>!l&&!u.size&&!p&&Date.now()>=s,dispose(){l=!0,n.clearTimeout(o),u.clear(),e.removeEventListener("pointerdown",g,!0),i.removeEventListener("pointerup",m,!0),i.removeEventListener("pointercancel",m,!0),e.removeEventListener("scroll",f,!0),n.removeEventListener("blur",v),e.removeEventListener("touchstart",h,!0),i.removeEventListener("touchend",h,!0),i.removeEventListener("touchcancel",h,!0)}}}var ie=new WeakMap;function xe(e){let t=ie.get(e);if(t)return t;let r=e.defaultView,i=new Set,n=new Set,o=new Map,l,s=()=>{if(l=void 0,!p.isIdle())return;let f=performance.now()+5;for(let h of i)if(i.delete(h),h(),performance.now()>=f)break;i.size&&(l=r.requestAnimationFrame(s))},p=Ee(e.body,()=>{i.size&&l===void 0&&s()},65),u=()=>{o.clear();for(let f of n)f()},c=new MutationObserver(u);c.observe(e.body,{attributes:!0,attributeFilter:["class","style"]}),c.observe(e.head,{childList:!0,characterData:!0,subtree:!0}),e.fonts.addEventListener("loadingdone",u);let g=f=>{f.target?.tagName==="LINK"&&u()};e.addEventListener("load",g,!0);let m={cache:o,add(f){!i.size&&l===void 0&&p.schedule(),i.add(f)},subscribe(f){n.add(f)},remove(f,h){i.delete(f),n.delete(h),!n.size&&(p.dispose(),l!==void 0&&r.cancelAnimationFrame(l),c.disconnect(),e.fonts.removeEventListener("loadingdone",u),e.removeEventListener("load",g,!0),ie.delete(e))}};return ie.set(e,m),m}var je=new WeakMap;function A(e,t){je.set(e,t)}var ze=new WeakMap;function _(e,t,r={}){ze.get(e.ownerDocument)?.trace(e,t,r)}var U=new WeakMap,Ve=120,We=4e3,Le=900,Se=12e3,_e='.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]',G='.an-algorithm,.callout[data-callout="algorithm"],table,li,figcaption,.phb-toc,.phb-frontmatter,.an-diagram-block,.an-diagram-caption,.callout-title,.an-media';function K(e,t){return e.closest(_e)&&(!t||!t.contains(e)||!t.closest('[contenteditable="false"]')||t.isContentEditable||!!t.querySelector(':scope > .callout-content :is([contenteditable="true"],[contenteditable="plaintext-only"],input,textarea)'))||e.isContentEditable}function j(e){return[...e.matches("p")?[e]:[],...e.querySelectorAll("p")]}function J(e){let t=e.ownerDocument.getSelection();if(!t||t.isCollapsed)return!1;for(let r=0;r<t.rangeCount;r++)try{if(t.getRangeAt(r).intersectsNode(e))return!0}catch{}return!1}function Xe(e,t){return e.textContent===t.text&&e.childNodes.length===t.lines.length&&t.lines.every((r,i)=>e.childNodes[i]===r)}function ke(e){re(e);let t=[];for(let r of[...e.children])for(let i of[...r.childNodes])i.nodeType===1&&i.matches("span.an-kp-space")?t.push(...i.childNodes):i.nodeType===1&&i.matches("span.an-kp-math-end")?t.push(...i.childNodes):t.push(i);e.replaceChildren(...t)}function z(e,t){let r=U.get(e);if(r){if(t&&r.owner!==t)return;A(e,"native"),Xe(e,r)?(re(e),e.replaceChildren(...r.nodes)):e.childNodes.length===r.lines.length&&r.lines.every((i,n)=>e.childNodes[n]===i)&&ke(e),r.marker===null?e.removeAttribute("data-an-kp"):e.setAttribute("data-an-kp",r.marker),r.hadClass||e.classList.remove("an-kp-paragraph"),r.hadQed||e.classList.remove("an-kp-qed"),r.classAttribute===null&&!e.classList.length&&e.removeAttribute("class"),U.delete(e)}else if(!t&&e.dataset.anKp==="1"){let i=[...e.children];if(!i.length||!i.every(n=>n.matches("span.an-kp-line")))return;ke(e),e.removeAttribute("data-an-kp"),e.classList.remove("an-kp-paragraph","an-kp-qed"),e.classList.length||e.removeAttribute("class")}}function Ue(e){for(let t of j(e))z(t)}function Me(e){return e.matches('.callout:is([data-callout="proof"],[data-callout="pf"]) > .callout-content > p:last-child')&&e.ownerDocument.defaultView.getComputedStyle(e,"::after").content.replace(/["']/g,"")==="\\u25A1"}function Ge(e,t){if(e.closest(G))return"excluded";if(K(e,t))return"editing";if(e.querySelector('[contenteditable],br,img,video,audio,iframe,button,input,textarea,select,canvas,pre,table,.math-block,mjx-container[display="true"],.phb-math[data-display="true"],.an-diagram-block'))return"unsupported-content";let r=e.ownerDocument.defaultView;if(!r)return"unsupported-style";let i=r.getComputedStyle(e);if(i.direction!=="ltr"||i.writingMode!=="horizontal-tb"||i.whiteSpace!=="normal"||!/^\\d+(?:\\.\\d+)?px$/.test(i.textIndent)||!["start","left","justify"].includes(i.textAlign))return"unsupported-style";for(let n of["::before","::after"]){let o=r.getComputedStyle(e,n).content;if(o&&!["none","normal",'""',"''"].includes(o)&&!(n==="::after"&&Me(e)))return"unsupported-style"}for(let n of e.children){if(!/^(A|EM|STRONG|B|I|S|DEL|MARK|U|SUB|SUP|CODE|SMALL|SPAN|MJX-CONTAINER|SVG)$/.test(n.tagName.toUpperCase()))return"unsupported-content";let o=r.getComputedStyle(n);if(o.cssFloat!=="none"||!["inline","inline-block","inline-flex"].includes(o.display)||o.position==="absolute"||o.position==="fixed")return"unsupported-style"}return null}function Je(e){let t=e.ownerDocument.defaultView.getComputedStyle(e);return e.getBoundingClientRect().width-(parseFloat(t.paddingLeft)||0)-(parseFloat(t.paddingRight)||0)-(parseFloat(t.borderLeftWidth)||0)-(parseFloat(t.borderRightWidth)||0)}function Qe(e,t){let r=e.parentElement;if(!r?.matches(".callout-content"))return t;let i=r.parentElement?.querySelector(":scope > .callout-title");if(!i)return t;let n=e.ownerDocument.defaultView,o=n.getComputedStyle(i);if(o.cssFloat==="none")return t;let l=e.getBoundingClientRect(),s=i.getBoundingClientRect();if(s.bottom<=l.top+.5||s.top>=l.bottom)return t;let p=parseFloat(n.getComputedStyle(e).lineHeight);if(o.cssFloat!=="left"||!Number.isFinite(p)||s.top>l.top+1||s.bottom>l.top+p+1)return null;let u=t-Math.max(0,s.right-l.left+(parseFloat(o.marginRight)||0));return u>40?[u,t]:null}function $e(e){if(!Me(e))return 0;let t=X(e.ownerDocument,"an-kp-qed-probe");t.textContent="\\u25A1",e.appendChild(t);try{return t.getBoundingClientRect().width+(parseFloat(e.ownerDocument.defaultView.getComputedStyle(t).marginInlineStart)||0)}finally{t.remove()}}function Ye(e,t,r){let i=e.ownerDocument.defaultView.getComputedStyle(e),n=parseFloat(i.fontSize)||16,o=e.getAttribute("class"),l=e.ownerDocument.createRange(),s=[];e.classList.add("an-kp-measure");try{if(e.ownerDocument.defaultView.getComputedStyle(e).whiteSpace!=="nowrap")return null;for(let p=0;p<t.length;p++){let u=t[p],c=t[p-1],g=t[p+1];if(c&&ne(c,u)&&s.push({item:he(n,c,u)}),u.kind==="inline"){let m=u.node,f=u.math&&be(m,r);if(f)for(let h of f)s.push({item:{type:"box",width:h.width,math:!0},unit:u}),h.boundary&&s.push({item:ve(h),boundary:h.boundary});else{let h=e.ownerDocument.defaultView.getComputedStyle(m),v=m.getBoundingClientRect().width+(parseFloat(h.marginLeft)||0)+(parseFloat(h.marginRight)||0);s.push({item:{type:"box",width:v,math:u.math},unit:u})}}else{l.setStart(u.node,u.start),l.setEnd(u.node,u.end);let m=l.getBoundingClientRect().width;s.push({item:fe(u,m,n,c,g),unit:u})}if(s.length>Le)return null}return s}finally{o===null?e.removeAttribute("class"):e.setAttribute("class",o)}}function X(e,t){let r=e.createElement("span");return r.className=t,r}function Ze(e,t){let r=[...e.childNodes].reverse().find(o=>o.nodeType===3&&!!o.textContent?.trim()||o.nodeType===1&&!o.matches(".an-kp-space"));if(!r)return!1;let i=e.ownerDocument.createRange();i.selectNode(r);for(let o=0;o<3;o++){let l=e.getBoundingClientRect(),s=r.nodeType===1?r.getBoundingClientRect().right:i.getBoundingClientRect().right,p=l.right-s;if(Math.abs(p)<=.5)return!0;if(!Number.isFinite(p)||Math.abs(p)>l.width*.15)return!1;let u=t.filter(g=>p>0?g.stretch>0:parseFloat(g.node.style.width)>0),c=u.reduce((g,m)=>g+(p>0?m.stretch:parseFloat(m.node.style.width)),0);if(!c||p<-c)return!1;for(let g of u){let m=parseFloat(g.node.style.width),f=p>0?g.stretch:m;g.node.style.width=Math.max(0,m+p*f/c)+"px"}}let n=r.nodeType===1?r.getBoundingClientRect().right:i.getBoundingClientRect().right;return Math.abs(e.getBoundingClientRect().right-n)<2}function et(e,t,r,i){let n=Qe(e,r),o=$e(e),l=parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).textIndent)||0;if(n===null||l>=(Array.isArray(n)?n[0]:n)-40)return"fallback";l&&(n=[(Array.isArray(n)?n[0]:n)-l,r]);let s=t.map(w=>w.item),p=parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).fontSize)||16,u=s.some(w=>w.type==="box"&&w.math),c=ge(s,n,o,p,u);if(!c)return _(e,"kp.fit",{solved:!1}),"fallback";if(c.lines.length<2&&!s.some(me))return"skip";let g=[...e.childNodes],m=e.textContent,f={nodes:g,lines:[],owner:i,marker:e.getAttribute("data-an-kp"),hadClass:e.classList.contains("an-kp-paragraph"),hadQed:e.classList.contains("an-kp-qed"),classAttribute:e.getAttribute("class"),text:m},h=new Map;for(let w of c.lines){let x=t[w.to]?.boundary;if(!x)continue;let P=t[w.to-1].unit,N=h.get(P)??[];N.push(x),h.set(P,N)}let v=new Map;for(let[w,x]of h)v.set(w,ye(w.node,x));let b=0,E=[];for(let w=0;w<c.lines.length;w++){let x=c.lines[w],P=c.lines[w+1]?.from??t.length,N=X(e.ownerDocument,"an-kp-line"),O=[];w===0&&Array.isArray(n)&&(N.style.width=n[0]+l+"px"),w===0&&l&&(N.style.paddingInlineStart=l+"px");let d=x.to-1;for(;d>=x.from&&t[d].item.type!=="box";)d--;for(;b<P;b++){let a=t[b],k=a.unit;if(!a.boundary){if(a.item.type==="glue"||k?.kind==="space"){let T=X(e.ownerDocument,"an-kp-space");k&&T.appendChild(e.ownerDocument.createTextNode(k.text));let C=b>=x.from&&b<=d,L=a.item,D=C?L.type==="glue"?L.width+x.ratio*(x.ratio<0?L.shrink:L.stretch):L.width:0;T.style.width=Math.max(0,D)+"px",C&&L.type==="glue"&&!L.mathSpace&&O.push({node:T,stretch:L.stretch}),N.appendChild(T)}else if(k){if(b>x.from&&t[b-1]?.boundary)continue;let T=k.start===void 0?v.get(k)?.shift()??k.node:e.ownerDocument.createTextNode(k.text);if(t[d]?.unit===k&&T.nodeType===1&&T.matches(".math,.phb-math,mjx-container")){let C=X(e.ownerDocument,"an-kp-math-end");C.appendChild(T),N.appendChild(C)}else N.appendChild(T)}}}f.lines.push(N),E.push(O)}e.replaceChildren(...f.lines),e.dataset.anKp="1",e.classList.add("an-kp-paragraph"),U.set(e,f),o&&e.classList.add("an-kp-qed");let y=f.lines.slice(0,-1).every((w,x)=>!!c.lines[x].slack||Ze(w,E[x])),S=Math.max(0,...f.lines.map(w=>w.scrollWidth-w.getBoundingClientRect().width));return _(e,"kp.fit",{solved:!0,calibrated:y,overflow:S,indent:l}),e.textContent!==m||!y||S>2?(z(e,i),"fallback"):"processed"}function oe(e,t,r,i=new Map){let n={processed:0,skipped:0,fallback:0};if(e.closest(G)||K(e,r)||J(e)){for(let s of j(e))A(s,e.closest(G)?"excluded":K(e,r)?"editing":"selection");return{processed:0,skipped:j(e).length,fallback:0}}let o=0,l=0;for(let s of j(e)){let p=U.get(s);if(t&&p?.owner&&p.owner!==t){n.skipped++;continue}z(s,t);let u=s.textContent||"",c=Ge(s,r)||(u.trim()?u.length>We||l>=Ve||o>=Se?"limit":null:"short");if(c){A(s,c),n.skipped++;continue}let g=Je(s);if(!Number.isFinite(g)||g<80){A(s,"narrow"),n.skipped++;continue}let m=[],f=!1;for(let E of s.childNodes)if(E.nodeType===3){if(!Intl.Segmenter){f=!0;break}for(let y of de(E.data))m.push({...y,node:E})}else if(E.nodeType===1)m.push({node:E,text:E.textContent||"",kind:"inline",math:E.matches(".math,.math-inline,.phb-math,mjx-container")});else{f=!0;break}if(f||m.length>Le){A(s,f?"unsupported-content":"limit"),n.skipped++;continue}let h=m.length+m.filter((E,y)=>y>0&&ne(m[y-1],E)).length;if(o+h>Se){A(s,"limit"),n.skipped++;continue}o+=h,l++;let v=Ye(s,m,i);if(!v){A(s,"measure-failed"),n.fallback++;continue}let b=et(s,v,g,t);A(s,b==="processed"?"optimized":b==="fallback"?"cannot-fit":"short"),b==="processed"?n.processed++:b==="fallback"?n.fallback++:n.skipped++}return _(e,"kp.layout",n),n}function tt(e){return oe(e)}function nt(e){return e.matches(".callout")&&!we(e)?oe(e,void 0,e):{processed:0,skipped:0,fallback:0}}function rt(e,t={}){let r={},i=e.ownerDocument;if(!i.defaultView||e.closest(G)||K(e))return{refresh(){},dispose(){}};let o=xe(i),l=!1,s=!1,p=!1,u=e.getBoundingClientRect().width,c=new Set,g=()=>typeof t.enabled=="function"?t.enabled():t.enabled!==!1,m=()=>v.observe(e,{childList:!0,characterData:!0,subtree:!0,attributes:!0,attributeFilter:["class","style","contenteditable","hidden","src","width","height"]}),f=()=>{if(l||K(e)){c.clear();return}if(J(e)){s=!0;return}s=!1,p&&(u=e.getBoundingClientRect().width,p=!1);let y=c.values().next();if(y.done)return;let S=y.value;if(c.delete(S),c.size&&o.add(f),!!e.contains(S)){v.disconnect();try{g()?oe(S,r,void 0,o.cache):z(S,r)}catch(w){z(S,r),t.onError?.(w)}finally{l||m()}}},h=()=>{if(!l){p=!0,c.clear();for(let y of j(e))c.add(y);c.size&&o.add(f)}},v=new MutationObserver(y=>{for(let S of y){let x=(S.target.nodeType===1?S.target:S.target.parentElement)?.closest("p");if(!x||!e.contains(x)){h();return}c.add(x)}c.size&&o.add(f)}),b=new ResizeObserver(()=>{let y=e.getBoundingClientRect().width;Math.abs(y-u)>.5&&(u=y,h())}),E=()=>{s&&!J(e)&&o.add(f)};return m(),b.observe(e),o.subscribe(h),e.addEventListener("load",h,!0),i.addEventListener("selectionchange",E),h(),{refresh:h,dispose(){if(l=!0,c.clear(),o.remove(f,h),v.disconnect(),b.disconnect(),e.removeEventListener("load",h,!0),i.removeEventListener("selectionchange",E),!K(e))for(let y of j(e))z(y,r)}}}return De(it);})();
 `;
 
 // src/export/pdf-postprocess.ts
@@ -72805,7 +73208,7 @@ async function diagramProcessor(app, source, el, ctx) {
 var diagrams_default = '.an-diagram-modal {\n  width: min(850px, 96vw);\n}\n.an-diagram-toolbar,\n.an-diagram-fields,\n.an-diagram-arrow-list {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px;\n  margin: 12px 0;\n}\n.an-diagram-editor label {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.an-diagram-editor input[type=text] {\n  min-width: 140px;\n  max-width: 100%;\n}\n.an-diagram-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 10px;\n  max-width: 420px;\n  margin: 16px auto;\n}\n.an-diagram-grid[data-grid="3"] {\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n.an-diagram-grid button {\n  min-height: 48px;\n  height: auto;\n  overflow-wrap: anywhere;\n}\n.an-diagram-grid button[aria-pressed=true] {\n  background: var(--background-modifier-hover);\n}\n.an-diagram-grid button:is(.is-selected, .is-start) {\n  outline: 2px solid var(--interactive-accent);\n  outline-offset: 2px;\n}\n.an-diagram-arrow-list button[aria-pressed=true] {\n  border-color: var(--interactive-accent);\n}\n.an-diagram-figure {\n  display: block;\n  width: 100%;\n  margin: 1em auto;\n  text-align: center;\n  break-inside: avoid;\n}\n.an-diagram-svg {\n  display: block;\n  width: 100%;\n  max-width: 700px;\n  height: auto;\n  margin: auto;\n  color: var(--text-normal,currentColor);\n}\n.an-diagram-math-stage {\n  position: fixed;\n  left: -10000px;\n  top: 0;\n  font-size: 20px;\n  opacity: 0;\n  pointer-events: none;\n  white-space: nowrap;\n}\n.an-diagram-math-stage mjx-container {\n  font-size: 20px;\n}\n.an-diagram-interactive-arrow {\n  cursor: pointer;\n}\n.an-diagram-interactive-arrow.is-selected {\n  color: var(--interactive-accent);\n}\n.an-diagram-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin: 8px 0;\n}\n.an-diagram-caption {\n  display: flex;\n  justify-content: center;\n  font-size: .9em;\n  margin-top: .5em;\n}\n.an-diagram-caption[hidden] {\n  display: none;\n}\n.an-diagram-status {\n  color: var(--text-muted);\n  margin: 8px 0;\n}\n.block-language-tikz svg {\n  max-width: 100%;\n  height: auto;\n}\n@media print {\n  .an-diagram-actions,\n  .an-diagram-edit {\n    display: none;\n  }\n  .an-diagram-block,\n  .an-diagram-figure,\n  .block-language-tikz {\n    break-inside: avoid;\n  }\n}\n';
 
 // src/styles/typography.css
-var typography_default = 'body.an-active p.an-kp-paragraph,\nbody.phb-export p.an-kp-paragraph {\n  text-indent: 0 !important;\n}\n.an-kp-math-end {\n  display: inline-block;\n}\n.an-kp-math-end > :is(.math, .phb-math, mjx-container),\n.an-kp-math-end > :is(.math, .phb-math) > mjx-container {\n  margin-inline-end: 0 !important;\n}\nbody.an-active.an-prose-indent .markdown-rendered p,\nbody.an-active.an-prose-indent .markdown-rendered .callout > .callout-content p,\nbody.phb-export.an-prose-indent .markdown-rendered p {\n  text-indent: 2em;\n}\nbody.an-prose-indent :is(li, table, figcaption, .callout-title, .an-diagram-caption, .an-media, .phb-toc, .phb-frontmatter, .an-diagram-block) p {\n  text-indent: 0 !important;\n}\nbody.an-prose-indent p:has(> img, > .image-embed, > .math-block) {\n  text-indent: 0 !important;\n}\n.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-break)),\n.an-kp-native-justify .callout:not(.an-media, .an-algorithm, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl], [data-callout=algorithm]) > .callout-content > p:not(.an-kp-paragraph) {\n  text-align: justify;\n  text-align-last: start;\n}\n.an-prose-indent-enabled .cm-line.an-prose-start {\n  text-indent: 2em;\n}\n.an-prose-indent-enabled .cm-line.an-prose-line:not(.an-prose-start) {\n  text-indent: 0;\n}\n.an-kp-paragraph > .an-kp-line {\n  display: inline-block;\n  box-sizing: border-box;\n  width: 100%;\n  vertical-align: top;\n  white-space: nowrap;\n  text-align: start;\n  text-indent: 0;\n  font: inherit;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.an-kp-line > .an-kp-space {\n  display: inline-block;\n  height: 0;\n  line-height: 0;\n  font-size: 0;\n  white-space: pre;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.an-active p.an-kp-measure,\nbody.phb-export p.an-kp-measure {\n  white-space: nowrap !important;\n}\n.an-kp-live-line {\n  white-space: nowrap;\n}\n.an-kp-live-gap {\n  display: inline-block;\n  white-space: pre;\n  font-size: 0;\n  line-height: 0;\n  height: 0;\n  letter-spacing: 0;\n  word-spacing: 0;\n}\n.an-kp-qed > .an-kp-line:last-child::after {\n  content: "\\25a1";\n  float: right;\n  margin-inline-start: .75em;\n  font-style: normal;\n  font-weight: 400;\n  color: inherit;\n}\n.an-kp-qed-probe {\n  font-style: normal;\n  font-weight: 400;\n  margin-inline-start: .75em;\n}\nbody.an-active.an-prose-indent .markdown-rendered p.an-prose-continuation,\nbody.an-active.an-prose-indent .callout-content p.an-prose-continuation,\nbody.phb-export.an-prose-indent p.an-prose-continuation {\n  text-indent: 0 !important;\n}\n';
+var typography_default = 'body.an-active p.an-kp-paragraph,\nbody.phb-export p.an-kp-paragraph {\n  text-indent: 0 !important;\n}\n.an-kp-math-end {\n  display: inline-block;\n}\n.an-kp-line .an-kp-continuation {\n  margin-inline-start: 0 !important;\n}\n.an-kp-line .an-kp-continuation mjx-math > mjx-break:first-child {\n  display: none !important;\n}\n.an-kp-line mjx-math > mjx-break,\n.an-kp-measure mjx-math > mjx-break,\n.an-kp-live-line mjx-math > mjx-break {\n  white-space: nowrap !important;\n}\n.an-kp-math-end > :is(.math, .phb-math, mjx-container),\n.an-kp-math-end > :is(.math, .phb-math) > mjx-container {\n  margin-inline-end: 0 !important;\n}\nbody.an-active.an-prose-indent .markdown-rendered p,\nbody.an-active.an-prose-indent .markdown-rendered .callout > .callout-content p,\nbody.phb-export.an-prose-indent .markdown-rendered p {\n  text-indent: 2em;\n}\nbody.an-prose-indent :is(li, table, figcaption, .callout-title, .an-diagram-caption, .an-media, .phb-toc, .phb-frontmatter, .an-diagram-block) p {\n  text-indent: 0 !important;\n}\nbody.an-prose-indent p:has(> img, > .image-embed, > .math-block) {\n  text-indent: 0 !important;\n}\n.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-line)),\n.an-kp-native-justify .callout:not(.an-media, .an-algorithm, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl], [data-callout=algorithm]) > .callout-content > p:not(.an-kp-paragraph) {\n  text-align: justify;\n  text-align-last: start;\n}\n.an-prose-indent-enabled .cm-line.an-prose-start {\n  text-indent: 2em;\n}\n.an-prose-indent-enabled .cm-line.an-prose-line:not(.an-prose-start) {\n  text-indent: 0;\n}\n.an-kp-paragraph > .an-kp-line {\n  display: inline-block;\n  box-sizing: border-box;\n  width: 100%;\n  vertical-align: top;\n  white-space: nowrap;\n  text-align: start;\n  text-indent: 0;\n  font: inherit;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.an-kp-line > .an-kp-space {\n  display: inline-block;\n  height: 0;\n  line-height: 0;\n  font-size: 0;\n  white-space: pre;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.an-active p.an-kp-measure,\nbody.phb-export p.an-kp-measure {\n  white-space: nowrap !important;\n}\np.an-kp-measure > :is(.math, .math-inline, .phb-math),\n.an-kp-line > :is(.math, .math-inline, .phb-math),\n.an-kp-math-end > :is(.math, .math-inline, .phb-math) {\n  display: inline-block;\n  white-space: nowrap;\n}\n.an-kp-live-line {\n  white-space: nowrap;\n}\n.an-kp-live-gap {\n  display: inline-block;\n  white-space: pre;\n  font-size: 0;\n  line-height: 0;\n  height: 0;\n  letter-spacing: 0;\n  word-spacing: 0;\n}\n.an-kp-qed > .an-kp-line:last-child::after {\n  content: "\\25a1";\n  float: right;\n  margin-inline-start: .75em;\n  font-style: normal;\n  font-weight: 400;\n  color: inherit;\n}\n.an-kp-qed-probe {\n  font-style: normal;\n  font-weight: 400;\n  margin-inline-start: .75em;\n}\nbody.an-active.an-prose-indent .markdown-rendered p.an-prose-continuation,\nbody.an-active.an-prose-indent .callout-content p.an-prose-continuation,\nbody.phb-export.an-prose-indent p.an-prose-continuation {\n  text-indent: 0 !important;\n}\n.an-match-paragraph-spacing .markdown-reading-view .markdown-preview-section > .el-p + .el-p > p {\n  margin-block-start: 1lh;\n}\n';
 
 // src/styles/callouts.css
 var callouts_default = '/* @settings\nname: Academic Notes\nname.zh: \u6570\u5B66\u6846\u4E0E\u5B66\u672F\u6392\u7248\nid: academic-notes\nsettings:\n  - id: phb-border-width\n    title: Border width\n    title.zh: \u8FB9\u6846\u7C97\u7EC6\n    type: variable-number-slider\n    default: 1.4\n    min: 0.6\n    max: 3\n    step: 0.2\n    format: px\n  - id: phb-radius\n    title: Corner radius\n    title.zh: \u5706\u89D2\u5927\u5C0F\n    type: variable-number-slider\n    default: 6\n    min: 0\n    max: 16\n    step: 1\n    format: px\n  - id: an-motif-size\n    title: Corner motif size\n    title.zh: \u89D2\u6807\u5927\u5C0F\n    type: variable-number-slider\n    default: 27\n    min: 20\n    max: 44\n    step: 1\n    format: px\n  - id: an-motif-opacity\n    title: Corner motif opacity\n    title.zh: \u89D2\u6807\u4E0D\u900F\u660E\u5EA6\n    type: variable-number-slider\n    default: 0.33\n    min: 0.1\n    max: 1\n    step: 0.05\n*/\nbody {\n  --phb-border-width: 1.4px;\n  --phb-radius: 6px;\n  --phb-surface: #fff;\n  --phb-text: var(--text-normal, #24372e);\n  --phb-font: var(--font-text, var(--font-interface, sans-serif));\n  --phb-badge-ink: #fff;\n  --phb-tint: 6%;\n  --phb-def: color-mix(in srgb, var(--text-accent, #247651) 82%, #3e594c);\n  --phb-thm: color-mix(in srgb, var(--text-accent, #247651) 77%, #354d68);\n  --phb-lem: color-mix(in srgb, var(--text-accent, #247651) 80%, #605268);\n  --phb-prop: color-mix(in srgb, var(--text-accent, #247651) 75%, #686340);\n  --phb-cor: color-mix(in srgb, var(--text-accent, #247651) 85%, #3e645a);\n  --phb-claim: color-mix(in srgb, var(--text-accent, #247651) 79%, #495d73);\n  --phb-example: color-mix(in srgb, var(--text-accent, #247651) 70%, #886b45);\n  --an-remark-color: color-mix(in srgb, var(--phb-def) 98%, white);\n  --phb-proof: color-mix(in srgb, var(--text-accent, #247651) 65%, #606862);\n}\nbody.theme-dark {\n  --an-remark-color:color-mix(in srgb, var(--phb-def) 80%, white);\n  --phb-surface:#18181b;\n  --phb-badge-ink:#18181b;\n  --phb-tint:8%;\n  --phb-def: color-mix(in srgb, var(--text-accent, #247651) 66%, #e0e5df);\n  --phb-thm: color-mix(in srgb, var(--text-accent, #247651) 61%, #e0e5df);\n  --phb-lem: color-mix(in srgb, var(--text-accent, #247651) 64%, #e0e5df);\n  --phb-prop: color-mix(in srgb, var(--text-accent, #247651) 59%, #e0e5df);\n  --phb-cor: color-mix(in srgb, var(--text-accent, #247651) 69%, #e0e5df);\n  --phb-claim: color-mix(in srgb, var(--text-accent, #247651) 63%, #e0e5df);\n  --phb-example: color-mix(in srgb, var(--text-accent, #247651) 54%, #e0e5df);\n  --phb-proof: color-mix(in srgb, var(--text-accent, #247651) 49%, #e0e5df);\n}\nbody.theme-light[data-an-palette=sakura] {\n  --phb-def:#a94d70;\n  --phb-thm:#83507f;\n  --phb-lem:#ad5d79;\n  --phb-prop:#8d657a;\n  --phb-cor:#a8616f;\n  --phb-claim:#965b8f;\n  --phb-example:#a26756;\n  --phb-proof:#806771;\n}\nbody.theme-light[data-an-palette=mint] {\n  --phb-def:#23786b;\n  --phb-thm:#2d6a79;\n  --phb-lem:#507d70;\n  --phb-prop:#657b59;\n  --phb-cor:#32827e;\n  --phb-claim:#527988;\n  --phb-example:#647e57;\n  --phb-proof:#536c67;\n}\nbody.theme-light[data-an-palette=sky] {\n  --phb-def:#326d99;\n  --phb-thm:#475f95;\n  --phb-lem:#586faa;\n  --phb-prop:#467e90;\n  --phb-cor:#527b97;\n  --phb-claim:#6c719a;\n  --phb-example:#637b78;\n  --phb-proof:#5e6c7b;\n}\nbody.theme-light[data-an-palette=forest] {\n  --phb-def:#2e7055;\n  --phb-thm:#296a70;\n  --phb-lem:#537354;\n  --phb-prop:#73723d;\n  --phb-cor:#367d69;\n  --phb-claim:#477486;\n  --phb-example:#87653e;\n  --phb-proof:#5c6d61;\n}\nbody.theme-light[data-an-palette=mauve] {\n  --phb-def:#7c588c;\n  --phb-thm:#615b8d;\n  --phb-lem:#8f6a90;\n  --phb-prop:#7f6a80;\n  --phb-cor:#766283;\n  --phb-claim:#6b6c94;\n  --phb-example:#946a7f;\n  --phb-proof:#726574;\n}\nbody.theme-light[data-an-palette=golden] {\n  --phb-def:#88712e;\n  --phb-thm:#8a603d;\n  --phb-lem:#89744a;\n  --phb-prop:#727039;\n  --phb-cor:#8c733f;\n  --phb-claim:#806344;\n  --phb-example:#9f6b41;\n  --phb-proof:#70644c;\n}\nbody.theme-light[data-an-palette=cherry] {\n  --phb-def:#9c3a55;\n  --phb-thm:#873950;\n  --phb-lem:#a94d59;\n  --phb-prop:#905466;\n  --phb-cor:#a95e64;\n  --phb-claim:#865275;\n  --phb-example:#a56650;\n  --phb-proof:#7e5d65;\n}\nbody.theme-light[data-an-palette=prussian] {\n  --phb-def:#28558a;\n  --phb-thm:#324775;\n  --phb-lem:#456a91;\n  --phb-prop:#356876;\n  --phb-cor:#465c86;\n  --phb-claim:#5b5b83;\n  --phb-example:#5d756e;\n  --phb-proof:#4e6073;\n}\nbody.theme-dark[data-an-palette=vampire] {\n  --phb-def:#df939e;\n  --phb-thm:#c897ba;\n  --phb-lem:#e6a7ab;\n  --phb-prop:#cba2b2;\n  --phb-cor:#e4b2ae;\n  --phb-claim:#b8a3ce;\n  --phb-example:#e0b995;\n  --phb-proof:#bfa8b0;\n}\nbody.theme-dark[data-an-palette=abyss] {\n  --phb-def:#82b6df;\n  --phb-thm:#8aa0d8;\n  --phb-lem:#9ab7dd;\n  --phb-prop:#87c3ca;\n  --phb-cor:#9dc9d6;\n  --phb-claim:#b0b1d7;\n  --phb-example:#a9c8bc;\n  --phb-proof:#9daebc;\n}\nbody.theme-dark[data-an-palette=radiation] {\n  --phb-def:#b8ce86;\n  --phb-thm:#9dc7b8;\n  --phb-lem:#afcf9b;\n  --phb-prop:#cfca89;\n  --phb-cor:#a6c99b;\n  --phb-claim:#9abfbf;\n  --phb-example:#d4bd8f;\n  --phb-proof:#acb7a0;\n}\nbody.theme-light[data-an-palette=colorful] {\n  --phb-def:#247651;\n  --phb-thm:#286b76;\n  --phb-lem:#71628c;\n  --phb-prop:#62752e;\n  --phb-cor:#42786b;\n  --phb-claim:#44698c;\n  --phb-example:#946b2f;\n  --phb-proof:#687252;\n}\nbody.theme-dark[data-an-palette=colorful-dark] {\n  --phb-def:#86ca98;\n  --phb-thm:#83bbce;\n  --phb-lem:#b7a7ca;\n  --phb-prop:#b8c984;\n  --phb-cor:#8dcbb4;\n  --phb-claim:#9baed0;\n  --phb-example:#dec178;\n  --phb-proof:#a8b898;\n}\nbody .callout:is([data-callout=def], [data-callout=assumption], [data-callout=asm], [data-callout=definition]) {\n  --phb-accent: var(--phb-def);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%206h7c3%200%204%202%204%204v17c0-3-3-4-5-4H5zM27%206h-7c-3%200-4%202-4%204v17c0-3%203-4%205-4h6z%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=thm], [data-callout=axiom], [data-callout=axm], [data-callout=hypothesis], [data-callout=hyp], [data-callout=theorem]) {\n  --phb-accent: var(--phb-thm);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2025h20M9%2025V12m7%2013V12m7%2013V12M5%2010l11-6%2011%206z%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=lem], [data-callout=lemma]) {\n  --phb-accent: var(--phb-lem);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2019l-2%202a5%205%200%200%200%207%207l6-6a5%205%200%200%200-7-7M22%2013l2-2a5%205%200%200%200-7-7l-6%206a5%205%200%200%200%207%207%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=prp], [data-callout=prop], [data-callout=proposition]) {\n  --phb-accent: var(--phb-prop);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2016h20m-7-7%207%207-7%207%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2216%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=cor], [data-callout=corollary]) {\n  --phb-accent: var(--phb-cor);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2027V12m0%207C7%2020%205%2015%205%2010c7%200%2011%202%2011%209m0-5c0-7%205-9%2011-9%200%207-4%2011-11%209%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=claim], [data-callout=clm], [data-callout=conjecture], [data-callout=cnj]) {\n  --phb-accent: var(--phb-claim);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2027V5m0%201c8-5%2010%205%2018%200v13c-8%205-10-5-18%200%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=example], [data-callout=exm], [data-callout=exercise], [data-callout=exr], [data-callout=ex], [data-callout=exa]) {\n  --phb-accent: var(--phb-example);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%205h16M12%205v10L5%2026q-1%202%202%202h18q3%200%202-2l-7-11V5M10%2020h12%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2224%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=solution], [data-callout=sol]) {\n  --phb-accent: var(--phb-proof);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2016l6%206L26%208M6%206h13M6%206v21h21V16%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout.an-custom-environment,\nbody .callout[data-callout]:is([data-callout=def], [data-callout=assumption], [data-callout=asm], [data-callout=definition], [data-callout=thm], [data-callout=axiom], [data-callout=axm], [data-callout=hypothesis], [data-callout=hyp], [data-callout=theorem], [data-callout=lem], [data-callout=lemma], [data-callout=prp], [data-callout=prop], [data-callout=proposition], [data-callout=cor], [data-callout=corollary], [data-callout=claim], [data-callout=clm], [data-callout=conjecture], [data-callout=cnj], [data-callout=example], [data-callout=exm], [data-callout=exercise], [data-callout=exr], [data-callout=ex], [data-callout=exa], [data-callout=solution], [data-callout=sol], [data-callout=proof], [data-callout=pf], [data-callout=remark], [data-callout=rem], [data-callout=rmk]) {\n  --phb-ink: color-mix(in srgb, var(--phb-accent) 36%, var(--phb-text));\n  --callout-blend-mode: normal;\n  --an-box-margin: 1.8em 0 1.25em;\n  --an-box-padding: 0 1em .8em;\n  --an-box-border: var(--phb-border-width) solid var(--phb-accent);\n  --an-box-radius: var(--phb-radius);\n  --an-box-background: color-mix(in srgb, var(--phb-accent) var(--phb-tint), var(--phb-surface));\n  --an-title-margin: -.85em 0 .3em .25em;\n  --an-title-padding: .25em .75em;\n  --an-title-radius: 4px;\n  --an-title-background: var(--phb-accent);\n  --an-title-color: var(--phb-badge-ink);\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  overflow: visible !important;\n  margin: var(--an-box-margin) !important;\n  padding: var(--an-box-padding) !important;\n  border: var(--an-box-border) !important;\n  border-radius: var(--an-box-radius) !important;\n  background: var(--an-box-background) !important;\n  color: var(--phb-ink) !important;\n  box-shadow: none;\n  transform: none;\n  filter: none;\n  backdrop-filter: none;\n  mix-blend-mode: normal;\n  isolation: isolate;\n  text-indent: 0;\n  transition: none !important;\n  &:where(body.phb-neutral-body *) {\n    --phb-ink: var(--phb-text);\n  }\n  &:hover {\n    transform: none;\n    box-shadow: none;\n    z-index: auto;\n  }\n  &::before {\n    content: none;\n    display: none;\n  }\n  &::after {\n    content: "";\n    position: absolute;\n    right: 10px !important;\n    bottom: 8px !important;\n    left: auto;\n    top: auto;\n    width: var(--an-motif-size, 27px);\n    height: var(--an-motif-size, 27px);\n    display: block;\n    display: var(--an-motif-display, block);\n    background: var(--an-motif-color, var(--phb-accent));\n    mask: var(--phb-symbol, var(--an-original-symbol)) center / contain no-repeat;\n    opacity: var(--an-motif-opacity, .33) !important;\n    transform: none !important;\n    filter: none !important;\n    transition: none !important;\n    pointer-events: none;\n    z-index: 0;\n  }\n  &:where(body.phb-no-motif *)::after,\n  &.is-collapsed::after {\n    display: none;\n  }\n  & > .callout-title {\n    position: relative;\n    inset: auto;\n    display: flex !important;\n    align-items: center;\n    width: fit-content;\n    max-width: calc(100% - 1em);\n    box-sizing: border-box;\n    margin: var(--an-title-margin) !important;\n    padding: var(--an-title-padding) !important;\n    border: 0 !important;\n    border-radius: var(--an-title-radius) !important;\n    background: var(--an-title-background) !important;\n    color: var(--an-title-color) !important;\n    font: 650 .94em/1.45 var(--phb-font);\n    white-space: normal;\n    overflow-wrap: anywhere;\n    text-shadow: none;\n    box-shadow: 0 2px 4px rgb(0 0 0 / .12);\n    z-index: 2;\n    & > .callout-icon {\n      display: none !important;\n    }\n    & > .callout-title-inner {\n      color: inherit;\n      font: inherit;\n      min-width: 0;\n      white-space: normal;\n    }\n    & > .callout-fold {\n      display: flex;\n      color: inherit;\n      flex: 0 0 auto;\n      margin-inline-start: .5em;\n    }\n    & :is(strong, em, a) {\n      color: inherit;\n      background: none;\n    }\n  }\n  & > .callout-content {\n    position: relative;\n    z-index: 1;\n    background: transparent !important;\n    box-shadow: none;\n    padding: .2em 0 1.1em;\n    color: var(--phb-ink);\n    line-height: 1.7;\n    overflow: visible;\n    text-indent: 0;\n    & :is(p, li, strong, em, b, i) {\n      color: inherit;\n      text-indent: 0;\n      line-height: inherit;\n    }\n    & > :first-child {\n      margin-top: .3em;\n    }\n    & > :last-child {\n      margin-bottom: 0;\n    }\n    & blockquote:not(.callout) {\n      padding: .3em .8em;\n      margin: .8em 0;\n      border: 0;\n      border-left: 2px solid var(--phb-accent);\n      border-radius: 0;\n      background: transparent;\n      box-shadow: none;\n      transform: none;\n      &::before {\n        content: none;\n      }\n    }\n  }\n  & :is(.math, mjx-container) {\n    color: inherit;\n  }\n  &.is-collapsed {\n    --an-box-padding: 0 1em .2em;\n  }\n  &.is-collapsed > .callout-content {\n    display: none;\n  }\n  &:is([data-callout=proof], [data-callout=pf], [data-callout=remark], [data-callout=rem], [data-callout=rmk], [data-an-style=remark]) {\n    --phb-accent: var(--phb-text);\n    --phb-ink: var(--phb-text);\n    display: flow-root;\n    --an-box-margin: 1em 0;\n    --an-box-padding: 0;\n    --an-box-border: 0;\n    --an-box-radius: 0;\n    --an-box-background: transparent;\n    --an-title-margin: 0 .6em 0 0;\n    --an-title-padding: 0;\n    --an-title-radius: 0;\n    --an-title-background: transparent;\n    --an-title-color: var(--phb-text);\n    &::after {\n      content: none;\n      display: none;\n    }\n    & > .callout-title {\n      float: left;\n      max-width: 100%;\n      font: 600 1em/1.7 var(--phb-font);\n      box-shadow: none;\n    }\n    & > .callout-content {\n      padding: 0;\n      & > :first-child {\n        margin-top: 0;\n      }\n    }\n    &:has(> .callout-content > :first-child:not(p)) > .callout-title {\n      float: none;\n      --an-title-margin: 0 0 .35em;\n    }\n    &.is-collapsed > .callout-title {\n      float: none;\n    }\n  }\n  &:is([data-callout=proof], [data-callout=pf]) {\n    & > .callout-title {\n      font-style: italic;\n    }\n    &.an-proof-own-line > .callout-title {\n      float: none;\n      --an-title-margin: 0 0 .35em;\n    }\n    &.an-proof-reference > .callout-title .phb-title-name:not(:empty)::before {\n      content: " ";\n    }\n    & > .callout-content > p:last-child:not(.an-kp-qed)::after {\n      content: "\\25a1";\n      float: right;\n      margin-inline-start: .75em;\n      font-style: normal;\n      font-weight: 400;\n      color: var(--phb-text);\n    }\n    & > .callout-content:not(:has(> p:last-child))::after {\n      content: "\\25a1";\n      display: block;\n      clear: both;\n      text-align: end;\n      font-style: normal;\n      font-weight: 400;\n      color: var(--phb-text);\n      break-before: avoid;\n    }\n  }\n  &:is([data-callout=remark], [data-callout=rem], [data-callout=rmk]) {\n    --an-title-color: var(--an-remark-color);\n  }\n  @media print {\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n    break-inside: auto;\n    box-decoration-break: clone;\n    -webkit-box-decoration-break: clone;\n    & > .callout-title {\n      break-after: avoid;\n    }\n    & > .callout-content > :first-child {\n      break-before: avoid;\n    }\n    &[data-phb-keep=true] {\n      break-inside: avoid;\n    }\n    & :is(.math-block, mjx-container[display=true], tr, img) {\n      break-inside: avoid;\n    }\n  }\n}\n.phb-type-label {\n  font-weight: 700;\n}\n.phb-title-name:not(:empty)::before {\n  content: " \\b7  ";\n  opacity: .7;\n}\nbody .phb-toc {\n  --phb-toc-accent: var(--phb-thm);\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  margin: 2.3em 0 1.8em;\n  padding: 1.4em 1.35em 1em;\n  border: 0;\n  border-top: 1.5px solid var(--phb-toc-accent);\n  border-bottom: 1.5px solid var(--phb-toc-accent);\n  background: color-mix(in srgb, var(--phb-toc-accent) 5%, var(--phb-surface));\n  color: var(--phb-toc-accent);\n  text-indent: 0;\n}\nbody .phb-toc-title {\n  position: absolute;\n  left: 50%;\n  top: 0;\n  transform: translate(-50%, -50%);\n  padding: .3em 1.2em;\n  border-radius: 4px;\n  background: var(--phb-toc-accent);\n  color: var(--phb-badge-ink);\n  font-weight: 700;\n  line-height: 1.5;\n  letter-spacing: .12em;\n  box-shadow: 0 2px 4px rgb(0 0 0 / .12);\n}\nbody .phb-toc-row {\n  display: flex;\n  align-items: baseline;\n  gap: .7em;\n  padding-block: .27em;\n  padding-inline-start: calc(var(--phb-depth, 0) * 1.35em);\n  line-height: 1.55;\n  break-inside: avoid;\n}\nbody .phb-toc-row::before {\n  content: "";\n  width: .36em;\n  height: .36em;\n  border: 1px solid currentColor;\n  flex: 0 0 auto;\n}\nbody .phb-toc-row[data-level="2"]::before,\nbody .phb-toc-row[data-level="3"]::before {\n  width: .2em;\n  height: .2em;\n  border-radius: 50%;\n}\nbody .phb-toc a {\n  color: inherit;\n  text-decoration: none;\n  background: none;\n  border: none;\n  padding: 0;\n}\nbody .phb-toc a::before,\nbody .phb-toc a::after {\n  content: none;\n}\nbody .phb-toc a:hover {\n  text-decoration: underline;\n}\nbody .phb-toc-leader {\n  flex: 1 1 auto;\n  min-width: 1em;\n  border-bottom: 1px dotted currentColor;\n  opacity: .35;\n}\nbody .phb-toc-page {\n  flex: 0 0 3.5ch;\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\nbody:not(.phb-export) .phb-toc-page,\nbody:not(.phb-export) .phb-toc-leader {\n  display: none;\n}\nbody .phb-anchor {\n  display: block;\n  height: 0;\n  margin: 0;\n  padding: 0;\n}\nbody a.an-ref,\nbody .markdown-preview-view a.an-ref {\n  color: var(--phb-thm,var(--text-accent,#247651));\n  white-space: normal;\n  cursor: pointer;\n  font-variant-numeric: tabular-nums;\n}\nbody a.an-ref::before,\nbody a.an-ref::after {\n  content: none;\n  display: none;\n}\nbody a.an-eqref {\n  color: inherit;\n  cursor: pointer;\n  text-decoration: none;\n}\nbody a.an-eqref:hover,\nbody a.an-eqref:focus-visible {\n  color: var(--text-accent);\n  text-decoration: underline;\n}\nbody .an-live-toc .phb-toc-row {\n  gap: .65em;\n}\nbody.an-active .callout[data-callout]:is([data-callout=definition], [data-callout=def]) {\n  --phb-accent: var(--an-color-def, var(--phb-def));\n  --an-title-color: var(--an-ink-def, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-def, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-def, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-def, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=theorem], [data-callout=thm]) {\n  --phb-accent: var(--an-color-thm, var(--phb-thm));\n  --an-title-color: var(--an-ink-thm, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-thm, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-thm, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-thm, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=lemma], [data-callout=lem]) {\n  --phb-accent: var(--an-color-lem, var(--phb-lem));\n  --an-title-color: var(--an-ink-lem, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-lem, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-lem, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-lem, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=proposition], [data-callout=prop], [data-callout=prp]) {\n  --phb-accent: var(--an-color-prop, var(--phb-prop));\n  --an-title-color: var(--an-ink-prop, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-prop, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-prop, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-prop, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=corollary], [data-callout=cor]) {\n  --phb-accent: var(--an-color-cor, var(--phb-cor));\n  --an-title-color: var(--an-ink-cor, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-cor, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-cor, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-cor, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=claim], [data-callout=clm]) {\n  --phb-accent: var(--an-color-claim, var(--phb-claim));\n  --an-title-color: var(--an-ink-claim, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-claim, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-claim, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-claim, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=example], [data-callout=ex], [data-callout=exa], [data-callout=exm]) {\n  --phb-accent: var(--an-color-example, var(--phb-example));\n  --an-title-color: var(--an-ink-example, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-example, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-example, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-example, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=proof], [data-callout=pf]) {\n  --an-title-color: var(--an-color-proof, var(--phb-text));\n}\nbody.an-active .callout[data-callout]:is([data-callout=remark], [data-callout=rem], [data-callout=rmk]) {\n  --an-title-color: var(--an-color-remark, var(--an-remark-color));\n}\nbody.an-active .callout[data-callout]:is([data-callout=axiom], [data-callout=axm]) {\n  --phb-accent: var(--an-color-axiom, var(--phb-thm));\n  --an-title-color: var(--an-ink-axiom, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-axiom, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-axiom, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-axiom, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=assumption], [data-callout=asm]) {\n  --phb-accent: var(--an-color-assumption, var(--phb-def));\n  --an-title-color: var(--an-ink-assumption, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-assumption, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-assumption, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-assumption, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=exercise], [data-callout=exr]) {\n  --phb-accent: var(--an-color-exercise, var(--phb-example));\n  --an-title-color: var(--an-ink-exercise, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-exercise, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-exercise, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-exercise, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=conjecture], [data-callout=cnj]) {\n  --phb-accent: var(--an-color-conjecture, var(--phb-claim));\n  --an-title-color: var(--an-ink-conjecture, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-conjecture, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-conjecture, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-conjecture, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=hypothesis], [data-callout=hyp]) {\n  --phb-accent: var(--an-color-hypothesis, var(--phb-thm));\n  --an-title-color: var(--an-ink-hypothesis, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-hypothesis, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-hypothesis, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-hypothesis, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=solution], [data-callout=sol]) {\n  --phb-accent: var(--an-color-solution, var(--phb-proof));\n  --an-title-color: var(--an-ink-solution, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-solution, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-solution, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-solution, block);\n}\nbody .callout.an-custom-environment {\n  --an-custom-fallback: var(--an-color-thm, var(--phb-thm));\n  --phb-motif-color: var(--an-custom-palette-motif-color, var(--phb-accent));\n  --phb-accent: var(--an-custom-palette-color, var(--an-custom-color-light, var(--an-custom-fallback)));\n  --phb-badge-ink: var(--an-custom-palette-ink, var(--an-custom-ink-light, var(--an-custom-default-ink, #fff)));\n  --phb-symbol: var(--an-custom-palette-symbol, none);\n  --an-motif-display: var(--an-custom-palette-motif-display, none);\n}\nbody .callout.an-custom-environment[data-an-style=def] {\n  --an-custom-fallback: var(--an-color-def, var(--phb-def));\n}\nbody .callout.an-custom-environment[data-an-style=lem] {\n  --an-custom-fallback: var(--an-color-lem, var(--phb-lem));\n}\nbody .callout.an-custom-environment[data-an-style=prop] {\n  --an-custom-fallback: var(--an-color-prop, var(--phb-prop));\n}\nbody .callout.an-custom-environment[data-an-style=cor] {\n  --an-custom-fallback: var(--an-color-cor, var(--phb-cor));\n}\nbody .callout.an-custom-environment[data-an-style=claim] {\n  --an-custom-fallback: var(--an-color-claim, var(--phb-claim));\n}\nbody .callout.an-custom-environment[data-an-style=example] {\n  --an-custom-fallback: var(--an-color-example, var(--phb-example));\n}\nbody .callout.an-custom-environment[data-an-style=remark] {\n  --an-custom-fallback: var(--phb-remark, var(--phb-def));\n}\nbody.theme-dark .callout.an-custom-environment {\n  --an-custom-default-ink: #18181b;\n  --phb-accent: var(--an-custom-palette-color, var(--an-custom-color-dark, var(--an-custom-fallback)));\n  --phb-badge-ink: var(--an-custom-palette-ink, var(--an-custom-ink-dark, var(--an-custom-default-ink, #fff)));\n}\nbody .callout.an-custom-environment[data-an-style=remark] > .callout-title {\n  color: var(--an-custom-palette-color, var(--an-custom-color-light, var(--an-color-remark, var(--an-remark-color)))) !important;\n}\nbody.theme-dark .callout.an-custom-environment[data-an-style=remark] > .callout-title {\n  color: var(--an-custom-palette-color, var(--an-custom-color-dark, var(--an-color-remark, var(--an-remark-color)))) !important;\n}\n';
@@ -72872,7 +73275,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
     this.indexReady = false;
     this.busy = false;
     this.indexRunning = false;
-    this.appearanceBefore = { palette: document.body.getAttribute("data-an-palette"), profile: document.body.getAttribute("data-an-profile"), classes: Object.fromEntries(["an-active", "an-prose-indent", "phb-neutral-body", "phb-no-motif"].map((c) => [c, document.body.classList.contains(c)])), variables: Object.fromEntries(appearanceVariables.map((k) => [k, [document.body.style.getPropertyValue(k), document.body.style.getPropertyPriority(k)]])) };
+    this.appearanceBefore = { palette: document.body.getAttribute("data-an-palette"), profile: document.body.getAttribute("data-an-profile"), classes: Object.fromEntries(["an-active", "an-prose-indent", "an-match-paragraph-spacing", "phb-neutral-body", "phb-no-motif"].map((c) => [c, document.body.classList.contains(c)])), variables: Object.fromEntries(appearanceVariables.map((k) => [k, [document.body.style.getPropertyValue(k), document.body.style.getPropertyPriority(k)]])) };
     this.editorViews = /* @__PURE__ */ new Set();
     this.readers = /* @__PURE__ */ new Set();
     this.readerUnloads = /* @__PURE__ */ new Set();
@@ -73121,6 +73524,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
     };
     set("an-active", true);
     set("an-prose-indent", !!this.settings.paragraphIndent);
+    set("an-match-paragraph-spacing", !!(this.settings.kpReading && this.settings.kpLivePreview));
     set("phb-neutral-body", !!this.settings.neutralBody);
     set("phb-no-motif", !!this.settings.hideMotif);
     const values = paletteValues(this.settings, dark ? "dark" : "light");

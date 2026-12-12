@@ -210,7 +210,7 @@ function renderFragment(el: HTMLElement, note: ParsedNote | undefined, graph: No
     }
     used.clear();
     for (const mjx of allNodes(el, 'mjx-container:not([display="true"])')) {
-        if (mjx.closest('.an-algorithm,.an-diagram-block,.an-reference-preview')) continue;
+        if (mjx.closest('.an-algorithm,.an-diagram-block,.an-reference-preview,.an-kp-continuation')) continue;
         const r = pick(mjx, note.inlineMath || []);
         if (r) mathChanged = mathRecord(mjx,r,note,graph) || mathChanged;
     }
@@ -357,7 +357,8 @@ function createLiveExtension(plugin: AcademicNotes) {
             this.observer.disconnect();
             try {
                 if (plugin.settings.livePreview && !plugin.previewPaused) renderFragment(view.contentDOM, note, plugin.graph, infoFor);
-                let attempted = 0;
+                let attempted = 0, reflowed = false;
+                const deadline = performance.now() + 5;
                 this.deferredSelection = false;
                 for (const box of view.contentDOM.querySelectorAll<HTMLElement>('.callout')) {
                     if (box.dataset.callout === 'algorithm') continue;
@@ -374,16 +375,19 @@ function createLiveExtension(plugin: AcademicNotes) {
                     const content = box.querySelector<HTMLElement>(':scope > .callout-content'); if (!content) continue;
                     const title = box.querySelector<HTMLElement>(':scope > .callout-title'), win = box.ownerDocument.defaultView!;
                     const style = win.getComputedStyle(content), titleStyle = title && win.getComputedStyle(title);
-                    const key = [enabled, plugin.settings.paragraphIndent, note.source.slice(from, to), content.getBoundingClientRect().width, style.font, style.lineHeight, style.letterSpacing, style.wordSpacing,
+                    const layoutKey = () => [enabled, plugin.settings.paragraphIndent, note.source.slice(from, to), content.getBoundingClientRect().width, style.font, style.lineHeight, style.letterSpacing, style.wordSpacing,
                         content.textContent, ...[...content.querySelectorAll<HTMLElement>('.math,mjx-container')].map(math => math.getBoundingClientRect().width),
                         title?.textContent, title?.getBoundingClientRect().width, titleStyle?.cssFloat, titleStyle?.font].join('|');
                     const previous = this.layouts.get(box);
-                    if (previous?.key === key && previous.nodes.length === content.childNodes.length && previous.nodes.every((node, index) => content.childNodes[index] === node)) continue;
+                    if (previous && previous.nodes.length === content.childNodes.length && previous.nodes.every((node, index) => content.childNodes[index] === node) && previous.key === layoutKey()) continue;
+                    if (enabled && reflowed && performance.now() >= deadline) { this.schedule(); break; }
                     restoreParagraphs(box);
                     markMathContinuations(box, note, infoFor);
                     traceLayout(box, 'live.layout', { enabled });
-                    if (enabled) layoutReadOnlyCallout(box);
-                    this.layouts.set(box, { key, nodes: [...content.childNodes] });
+                    if (enabled) { layoutReadOnlyCallout(box); reflowed = true; }
+                    // Splitting into visual rows changes the measured math
+                    // widths. Cache the rendered state that the next pass sees.
+                    this.layouts.set(box, { key: layoutKey(), nodes: [...content.childNodes] });
                 }
             }
             finally { if (!this.disposed) this.observer.observe(view.contentDOM, { childList: true, subtree: true }); }

@@ -1499,6 +1499,17 @@ body.phb-export p.an-kp-paragraph {
 .an-kp-math-end {
   display: inline-block;
 }
+.an-kp-line .an-kp-continuation {
+  margin-inline-start: 0 !important;
+}
+.an-kp-line .an-kp-continuation mjx-math > mjx-break:first-child {
+  display: none !important;
+}
+.an-kp-line mjx-math > mjx-break,
+.an-kp-measure mjx-math > mjx-break,
+.an-kp-live-line mjx-math > mjx-break {
+  white-space: nowrap !important;
+}
 .an-kp-math-end > :is(.math, .phb-math, mjx-container),
 .an-kp-math-end > :is(.math, .phb-math) > mjx-container {
   margin-inline-end: 0 !important;
@@ -1514,7 +1525,7 @@ body.an-prose-indent :is(li, table, figcaption, .callout-title, .an-diagram-capt
 body.an-prose-indent p:has(> img, > .image-embed, > .math-block) {
   text-indent: 0 !important;
 }
-.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-break)),
+.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-line)),
 .an-kp-native-justify .callout:not(.an-media, .an-algorithm, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl], [data-callout=algorithm]) > .callout-content > p:not(.an-kp-paragraph) {
   text-align: justify;
   text-align-last: start;
@@ -1552,6 +1563,12 @@ body.an-prose-indent p:has(> img, > .image-embed, > .math-block) {
 body.phb-export p.an-kp-measure {
   white-space: nowrap !important;
 }
+p.an-kp-measure > :is(.math, .math-inline, .phb-math),
+.an-kp-line > :is(.math, .math-inline, .phb-math),
+.an-kp-math-end > :is(.math, .math-inline, .phb-math) {
+  display: inline-block;
+  white-space: nowrap;
+}
 .an-kp-live-line {
   white-space: nowrap;
 }
@@ -1581,6 +1598,9 @@ body.an-active.an-prose-indent .markdown-rendered p.an-prose-continuation,
 body.an-active.an-prose-indent .callout-content p.an-prose-continuation,
 body.phb-export.an-prose-indent p.an-prose-continuation {
   text-indent: 0 !important;
+}
+.an-match-paragraph-spacing .markdown-reading-view .markdown-preview-section > .el-p + .el-p > p {
+  margin-block-start: 1lh;
 }
 
 body.an-active .an-algorithm,

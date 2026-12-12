@@ -2,6 +2,11 @@
 body.an-active p.an-kp-paragraph,
 body.phb-export p.an-kp-paragraph { text-indent: 0 !important; }
 .an-kp-math-end { display: inline-block; }
+.an-kp-line .an-kp-continuation { margin-inline-start: 0 !important; }
+.an-kp-line .an-kp-continuation mjx-math > mjx-break:first-child { display: none !important; }
+.an-kp-line mjx-math > mjx-break,
+.an-kp-measure mjx-math > mjx-break,
+.an-kp-live-line mjx-math > mjx-break { white-space: nowrap !important; }
 /* Keep mathematical nodes/styles intact; trim only presentation-end margins. */
 .an-kp-math-end > :is(.math,.phb-math,mjx-container),
 .an-kp-math-end > :is(.math,.phb-math) > mjx-container { margin-inline-end: 0 !important; }
@@ -10,7 +15,7 @@ body.an-active.an-prose-indent .markdown-rendered .callout > .callout-content p,
 body.phb-export.an-prose-indent .markdown-rendered p { text-indent: 2em; }
 body.an-prose-indent :is(li,table,figcaption,.callout-title,.an-diagram-caption,.an-media,.phb-toc,.phb-frontmatter,.an-diagram-block) p { text-indent: 0 !important; }
 body.an-prose-indent p:has(> img,> .image-embed,> .math-block) { text-indent: 0 !important; }
-.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-break)),
+.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-line)),
 .an-kp-native-justify .callout:not(.an-media,.an-algorithm,[data-callout="figure"],[data-callout="fig"],[data-callout="subfigure"],[data-callout="subfig"],[data-callout="table"],[data-callout="tbl"],[data-callout="algorithm"]) > .callout-content > p:not(.an-kp-paragraph) { text-align: justify; text-align-last: start; }
 .an-prose-indent-enabled .cm-line.an-prose-start { text-indent: 2em; }
 .an-prose-indent-enabled .cm-line.an-prose-line:not(.an-prose-start) { text-indent: 0; }
@@ -39,6 +44,14 @@ body.an-prose-indent p:has(> img,> .image-embed,> .math-block) { text-indent: 0 
 }
 /* Temporary intrinsic-width measurement, restored before the layout is painted. */
 .an-active p.an-kp-measure, body.phb-export p.an-kp-measure { white-space: nowrap !important; }
+/* Measure an inline formula as one box. A wrapping inline span's bounding
+   rectangle can include space between fragments on different visual lines. */
+p.an-kp-measure > :is(.math,.math-inline,.phb-math),
+.an-kp-line > :is(.math,.math-inline,.phb-math),
+.an-kp-math-end > :is(.math,.math-inline,.phb-math) {
+  display: inline-block;
+  white-space: nowrap;
+}
 .an-kp-live-line { white-space: nowrap; }
 .an-kp-live-gap { display: inline-block; white-space: pre; font-size: 0; line-height: 0; height: 0; letter-spacing:0; word-spacing:0; }
 .an-kp-qed > .an-kp-line:last-child::after {
@@ -55,3 +68,8 @@ body.an-prose-indent p:has(> img,> .image-embed,> .math-block) { text-indent: 0 
 body.an-active.an-prose-indent .markdown-rendered p.an-prose-continuation,
 body.an-active.an-prose-indent .callout-content p.an-prose-continuation,
 body.phb-export.an-prose-indent p.an-prose-continuation { text-indent:0 !important; }
+
+/* One blank source line separates adjacent prose paragraphs in Live Preview. */
+.an-match-paragraph-spacing .markdown-reading-view .markdown-preview-section > .el-p + .el-p > p {
+  margin-block-start: 1lh;
+}

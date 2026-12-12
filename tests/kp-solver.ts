@@ -1,11 +1,61 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { KP_FORBIDDEN, KP_FORCED, solveParagraph, type KpItem } from '../src/typography/solver';
+import { characterGap, fitProse, intercharacterGap, mathGap, textItem, textParts, type Part } from '../src/typography/inline';
 
 const box = (width: number): KpItem => ({ type: 'box', width });
 const glue = (width = 3, stretch = 3, shrink = 1): KpItem => ({ type: 'glue', width, stretch, shrink });
 const penalty = (cost: number, width = 0, flagged = false): KpItem => ({ type: 'penalty', width, cost, flagged });
 function words(widths: number[]) { return widths.flatMap((width, index) => index ? [glue(), box(width)] : [box(width)]); }
+
+test('CJK and math use one fixed gap, Latin keeps its measured space, ordinary prose remains flexible', () => {
+    const math: Part = { kind: 'inline', text: '(x)', math: true };
+    const [han, space, latin] = textParts('设 for');
+    for (const [left, right] of [[han, math], [math, han]]) {
+        assert.ok(intercharacterGap(left, right));
+        const implicit = characterGap(16, left, right);
+        assert.deepEqual(implicit, { ...glue(3.2, 0, 0), mathSpace: true });
+        assert.deepEqual(textItem(space, 8, 16, left, right), implicit);
+    }
+    assert.deepEqual(textItem(space, 7, 16, latin, math), { ...glue(7, 0, 0), mathSpace: true });
+    assert.deepEqual(textItem(space, 7, 16, math, latin), { ...glue(7, 0, 0), mathSpace: true });
+    assert.deepEqual(textItem(space, 7, 16, han, { kind: 'inline', text: 'link' }), textItem(space, 7, 16, han, latin));
+    assert.equal(textItem(textParts('\u00a0')[0], 7, 16, math, latin).type, 'box');
+});
+
+test('Typeset punctuation tightly without allowing a break before a closing mark', () => {
+    const math: Part = { kind: 'inline', text: '', math: true };
+    for (const character of '，。；：、,.:;!?）') {
+        const [punct] = textParts(character);
+        assert.equal(intercharacterGap(math, punct), false);
+        const space = textItem(textParts(' ')[0], 8, 16, math, punct);
+        assert.equal(space.width, 0);
+        assert.equal(solveParagraph([box(20), space, box(10)], 20), null);
+    }
+    const [comma] = textParts('，');
+    assert.equal(characterGap(16, comma, math).width, 0);
+    assert.equal(textItem(textParts(' ')[0], 8, 16, comma, math).width, 0);
+    assert.equal(textItem(textParts(' ')[0], 8, 16, textParts('（')[0], math).width, 0);
+});
+
+test('Math breaks prefer prose, then relations, and cap gaps for sparse lines', () => {
+    const relation = mathGap({ width: 0, gap: 0, boundary: 1, cost: 65 });
+    const binary = mathGap({ width: 0, gap: 0, boundary: 2, cost: 145 });
+    const choose = (a: KpItem, b: KpItem) => fitProse([box(30), a, box(0), b, box(18)], 30, 0, 16, true)!.lines[0].to;
+    assert.equal(choose(binary, relation), 3);
+    assert.equal(choose(relation, glue(0, 1, 0)), 3);
+    const sparse = fitProse([box(40), glue(3, 2, 1), box(50), relation, box(100)], 145, 0, 16, true)!;
+    assert.ok(sparse.lines[0].slack! > 40);
+    assert.ok(sparse.lines[0].ratio <= 1.6);
+    const formula: KpItem = { type: 'box', width: 65, math: true };
+    const dense = fitProse([box(8), glue(), formula, glue(), box(70)], 100, 0, 16, true)!;
+    assert.ok(dense.lines[0].slack! > 10 && dense.lines[0].ratio <= 1.6);
+    // A formula much later in a proof must not turn normal word spaces
+    // into a ragged edge on an otherwise justifiable text line.
+    const mixed = fitProse([box(45), glue(), box(46), glue(), formula], 100, 0, 16, true)!;
+    assert.equal(mixed.lines[0].ratio, 2);
+    assert.equal(mixed.lines[0].slack, undefined);
+});
 
 test('KP optimizes complete paragraphs rather than choosing the fullest current line', () => {
     const items = words([16, 11, 16, 8, 13, 19, 10, 16, 16, 21, 23, 9]);

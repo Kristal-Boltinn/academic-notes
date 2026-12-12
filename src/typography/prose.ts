@@ -1,4 +1,17 @@
 import type { EditorState } from '@codemirror/state';
+import { scanMath } from '../indexing/math';
+
+function hasTablePipe(text: string) {
+    if (!text.includes('|')) return false;
+    const plain = text.replace(/\[\[[^\]]+\]\]/g, '');
+    if (!plain.includes('$')) return plain.includes('|');
+    let from = 0;
+    for (const span of scanMath(plain)) {
+        if (plain.slice(from, span.from).includes('|')) return true;
+        from = span.to;
+    }
+    return plain.slice(from).includes('|');
+}
 
 /** Presentation-only source-line classification; source text is never rewritten. */
 export function proseLines(state: EditorState) {
@@ -24,7 +37,7 @@ export function proseLines(state: EditorState) {
         const html = /^\s*<(script|style|pre|textarea|div|table|section|details)\b/i.exec(text);
         if (html) { const end = new RegExp(`</${html[1]}\\s*>`, 'i'); if (!end.test(text)) htmlEnd = end; previousProse = false; continue; }
         if (/^\^[\w-]+\s*$/.test(text) && previousDepth === depth) continue;
-        if (list || !text.trim() || /^\s|^(?:#{1,6}\s|\[!|\^[\w-]+\s*$|[-+*]\s|\d+[.)]\s|[-=_*]{3,}\s*$|!\[)/.test(text) || /\|/.test(text.replace(/\[\[[^\]]+\]\]/g, ''))) { previousProse = false; previousDepth = depth; continue; }
+        if (list || !text.trim() || /^\s|^(?:#{1,6}\s|\[!|\^[\w-]+\s*$|[-+*]\s|\d+[.)]\s|[-=_*]{3,}\s*$|!\[)/.test(text) || hasTablePipe(text)) { previousProse = false; previousDepth = depth; continue; }
         if (n < state.doc.lines && /^\s*(?:=+|-+)\s*$/.test(state.doc.line(n + 1).text)) { previousProse = false; continue; }
         lines.push({ from: line.from, start: !previousProse || depth !== previousDepth });
         previousProse = true; previousDepth = depth;

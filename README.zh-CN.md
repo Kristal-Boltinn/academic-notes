@@ -35,7 +35,7 @@
 
 ![Forest、Sakura 与彩色色板](screenshots/palettes.png)
 
-可选首行缩进与 Knuth–Plass 段落断行 **（Beta）**，优化阅读视图、实时预览中未编辑的内容及桌面 PDF 中的受支持段落；正在编辑或不受支持的内容沿用原生排版。
+可选的 Knuth–Plass 排版 **（Beta）** 在阅读视图、实时预览的非编辑段落和桌面 PDF 中统筹正文与行内公式断行。长公式可在 MathJax 提供的断点处换行。光标进入段落时恢复原生排版，首行缩进可单独设置。
 
 [外观与自定义](https://github.com/Kristal-Boltinn/academic-notes/wiki/Appearance-and-customization-ZH) · [段落排版](https://github.com/Kristal-Boltinn/academic-notes/wiki/Typography-ZH)
 

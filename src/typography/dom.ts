@@ -1,12 +1,15 @@
-import { solveParagraph, type KpItem } from './solver';
+import type { KpItem } from './solver';
+import { characterGap, fitProse, formulaPieces, intercharacterGap, mathGap, needsMathSpacing, textItem, textParts, type FormulaCache, type Part } from './inline';
+import { joinFormulas, splitFormula } from './fragments';
+import { readingQueue } from './reading-queue';
 import { traceLayout } from '../diagnostics/layout';
 import { nativeCalloutBodyInteraction } from '../rendering/editor-dom';
 import { setParagraphStatus, type ParagraphStatus } from './status';
 
 export interface ParagraphLayoutReport { processed: number; skipped: number; fallback: number }
 interface SavedParagraph { nodes: Node[]; lines: HTMLElement[]; owner?: object; marker: string | null; hadClass: boolean; hadQed: boolean; classAttribute: string | null; text: string | null }
-interface Unit { node: Node; start?: number; end?: number; text: string; kind: 'word' | 'cjk' | 'punct' | 'space' | 'inline' }
-interface Token { item: KpItem; unit?: Unit }
+interface Unit extends Part { node: Node; start?: number; end?: number }
+interface Token { item: KpItem; unit?: Unit; boundary?: number }
 const saved = new WeakMap<HTMLElement, SavedParagraph>();
 const MAX_PARAGRAPHS = 120, MAX_CHARACTERS = 4000, MAX_ITEMS = 900, MAX_TOTAL_ITEMS = 12000;
 const EDITOR = '.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]';
@@ -16,11 +19,6 @@ function editableContext(root: HTMLElement, readonlyCallout?: HTMLElement) {
     return !readonlyCallout || !readonlyCallout.contains(root) || !readonlyCallout.closest('[contenteditable="false"]') || readonlyCallout.isContentEditable ||
         !!readonlyCallout.querySelector(':scope > .callout-content :is([contenteditable="true"],[contenteditable="plaintext-only"],input,textarea)') || root.isContentEditable;
 }
-const CJK = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
-const OPENING = /^[([{（［｛〈《「『【〔〖〘〚‘“]$/u;
-const CLOSING = /^[)\]}）］｝〉》」』】〕〗〙〛、。，．！？：；,.!?:;’”…ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ]$/u;
-const NONBREAKING = /[\u00a0\u202f\u2060\ufeff]/u;
-
 function paragraphs(root: HTMLElement) { return [...(root.matches('p') ? [root] : []), ...root.querySelectorAll<HTMLElement>('p')]; }
 /** Reading selections must survive indexing, resizing and font changes until the user finishes copying. */
 export function hasParagraphSelection(root: HTMLElement) {
@@ -33,6 +31,7 @@ export function hasParagraphSelection(root: HTMLElement) {
 }
 function isOwned(p: HTMLElement, state: SavedParagraph) { return p.textContent === state.text && p.childNodes.length === state.lines.length && state.lines.every((line, index) => p.childNodes[index] === line); }
 function unwrapLines(p: HTMLElement) {
+    joinFormulas(p);
     const content: Node[] = [];
     for (const line of [...p.children]) for (const node of [...line.childNodes]) {
         if (node.nodeType === 1 && (node as Element).matches('span.an-kp-space')) content.push(...node.childNodes);
@@ -47,7 +46,10 @@ function restore(p: HTMLElement, owner?: object) {
         if (owner && state.owner !== owner) return;
         setParagraphStatus(p, 'native');
         // A host rerender may already have replaced our lines. Never overwrite its new content.
-        if (isOwned(p, state)) p.replaceChildren(...state.nodes);
+        if (isOwned(p, state)) {
+            joinFormulas(p);
+            p.replaceChildren(...state.nodes);
+        }
         else if (p.childNodes.length === state.lines.length && state.lines.every((line, index) => p.childNodes[index] === line)) unwrapLines(p);
         if (state.marker === null) p.removeAttribute('data-an-kp'); else p.setAttribute('data-an-kp', state.marker);
         if (!state.hadClass) p.classList.remove('an-kp-paragraph');
@@ -86,25 +88,6 @@ function ineligible(p: HTMLElement, readonlyCallout?: HTMLElement): ParagraphSta
     }
     return null;
 }
-function textUnits(node: Text): Unit[] | null {
-    const Segmenter = Intl.Segmenter;
-    if (!Segmenter) return null;
-    const parts = [...new Segmenter(undefined, { granularity: 'grapheme' }).segment(node.data)];
-    const units: Unit[] = [];
-    for (const part of parts) {
-        const text = part.segment, kind = /^[\t\r\n ]+$/u.test(text) ? 'space' : CJK.test(text) ? 'cjk' : OPENING.test(text) || CLOSING.test(text) ? 'punct' : 'word';
-        const previous = units.at(-1);
-        if (previous && (kind === 'word' || kind === 'space') && previous.kind === kind) {
-            previous.text += text; previous.end = part.index + text.length;
-        } else units.push({ node, start: part.index, end: part.index + text.length, text, kind });
-    }
-    return units;
-}
-function legalBoundary(left: Unit | undefined, right: Unit | undefined) {
-    if (!left || !right) return true;
-    const tail = Array.from(left.text).at(-1) || '', head = Array.from(right.text)[0] || '';
-    return !OPENING.test(tail) && !CLOSING.test(head) && !NONBREAKING.test(tail) && !NONBREAKING.test(head);
-}
 function contentWidth(p: HTMLElement) {
     const style = p.ownerDocument.defaultView!.getComputedStyle(p);
     return p.getBoundingClientRect().width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0) - (parseFloat(style.borderLeftWidth) || 0) - (parseFloat(style.borderRightWidth) || 0);
@@ -130,7 +113,7 @@ function endReserve(p: HTMLElement) {
     try { return probe.getBoundingClientRect().width + (parseFloat(p.ownerDocument.defaultView!.getComputedStyle(probe).marginInlineStart) || 0); }
     finally { probe.remove(); }
 }
-function measure(p: HTMLElement, units: Unit[]): Token[] | null {
+function measure(p: HTMLElement, units: Unit[], cache: FormulaCache): Token[] | null {
     const style = p.ownerDocument.defaultView!.getComputedStyle(p), em = parseFloat(style.fontSize) || 16;
     const before = p.getAttribute('class');
     const range = p.ownerDocument.createRange(), tokens: Token[] = [];
@@ -139,19 +122,26 @@ function measure(p: HTMLElement, units: Unit[]): Token[] | null {
         if (p.ownerDocument.defaultView!.getComputedStyle(p).whiteSpace !== 'nowrap') return null;
         for (let index = 0; index < units.length; index++) {
             const unit = units[index], previous = units[index - 1], next = units[index + 1];
-            if (previous && previous.kind !== 'space' && unit.kind !== 'space' && (previous.kind === 'cjk' || unit.kind === 'cjk') && legalBoundary(previous, unit)) tokens.push({ item: { type: 'glue', width: 0, stretch: em * .12, shrink: 0 } });
-            if (unit.start !== undefined) { range.setStart(unit.node, unit.start); range.setEnd(unit.node, unit.end!); }
-            else range.selectNode(unit.node);
-            let width = range.getBoundingClientRect().width;
+            if (previous && intercharacterGap(previous, unit)) tokens.push({ item: characterGap(em, previous, unit) });
             if (unit.kind === 'inline') {
-                const inline = p.ownerDocument.defaultView!.getComputedStyle(unit.node as Element);
-                // The inline element's own box excludes offscreen assistive math
-                // descendants that may be included in a Range's union on WebKit.
-                width = (unit.node as HTMLElement).getBoundingClientRect().width + (parseFloat(inline.marginLeft) || 0) + (parseFloat(inline.marginRight) || 0);
+                const element = unit.node as HTMLElement;
+                const pieces = unit.math && formulaPieces(element, cache);
+                if (pieces) {
+                    for (const piece of pieces) {
+                        tokens.push({ item: { type: 'box', width: piece.width, math: true }, unit });
+                        if (piece.boundary) tokens.push({ item: mathGap(piece), boundary: piece.boundary });
+                    }
+                } else {
+                    const css = p.ownerDocument.defaultView!.getComputedStyle(element);
+                    const width = element.getBoundingClientRect().width + (parseFloat(css.marginLeft) || 0) + (parseFloat(css.marginRight) || 0);
+                    tokens.push({ item: { type: 'box', width, math: unit.math }, unit });
+                }
+            } else {
+                range.setStart(unit.node, unit.start!);
+                range.setEnd(unit.node, unit.end!);
+                const width = range.getBoundingClientRect().width;
+                tokens.push({ item: textItem(unit, width, em, previous, next), unit });
             }
-            if (!Number.isFinite(width) || width < 0) return null;
-            const item: KpItem = unit.kind === 'space' && legalBoundary(previous, next) ? { type: 'glue', width, stretch: Math.max(width * .65, em * .12), shrink: width * .4 } : { type: 'box', width };
-            tokens.push({ item, unit });
             if (tokens.length > MAX_ITEMS) return null;
         }
         return tokens;
@@ -194,12 +184,24 @@ function apply(p: HTMLElement, tokens: Token[], width: number, owner?: object) {
     if (widths === null || indent >= (Array.isArray(widths) ? widths[0] : widths) - 40) return 'fallback';
     if (indent) widths = [(Array.isArray(widths) ? widths[0] : widths) - indent, width];
     const items = tokens.map(token => token.item);
-    const solution = solveParagraph(items, widths, reserve) ||
-        (reserve > 0 || Array.isArray(widths) || tokens.some(token => token.unit?.kind === 'inline') ? solveParagraph(items, widths, reserve, (parseFloat(p.ownerDocument.defaultView!.getComputedStyle(p).fontSize) || 16) * 2) : null);
+    const em = parseFloat(p.ownerDocument.defaultView!.getComputedStyle(p).fontSize) || 16;
+    const hasMath = items.some(item => item.type === 'box' && item.math);
+    const solution = fitProse(items, widths, reserve, em, hasMath);
     if (!solution) { traceLayout(p, 'kp.fit', { solved: false }); return 'fallback'; }
-    if (solution.lines.length < 2) return 'skip';
+    if (solution.lines.length < 2 && !items.some(needsMathSpacing)) return 'skip';
     const original = [...p.childNodes], text = p.textContent;
     const state: SavedParagraph = { nodes: original, lines: [], owner, marker: p.getAttribute('data-an-kp'), hadClass: p.classList.contains('an-kp-paragraph'), hadQed: p.classList.contains('an-kp-qed'), classAttribute: p.getAttribute('class'), text };
+    const cuts = new Map<Unit, number[]>();
+    for (const line of solution.lines) {
+        const boundary = tokens[line.to]?.boundary;
+        if (!boundary) continue;
+        const unit = tokens[line.to - 1].unit!;
+        const indices = cuts.get(unit) ?? [];
+        indices.push(boundary);
+        cuts.set(unit, indices);
+    }
+    const parts = new Map<Unit, HTMLElement[]>();
+    for (const [unit, boundaries] of cuts) parts.set(unit, splitFormula(unit.node as HTMLElement, boundaries));
     let cursor = 0;
     const lineGaps: { node: HTMLElement; stretch: number }[][] = [];
     for (let index = 0; index < solution.lines.length; index++) {
@@ -214,6 +216,9 @@ function apply(p: HTMLElement, tokens: Token[], width: number, owner?: object) {
         while (lastBox >= line.from && tokens[lastBox].item.type !== 'box') lastBox--;
         for (; cursor < end; cursor++) {
             const token = tokens[cursor], unit = token.unit;
+            // Internal formula spaces belong to MathJax. Only emit one shell
+            // per row, even when the solver passed over several legal breaks.
+            if (token.boundary) continue;
             if (token.item.type === 'glue' || unit?.kind === 'space') {
                 const gap = makeSpan(p.ownerDocument, 'an-kp-space');
                 if (unit) gap.appendChild(p.ownerDocument.createTextNode(unit.text));
@@ -221,11 +226,12 @@ function apply(p: HTMLElement, tokens: Token[], width: number, owner?: object) {
                 const item = token.item;
                 const value = !visible ? 0 : item.type === 'glue' ? item.width + line.ratio * (line.ratio < 0 ? item.shrink : item.stretch) : item.width;
                 gap.style.width = Math.max(0, value) + 'px';
-                if (visible && item.type === 'glue') gaps.push({ node: gap, stretch: item.stretch });
+                if (visible && item.type === 'glue' && !item.mathSpace) gaps.push({ node: gap, stretch: item.stretch });
                 node.appendChild(gap);
             } else if (unit) {
-                const rendered = unit.start === undefined ? unit.node : p.ownerDocument.createTextNode(unit.text);
-                if (cursor === lastBox && rendered.nodeType === 1 && (rendered as Element).matches('.math,.phb-math,mjx-container')) {
+                if (cursor > line.from && tokens[cursor - 1]?.boundary) continue;
+                const rendered = unit.start === undefined ? parts.get(unit)?.shift() ?? unit.node : p.ownerDocument.createTextNode(unit.text);
+                if (tokens[lastBox]?.unit === unit && rendered.nodeType === 1 && (rendered as Element).matches('.math,.phb-math,mjx-container')) {
                     const end = makeSpan(p.ownerDocument, 'an-kp-math-end'); end.appendChild(rendered); node.appendChild(end);
                 } else node.appendChild(rendered);
             }
@@ -235,13 +241,13 @@ function apply(p: HTMLElement, tokens: Token[], width: number, owner?: object) {
     }
     p.replaceChildren(...state.lines); p.dataset.anKp = '1'; p.classList.add('an-kp-paragraph'); saved.set(p, state);
     if (reserve) p.classList.add('an-kp-qed');
-    const calibrated = state.lines.slice(0, -1).every((line, index) => alignRenderedLine(line, lineGaps[index]));
+    const calibrated = state.lines.slice(0, -1).every((line, index) => !!solution.lines[index].slack || alignRenderedLine(line, lineGaps[index]));
     const overflow = Math.max(0, ...state.lines.map(line => line.scrollWidth - line.getBoundingClientRect().width));
     traceLayout(p, 'kp.fit', { solved: true, calibrated, overflow, indent });
     if (p.textContent !== text || !calibrated || overflow > 2) { restore(p, owner); return 'fallback'; }
     return 'processed';
 }
-function layout(root: HTMLElement, owner?: object, readonlyCallout?: HTMLElement): ParagraphLayoutReport {
+function layout(root: HTMLElement, owner?: object, readonlyCallout?: HTMLElement, cache: FormulaCache = new Map()): ParagraphLayoutReport {
     const report = { processed: 0, skipped: 0, fallback: 0 };
     if (root.closest(EXCLUDED) || editableContext(root, readonlyCallout) || hasParagraphSelection(root)) {
         for (const p of paragraphs(root)) setParagraphStatus(p, root.closest(EXCLUDED) ? 'excluded' : editableContext(root, readonlyCallout) ? 'editing' : 'selection');
@@ -259,16 +265,20 @@ function layout(root: HTMLElement, owner?: object, readonlyCallout?: HTMLElement
         const units: Unit[] = [];
         let unsupported = false;
         for (const node of p.childNodes) {
-            if (node.nodeType === 3) { const parts = textUnits(node as Text); if (!parts) { unsupported = true; break; } units.push(...parts); }
-            else if (node.nodeType === 1) units.push({ node, text: node.textContent || '', kind: 'inline' });
+            if (node.nodeType === 3) {
+                if (!Intl.Segmenter) { unsupported = true; break; }
+                for (const part of textParts((node as Text).data)) units.push({ ...part, node });
+            }
+            else if (node.nodeType === 1) units.push({ node, text: node.textContent || '', kind: 'inline',
+                math: (node as Element).matches('.math,.math-inline,.phb-math,mjx-container') });
             else { unsupported = true; break; }
         }
         if (unsupported || units.length > MAX_ITEMS) { setParagraphStatus(p, unsupported ? 'unsupported-content' : 'limit'); report.skipped++; continue; }
-        const estimated = units.length + units.filter((unit, index) => index > 0 && units[index - 1].kind !== 'space' && unit.kind !== 'space' && (units[index - 1].kind === 'cjk' || unit.kind === 'cjk') && legalBoundary(units[index - 1], unit)).length;
+        const estimated = units.length + units.filter((unit, index) => index > 0 && intercharacterGap(units[index - 1], unit)).length;
         if (total + estimated > MAX_TOTAL_ITEMS) { setParagraphStatus(p, 'limit'); report.skipped++; continue; }
         total += estimated;
         attempted++;
-        const tokens = measure(p, units);
+        const tokens = measure(p, units, cache);
         if (!tokens) { setParagraphStatus(p, 'measure-failed'); report.fallback++; continue; }
         const result = apply(p, tokens, width, owner);
         setParagraphStatus(p, result === 'processed' ? 'optimized' : result === 'fallback' ? 'cannot-fit' : 'short');
@@ -289,30 +299,72 @@ export interface ParagraphLayoutController { refresh(): void; dispose(): void }
 export function createParagraphLayoutController(root: HTMLElement, options: { enabled?: boolean | (() => boolean); onError?: (error: unknown) => void } = {}): ParagraphLayoutController {
     const owner = {}, doc = root.ownerDocument, win = doc.defaultView;
     if (!win || root.closest(EXCLUDED) || editableContext(root)) return { refresh() {}, dispose() {} };
-    let disposed = false, deferredSelection = false, timer: number | undefined, lastWidth = root.getBoundingClientRect().width;
+    const queue = readingQueue(doc);
+    let disposed = false, deferredSelection = false, measureWidth = false, lastWidth = root.getBoundingClientRect().width;
+    const pending = new Set<HTMLElement>();
     const enabled = () => typeof options.enabled === 'function' ? options.enabled() : options.enabled !== false;
     const observe = () => changes.observe(root, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'contenteditable', 'hidden', 'src', 'width', 'height'] });
     const run = () => {
-        timer = undefined; if (disposed || editableContext(root)) return;
+        if (disposed || editableContext(root)) { pending.clear(); return; }
         if (hasParagraphSelection(root)) { deferredSelection = true; return; }
         deferredSelection = false;
+        // A style mutation can reach the idle queue before ResizeObserver
+        // (especially in a background window). Record the width we are
+        // actually laying out, so a delayed notification won't do it again.
+        if (measureWidth) { lastWidth = root.getBoundingClientRect().width; measureWidth = false; }
+        const next = pending.values().next();
+        if (next.done) return;
+        const p = next.value;
+        pending.delete(p);
+        if (pending.size) queue.add(run);
+        if (!root.contains(p)) return;
         changes.disconnect();
         try {
-            if (enabled()) layout(root, owner); else for (const p of paragraphs(root)) restore(p, owner);
-            lastWidth = root.getBoundingClientRect().width;
-        } catch (error) { for (const p of paragraphs(root)) restore(p, owner); options.onError?.(error); }
-        finally { if (!disposed) observe(); }
+            if (enabled()) layout(p, owner, undefined, queue.cache);
+            else restore(p, owner);
+        } catch (error) {
+            restore(p, owner);
+            options.onError?.(error);
+        } finally { if (!disposed) observe(); }
     };
-    const refresh = () => { if (!disposed && timer === undefined) timer = win.setTimeout(run, 70); };
-    const changes = new MutationObserver(refresh);
-    const resize = new ResizeObserver(() => { const width = root.getBoundingClientRect().width; if (Math.abs(width - lastWidth) > .5) refresh(); });
-    const theme = new MutationObserver(refresh);
-    const css = new MutationObserver(refresh);
-    const resource = (event: Event) => { const target = event.target as Element | null; if (target && (target.tagName === 'LINK' || root.contains(target))) refresh(); };
-    const selection = () => { if (deferredSelection && !hasParagraphSelection(root)) refresh(); };
-    observe(); resize.observe(root); theme.observe(doc.body, { attributes: true, attributeFilter: ['class', 'style'] });
-    css.observe(doc.head, { childList: true, characterData: true, subtree: true });
-    doc.fonts.addEventListener('loadingdone', refresh); doc.addEventListener('load', resource, true); doc.addEventListener('selectionchange', selection);
-    void doc.fonts.ready.then(refresh); refresh();
-    return { refresh, dispose() { if (disposed) return; disposed = true; win.clearTimeout(timer); changes.disconnect(); resize.disconnect(); theme.disconnect(); css.disconnect(); doc.fonts.removeEventListener('loadingdone', refresh); doc.removeEventListener('load', resource, true); doc.removeEventListener('selectionchange', selection); if (!editableContext(root)) for (const p of paragraphs(root)) restore(p, owner); } };
+    const refresh = () => {
+        if (disposed) return;
+        measureWidth = true;
+        pending.clear();
+        for (const p of paragraphs(root)) pending.add(p);
+        if (pending.size) queue.add(run);
+    };
+    const changes = new MutationObserver(records => {
+        for (const record of records) {
+            const element = record.target.nodeType === 1 ? record.target as Element : record.target.parentElement;
+            const paragraph = element?.closest('p');
+            if (!paragraph || !root.contains(paragraph)) { refresh(); return; }
+            pending.add(paragraph);
+        }
+        if (pending.size) queue.add(run);
+    });
+    const resize = new ResizeObserver(() => {
+        const width = root.getBoundingClientRect().width;
+        if (Math.abs(width - lastWidth) > .5) { lastWidth = width; refresh(); }
+    });
+    const selection = () => { if (deferredSelection && !hasParagraphSelection(root)) queue.add(run); };
+    observe();
+    resize.observe(root);
+    queue.subscribe(refresh);
+    root.addEventListener('load', refresh, true);
+    doc.addEventListener('selectionchange', selection);
+    refresh();
+    return {
+        refresh,
+        dispose() {
+            disposed = true;
+            pending.clear();
+            queue.remove(run, refresh);
+            changes.disconnect();
+            resize.disconnect();
+            root.removeEventListener('load', refresh, true);
+            doc.removeEventListener('selectionchange', selection);
+            if (!editableContext(root)) for (const p of paragraphs(root)) restore(p, owner);
+        }
+    };
 }

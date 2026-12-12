@@ -101,7 +101,7 @@ export async function runCalloutTypographyRegressions() {
     } finally { restoreParagraphs(host); host.remove(); document.getSelection()?.removeAllRanges(); }
     await formulaEnds();
     await indentCallouts();
-    await liveCallout();
+    await runLiveCalloutRegressions();
     return { message: 'Callout KP: Proof/Remark/theorem/definition, first-line width, QED, math/link/copy identity, native editing and inert Live Preview refreshes passed', markup: example };
 }
 
@@ -167,7 +167,7 @@ async function formulaEnds() {
     } finally { recorder.stop(); restoreParagraphs(box); host.remove(); }
 }
 
-async function liveCallout() {
+export async function runLiveCalloutRegressions() {
     const host = document.body.createDiv(); host.style.width = '520px';
     const text = prose.repeat(3), source = '> [!proof]\n> ' + text + '\n\nAfter the proof.' + '\n\nTail.'.repeat(80);
     const note = Engine.parse('live.md', source), graph = Engine.graph([note]);
@@ -236,5 +236,6 @@ async function liveCallout() {
         check(!!p!.querySelector('.an-kp-line'), 'Re-enabling callout layout must work');
         view.dispatch({ effects: StateEffect.reconfigure.of([editorInfoField, editorLivePreviewField, widgets]) });
         check(!p!.querySelector('.an-kp-line'), 'Removing the extension must restore native callout content');
+        return 'Proof: native title editing, copy selection, touch deferral and post-edit scrolling passed';
     } finally { view.destroy(); host.remove(); }
 }

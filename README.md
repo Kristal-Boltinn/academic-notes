@@ -35,7 +35,7 @@ Choose coordinated light and dark palettes, follow your Obsidian theme's accent,
 
 ![Forest, Sakura, and Colorful palettes](screenshots/palettes.png)
 
-Optional paragraph indentation and Knuth–Plass line breaking **(Beta)** refine supported paragraphs in Reading view, inactive Live Preview, and desktop PDF export. Active editing and unsupported content retain native layout.
+Optional Knuth–Plass typography **(Beta)** balances prose and inline math in Reading view, inactive Live Preview paragraphs and desktop PDFs. Long equations can wrap at MathJax breakpoints. Editing a paragraph restores its native layout. First-line indentation is independently configurable.
 
 [Appearance and customization](https://github.com/Kristal-Boltinn/academic-notes/wiki/Appearance-and-customization) · [Paragraph typography](https://github.com/Kristal-Boltinn/academic-notes/wiki/Typography)
 

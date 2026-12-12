@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { typographyClient } from './typography-client.mjs';
 
 // Isolated synthetic host: no connection to a real vault or an existing browser.
-const imports = {runUiRegressions:'browser-regression',runReferenceWorkflowRegressions:'reference-browser',runLatexExportRegression:'latex-browser',runWorkflowRegressions:'workflows-browser',runFeatureRegressions:'feature-browser',runEditorIdleRegressions:'editor-idle-browser',runKpLiveRegressions:'kp-live-browser'};
+const imports = {runUiRegressions:'browser-regression',runReferenceWorkflowRegressions:'reference-browser',runLatexExportRegression:'latex-browser',runWorkflowRegressions:'workflows-browser',runFeatureRegressions:'feature-browser',runEditorIdleRegressions:'editor-idle-browser',runKpLiveRegressions:'kp-live-browser',runLiveCalloutRegressions:'kp-callouts-browser'};
 const client = (await build({stdin:{contents:Object.entries(imports).map(([fn,file])=>`import {${fn}} from './tests/${file}'; globalThis.${fn}=${fn};`).join('\n'),resolveDir:process.cwd()},bundle:true,write:false,format:'iife',platform:'browser',plugins:[typographyClient],loader:{'.css':'text'},external:['electron','@electron/remote'],alias:{obsidian:resolve('tests/browser-host.ts')}})).outputFiles[0].text;
 const css = await readFile('styles.css','utf8');
 const browser = await webkit.launch({headless:true});

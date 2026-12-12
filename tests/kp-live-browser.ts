@@ -3,6 +3,7 @@ import { EditorView } from '@codemirror/view';
 import { editorInfoField, editorLivePreviewField } from 'obsidian';
 import { createLiveParagraphExtension } from '../src/typography/live';
 import { DEFAULTS } from '../src/settings';
+import { checkMathParagraphs } from './kp-math-browser';
 
 const check = (value: unknown, message: string) => { if (!value) throw new Error(message); };
 const settle = () => new Promise(resolve => setTimeout(resolve, 700));
@@ -24,6 +25,7 @@ function glyphRows(line: HTMLElement) {
     return rows.sort((a,b)=>a.top-b.top);
 }
 export async function runKpLiveRegressions() {
+    await checkMathParagraphs();
     const host = document.body.createDiv(); host.style.width = '490px';
     host.createEl('style', { text: '.kp-live-test .cm-editor{height:720px}.kp-live-test .cm-scroller{overflow:auto}' }); host.className = 'kp-live-test';
     const prose = 'A useful paragraph balances the spacing between words across the entire paragraph. We preserve the original source and let the editor handle selection, input and scrolling. Mathematical notes need reliable editing as well as careful typography. '.repeat(3).trim();
@@ -44,13 +46,24 @@ export async function runKpLiveRegressions() {
         check((chineseNode.nodeType === 1 ? chineseNode as HTMLElement : chineseNode.parentElement)?.closest('.cm-line')?.querySelector('.an-kp-live-break'), 'visible CJK prose must get optimized breaks');
         view.dispatch({effects:EditorView.scrollIntoView(englishFrom + 1,{y:'start'})}); await settle(); await settle();
         const breaks = () => view.dom.querySelectorAll('.an-kp-live-break').length;
-        plugin.settings.paragraphIndent = true; view.dispatch({ effects: plugin.refreshEffect.of(110) }); await settle(); await settle();
-        const indentNode = view.domAtPos(englishFrom+1).node;
-        const indentLine = (indentNode.nodeType===1 ? indentNode as HTMLElement : indentNode.parentElement)!.closest('.cm-line') as HTMLElement;
+        // The first-line width changed. Wait for idle layout, not the
+        // intermediate native row after dropping the obsolete decorations.
+        const waitForParagraph = async (from: number) => {
+            for (let attempt = 0; attempt < 6; attempt++) {
+                await settle();
+                const node = view.domAtPos(from + 1).node;
+                const line = (node.nodeType === 1 ? node as HTMLElement : node.parentElement)?.closest<HTMLElement>('.cm-line');
+                if (line?.querySelector('.an-kp-live-break')) return line;
+            }
+            throw new Error('Idle layout must re-optimize the inactive paragraph at ' + from);
+        };
+        plugin.settings.paragraphIndent = true; view.dispatch({ effects: plugin.refreshEffect.of(110) });
+        const indentLine = await waitForParagraph(englishFrom);
         const rows = glyphRows(indentLine), bounds = indentLine.getBoundingClientRect(), style = getComputedStyle(indentLine);
         check(rows.length>2 && Math.abs(rows[0].left-bounds.left-parseFloat(style.paddingLeft)-parseFloat(style.textIndent))<2, 'Inactive KP prose must indent visible first glyphs once');
         check(rows.slice(0,-1).every(row=>Math.abs(bounds.right-parseFloat(style.paddingRight)-row.right)<2), 'All indented non-final KP rows must reach the same actual right edge: '+JSON.stringify({rows,bounds:bounds.toJSON(),indent:style.textIndent}));
-        plugin.settings.paragraphIndent = false; view.dispatch({ effects: plugin.refreshEffect.of(111) }); await settle();
+        plugin.settings.paragraphIndent = false; view.dispatch({ effects: plugin.refreshEffect.of(111) });
+        await waitForParagraph(englishFrom);
         const count = breaks();
         const pos = englishFrom + 70;
         const coords = view.coordsAtPos(pos); check(coords, 'decorated text must retain position coordinates');
@@ -68,19 +81,23 @@ export async function runKpLiveRegressions() {
         view.dispatch({ changes: { from: pos, insert: 'edited ' }, selection: { anchor: pos + 7 } });
         await settle();
         check(view.state.doc.toString() === source.slice(0, pos) + 'edited ' + source.slice(pos), 'typing must change only requested source');
-        view.dispatch({ selection: { anchor: 0 } }); await settle();
+        view.dispatch({ selection: { anchor: 0 } }); await waitForParagraph(englishFrom);
         check(breaks() > 2, 'leaving an edited paragraph must optimize it again');
         view.dispatch({ selection: { anchor: englishFrom, head: chineseFrom + 7 + chinese.length } });
         check(breaks() === 0, 'cross-paragraph selection must immediately restore all selected prose');
         view.dispatch({ selection: { anchor: 0 } }); await settle();
+        view.dispatch({ selection: { anchor: englishFrom + 5 } });
+        const beforeIme = [...view.contentDOM.querySelectorAll('.an-kp-live-break')];
         view.contentDOM.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
         // The plugin must not dispatch from the DOM event itself: CodeMirror may
         // not have committed the composed text yet, and a synchronous transaction
         // drops it on Windows IMEs.
         check(breaks() > 2, 'compositionstart must not dispatch synchronously');
         await settle();
-        check(breaks() === 0, 'composition must restore native layout');
+        check(beforeIme.length === breaks() && beforeIme.every(node => node.isConnected), 'IME must not reflow unrelated paragraphs');
+        check(!view.dom.querySelector('.cm-line:has(.an-kp-live-line)')?.textContent?.includes('Mathematical writing'), 'The active IME paragraph must stay native');
         view.contentDOM.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })); await settle();
+        view.dispatch({ selection: { anchor: 0 } }); await settle();
         check(breaks() > 2, 'layout must resume after composition');
         host.style.width = '360px'; await settle();
         check(breaks() > 2, 'resizing must rebuild line breaks');

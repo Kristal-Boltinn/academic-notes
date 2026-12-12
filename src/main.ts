@@ -95,7 +95,7 @@ export default class AcademicNotes extends Plugin {
         this.indexReady = false;
         this.busy = false;
         this.indexRunning = false;
-        this.appearanceBefore = { palette: document.body.getAttribute('data-an-palette'), profile: document.body.getAttribute('data-an-profile'), classes: Object.fromEntries(['an-active', 'an-prose-indent', 'phb-neutral-body', 'phb-no-motif'].map(c => [c, document.body.classList.contains(c)])), variables: Object.fromEntries(appearanceVariables.map(k => [k, [document.body.style.getPropertyValue(k), document.body.style.getPropertyPriority(k)]])) };
+        this.appearanceBefore = { palette: document.body.getAttribute('data-an-palette'), profile: document.body.getAttribute('data-an-profile'), classes: Object.fromEntries(['an-active', 'an-prose-indent', 'an-match-paragraph-spacing', 'phb-neutral-body', 'phb-no-motif'].map(c => [c, document.body.classList.contains(c)])), variables: Object.fromEntries(appearanceVariables.map(k => [k, [document.body.style.getPropertyValue(k), document.body.style.getPropertyPriority(k)]])) };
         this.editorViews = new Set();
         this.readers = new Set();
         this.readerUnloads = new Set();
@@ -279,6 +279,7 @@ export default class AcademicNotes extends Plugin {
             b.classList.toggle(c, v); };
         set('an-active', true);
         set('an-prose-indent', !!this.settings.paragraphIndent);
+        set('an-match-paragraph-spacing', !!(this.settings.kpReading && this.settings.kpLivePreview));
         set('phb-neutral-body', !!this.settings.neutralBody);
         set('phb-no-motif', !!this.settings.hideMotif);
         const values = paletteValues(this.settings, dark ? 'dark' : 'light');

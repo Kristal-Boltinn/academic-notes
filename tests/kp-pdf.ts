@@ -56,6 +56,15 @@ export async function runKpPdfRegressions(win: BrowserWindow, html: (body: strin
 
         let captured: { count: number; text: string; widthsFit: boolean; justified: boolean; linkResolved: boolean; qed: number } | undefined;
         let measured: Awaited<ReturnType<typeof measurePdf>> | undefined;
+        // A separate MathJax 4 expression wider than the printable column.
+        // Check the actual print window after serialization and final reflow.
+        if (mode === 'proof') {
+            const term = '<mjx-mi style="display:inline-block;width:32px">x</mjx-mi>';
+            const operator = '<mjx-break> </mjx-break><mjx-mo style="display:inline-block;width:16px">+</mjx-mo>';
+            const formula = term + (operator + term).repeat(24);
+            const paragraph = '<p data-print-equation>设 <span class="math"><mjx-container jax="CHTML"><mjx-math>' + formula + '</mjx-math></mjx-container></span>，得证。</p>';
+            fixture.source = fixture.source.replace('</section>', paragraph + '</section>');
+        }
         class ProbedWindow extends BrowserWindow {
             constructor(options: BrowserWindowConstructorOptions) {
                 super(options);
@@ -63,6 +72,16 @@ export async function runKpPdfRegressions(win: BrowserWindow, html: (body: strin
                 output.printToPDF = async options => {
                     if (!captured) captured = await output.executeJavaScript(`(()=>{
                         const p=document.querySelector('[data-kp-fixture]'),lines=[...p.querySelectorAll(':scope > .an-kp-line')],link=p.querySelector('a');
+                        const math=document.querySelector('[data-print-equation]');
+                        if (${mode === 'proof'}) {
+                            const gap=math?.querySelector('.an-kp-space');
+                            if(!gap || Math.abs(gap.getBoundingClientRect().width - .2 * parseFloat(getComputedStyle(math).fontSize)) > .1)
+                                throw new Error('PDF must use the same CJK-to-math gap as the reader');
+                        }
+                        if (${mode === 'proof'} && (!math?.querySelector('.an-kp-continuation') || math.querySelectorAll('mjx-mi').length !== 25 ||
+                            [...math.querySelectorAll('.an-kp-line')].some(row => row.scrollWidth > row.clientWidth + 2))) {
+                            throw new Error('Long inline math must split at the print width without losing terms');
+                        }
                         const qed=[getComputedStyle(p,'::after').content,...lines.map(line=>getComputedStyle(line,'::after').content)].filter(value=>value.includes('□')).length;
                         const justified=lines.slice(0,-1).every(line=>{
                             const last=[...line.childNodes].reverse().find(node=>node.nodeType===3?node.textContent.trim():!node.matches('.an-kp-space'));
@@ -85,7 +104,7 @@ export async function runKpPdfRegressions(win: BrowserWindow, html: (body: strin
         }
         const result = await exportPdf(fixture.source, () => {}, undefined, ProbedWindow, { kp: true });
         assert.ok(captured && measured, 'The PDF must pass through the instrumented printing window');
-        assert.equal(result.report.paragraphLayout?.processed, 1);
+        assert.equal(result.report.paragraphLayout?.processed, mode === 'proof' ? 2 : 1);
         assert.equal(captured!.count, fixture.count, 'Print-width reflow must reproduce the dry-layout line count');
         assert.equal(captured!.text, fixture.text, 'Every source character must remain in the exported paragraph');
         assert.equal(captured!.widthsFit, true, 'Every generated line must fit the final paper width');
