@@ -42,8 +42,12 @@ body.an-prose-indent p:has(> img,> .image-embed,> .math-block) { text-indent: 0 
   padding: 0;
   border: 0;
 }
-/* Temporary intrinsic-width measurement, restored before the layout is painted. */
-.an-active p.an-kp-measure, body.phb-export p.an-kp-measure { white-space: nowrap !important; }
+/* The solver reserves the first-line indent once. Do not let inline-block
+   formulas inherit it while measuring their intrinsic widths. */
+body.an-active p.an-kp-measure, body.phb-export p.an-kp-measure {
+  white-space: nowrap !important;
+  text-indent: 0 !important;
+}
 /* Measure an inline formula as one box. A wrapping inline span's bounding
    rectangle can include space between fragments on different visual lines. */
 p.an-kp-measure > :is(.math,.math-inline,.phb-math),

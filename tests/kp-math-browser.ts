@@ -67,6 +67,20 @@ export async function checkMathParagraphs() {
         restoreParagraphs(short);
         check(short.outerHTML === originalShort && short.contains(identity), 'Reversible spacing must preserve literal spaces and formula identity');
         short.remove();
+        // Inline-block math can inherit the paragraph indent while its width
+        // is being measured. Three extra indents would force a spurious wrap.
+        const indented = host.createEl('p');
+        indented.style.cssText = 'font-size:16px;width:212px;text-indent:2em';
+        indented.append('设 ', expression('x'), '，', expression('y'), '，', expression('z'), '。');
+        const originalIndent = indented.outerHTML;
+        const fitted = layoutParagraphs(indented);
+        const firstRow = indented.querySelector<HTMLElement>('.an-kp-line');
+        check(fitted.processed === 1 && indented.querySelectorAll('.an-kp-line').length === 1 &&
+            firstRow?.style.paddingInlineStart === '32px' && firstRow.scrollWidth <= firstRow.clientWidth + 1,
+            'Measure the two-em indent once per paragraph, never once per inline equation');
+        restoreParagraphs(indented);
+        check(indented.outerHTML === originalIndent, 'Restoring an indented equation paragraph must preserve its native style');
+        indented.remove();
         check(layoutParagraphs(host).processed === 1, 'A formula wider than the column must wrap at MathJax opportunities');
         check(p.querySelectorAll('.an-kp-continuation').length >= 2, 'A long equation must split across several rows');
         check(p.textContent === text && p.contains(first) && p.contains(last), 'All original atoms must survive');

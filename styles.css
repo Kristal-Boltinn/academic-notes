@@ -1559,9 +1559,10 @@ body.an-prose-indent p:has(> img, > .image-embed, > .math-block) {
   padding: 0;
   border: 0;
 }
-.an-active p.an-kp-measure,
+body.an-active p.an-kp-measure,
 body.phb-export p.an-kp-measure {
   white-space: nowrap !important;
+  text-indent: 0 !important;
 }
 p.an-kp-measure > :is(.math, .math-inline, .phb-math),
 .an-kp-line > :is(.math, .math-inline, .phb-math),

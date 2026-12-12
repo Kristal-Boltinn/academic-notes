@@ -6,7 +6,7 @@
 - Optimize long inline equations together with their surrounding text in Reading view, inactive Live Preview paragraphs, and desktop PDF export. Use top-level MathJax CHTML break opportunities and prefer text boundaries and relations over binary operators.
 - Handle Chinese punctuation between formulas, keep short formulas together, and limit excessive spacing on math-heavy lines. Match the spacing between adjacent reading paragraphs to a blank editor line when both view options are enabled.
 - Keep the active paragraph native. Reuse unaffected editor plans, cache formula measurements, and defer reflow during touch scrolling, momentum and text composition.
-- Recalculate line breaks when toggling the optional two-em first-line indent. Only the first line gives up space for the indent.
+- Count the optional two-em indent once on the first line, even in paragraphs with many inline equations. Recalculate line breaks when the setting changes.
 - Keep numbered references visible after editing a line in Live Preview. Thanks to [dmalyuta](https://github.com/dmalyuta) for [PR #5](https://github.com/Kristal-Boltinn/academic-notes/pull/5).
 
 ## 2.15.7 — 2026-10-31
