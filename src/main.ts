@@ -1,4 +1,8 @@
 import { ReferencePreviews } from './ui/reference-preview';
+import { Knowledge } from './ui/knowledge';
+import { printRules } from './export/publication';
+import { reviewPdf } from './ui/pdf-review';
+import { typographyValues } from './typography/preferences';
 import { patchNativeBlocks, restoreNativeBlocks, type NativeBlockSave } from './indexing/native-blocks';
 import { maintainRenamedPaths } from './workspace/refactor';
 import { RenameReferencePicker } from './ui/rename-reference';
@@ -50,6 +54,7 @@ function safeFolder(value: unknown) {
 }
 function dataUrl(blob: Blob) { return new Promise<string>((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(typeof r.result === 'string' ? r.result : ''); r.onerror = () => reject(r.error || new Error('Unable to read image data')); r.readAsDataURL(blob); }); }
 export default class AcademicNotes extends Plugin {
+    knowledge = new Knowledge(this);
     errors: { time: string; where: string; message: string; stack: string }[] = [];
     graph: NoteGraph | null = null;
     revision = 0;
@@ -128,6 +133,7 @@ export default class AcademicNotes extends Plugin {
         this.addCommand({ id: 'export-current', name: t("导出当前笔记为 HTML 快照"), callback: () => this.exportActive(false, false) });
         this.addCommand({ id: 'export-book', name: t("按 phb-book 清单导出 HTML 快照"), callback: () => this.exportActive(true, false) });
         this.addCommand({ id: 'diagnostics', name: t("检查插件状态与导出环境"), callback: () => this.diagnostics() });
+        this.knowledge.start();
         this.addCommand({ id: 'check-references', name: t('检查学术引用'), callback: () => new ReferenceAuditModal(this).open() });
         this.addCommand({ id: 'edit-book-manifest', name: t('新建或编辑合订本清单'), callback: () => new BookPicker(this).open() });
         this.addCommand({ id: 'create-academic-index', name: t('生成学术索引笔记'), callback: () => new CatalogModal(this).open() });
@@ -179,7 +185,11 @@ export default class AcademicNotes extends Plugin {
             if (file) this.dirty.set(file.path, true); this.scheduleIndex(); }));
         this.registerEvent(this.app.vault.on('create', file => { if (file instanceof TFile && file.extension === 'md' && this.included(file)) this.scheduleIndex(); }));
         this.registerEvent(this.app.vault.on('delete', file => { if (file instanceof TFile && file.extension === 'md') this.scheduleIndex(); }));
-        this.registerEvent(this.app.vault.on('rename', (file, oldPath) => { const newPath = file.path; if(file instanceof TFile && file.extension !== 'md')return; this.catalogRenameQueue = this.catalogRenameQueue.then(async () => { if(this.settings.maintainReferencePaths)await maintainRenamedPaths(this,oldPath,newPath); await renameCatalogSources(this,oldPath,newPath); }).catch(e => this.fail(t('维护改名引用'),e)); if (!(file instanceof TFile) || file.extension === 'md') { this.graphKey = ''; this.scheduleIndex(); } }));
+        this.registerEvent(this.app.vault.on('rename', (file, oldPath) => { const newPath = file.path; if(file instanceof TFile && file.extension !== 'md')return; this.catalogRenameQueue = this.catalogRenameQueue.then(async () => {
+            await this.knowledge.renamed(oldPath,newPath);
+            if(this.settings.maintainReferencePaths)await maintainRenamedPaths(this,oldPath,newPath);
+            await renameCatalogSources(this,oldPath,newPath);
+        }).catch(e => this.fail(t('维护改名引用'),e)); if (!(file instanceof TFile) || file.extension === 'md') { this.graphKey = ''; this.scheduleIndex(); } }));
         this.registerEvent(this.app.workspace.on('editor-change', (editor, info) => {
             if (info?.file) {
                 this.dirty.set(info.file.path, true);
@@ -282,7 +292,12 @@ export default class AcademicNotes extends Plugin {
         set('an-match-paragraph-spacing', !!(this.settings.kpReading && this.settings.kpLivePreview));
         set('phb-neutral-body', !!this.settings.neutralBody);
         set('phb-no-motif', !!this.settings.hideMotif);
-        const values = paletteValues(this.settings, dark ? 'dark' : 'light');
+        const values:Record<string,string> = { ...paletteValues(this.settings, dark ? 'dark' : 'light'), ...typographyValues(this.settings.typography) };
+        this.appearanceBefore.classes ??= {};
+        for(const [key,cls] of [['--an-prose-font','an-text-font'],['--an-prose-height','an-text-leading'],['--an-math-size','an-math-scale']]) {
+            if(!Object.hasOwn(this.appearanceBefore.classes,cls))this.appearanceBefore.classes[cls]=b.classList.contains(cls);
+            set(cls,!!values[key]);
+        }
         const keys = new Set([...appearanceVariables, ...Object.keys(values), ...Object.keys(this.appearanceBefore.variables), ...Object.keys(appearanceRoles(this.settings)).flatMap(role => ['color','ink','motif-color','symbol','motif-display'].map(part=>`--an-${part}-${role}`))]);
         for (const key of keys) {
             if (!Object.hasOwn(this.appearanceBefore.variables,key)) this.appearanceBefore.variables[key] = [b.style.getPropertyValue(key), b.style.getPropertyPriority(key)];
@@ -312,7 +327,7 @@ export default class AcademicNotes extends Plugin {
             const started = performance.now(), dirty = this.dirty; this.dirty = new Map();
             const metrics = { files: 0, parsed: 0, reused: 0, read: 0, refreshed: 0, durationMs: 0, graphRebuilt: false };
             const graphKey = JSON.stringify(Object.keys(Engine.DEFAULTS).map(key => this.settings[key as keyof AcademicSettingsData]));
-            const renderKey = JSON.stringify([graphKey, this.settings.livePreview, this.settings.kpReading, this.settings.kpLivePreview, this.settings.paragraphIndent, this.previewPaused]);
+            const renderKey = JSON.stringify([graphKey, this.settings.livePreview, this.settings.kpReading, this.settings.kpLivePreview, this.settings.paragraphIndent, this.previewPaused, this.settings.proofTools,this.settings.typography,this.settings.excludedDependencies,this.settings.pendingProofs]);
             let changed = !this.graph || graphKey !== this.graphKey;
             const files = this.app.vault.getMarkdownFiles().filter(f => this.included(f)), notes: ParsedNote[] = [];
             metrics.files = files.length;
@@ -348,9 +363,11 @@ export default class AcademicNotes extends Plugin {
             if (changed) { this.graph = Engine.graph(notes, this.settings, (n, h) => this.resolver(n, h)); metrics.graphRebuilt = true; }
             for (const note of notes) this.patchNoteBlocks(note);
             const affected = new Set<string>(), allViews = renderKey !== this.renderKey;
+            if(changed||allViews)this.knowledge?.rebuild();
             for (const note of notes) {
                 const labels = JSON.stringify([
-                    note.records.map(r => [r.key, r.id, r.number, r.referenced, r.rowNumbers, r.rowTags]),
+                    note.records.map(r => [r.key, r.id, r.number, r.referenced, r.rowNumbers, r.rowTags,
+                        this.knowledge?.data.proofs.get(r)?.map(proof=>[proof.path,proof.line]),this.knowledge?.data.needs.get(r)?.length,this.knowledge?.data.references.get(r),this.knowledge?.data.proves.get(r)?.line]),
                     note.refs.map(r => {
                         const key = r.block;
                         return [r.targetPath, r.target && Engine.refText(r.target, this.settings, key), r.target ? r.target.rowNumbers?.[key] ?? null : null];
@@ -467,6 +484,7 @@ export default class AcademicNotes extends Plugin {
             traceLayout(el, 'reading.render');
             const n = this.graph?.notes.get(ctx.sourcePath);
             if (n) renderFragment(el, n, this.graph, node => ctx.getSectionInfo(node) || ctx.getSectionInfo(el));
+            if (n) this.knowledge?.decorate(el,ctx.sourcePath);
             void showCatalogStatus(this, el, ctx).catch(e => this.recordError(t('检查索引状态'), e));
             layout?.refresh();
         };
@@ -678,19 +696,25 @@ export default class AcademicNotes extends Plugin {
             await this.rebuild();
             log.line(t("正在完整渲染所选章节…"));
             check();
-            const snapshot = await this.snapshot(selection, log, controller.signal);
+            const snapshot = await this.snapshot(selection, log, controller.signal,pdf);
             check();
-            log.line(t("HTML 快照已保存：") + snapshot);
+            const extras=this.settings.pdfArtifacts;
+            const saveSnapshot=async()=>{
+                await this.app.vault.adapter.write(snapshot.path,snapshot.html);
+                if(!pdf||extras==='all')await this.app.vault.adapter.write(snapshot.path+'.report.json',JSON.stringify(snapshot.meta,null,2));
+                log.line(t("HTML 快照已保存：") + snapshot.path);
+            };
             if (pdf) {
-                const out = snapshot.replace(/\.phb\.html$/, '.pdf');
+                const out = snapshot.path.replace(/\.phb\.html$/, '.pdf');
                 try {
-                    const html = await this.app.vault.adapter.read(snapshot);
-                    const result = await exportPdf(html, line => log.line(line), controller.signal, undefined, { mode: this.settings.pdfFloatMode, maxRounds: this.settings.pdfFloatMaxRounds, kp: this.settings.kpPdf });
+                    const result = await exportPdf(snapshot.html, line => log.line(line), controller.signal, undefined, { mode: this.settings.pdfFloatMode, maxRounds: this.settings.pdfFloatMaxRounds, kp: this.settings.kpPdf,footer:this.settings.pdfFooter,review:this.settings.pdfReview });
+                    if(this.settings.pdfReview&&!await reviewPdf(this.app,result.report,controller.signal))controller.abort();
                     if (!this.active)
                         throw new Error(t("插件已停用。"));
                     check();
                     await this.app.vault.adapter.writeBinary(out, new Uint8Array(result.bytes).buffer);
-                    await this.app.vault.adapter.write(out.replace(/\.pdf$/, '.report.json'), JSON.stringify(result.report, null, 2));
+                    if(extras==='html'||extras==='all')await saveSnapshot();
+                    if(extras==='all'||extras==='report')await this.app.vault.adapter.write(out.replace(/\.pdf$/, '.report.json'), JSON.stringify(result.report, null, 2));
                     this.lastPdfExport = { status: 'success', time: new Date().toISOString(), output: out, report: result.report };
                     log.line(t("已完成：") + out);
                     new Notice(t("PDF 已保存：") + out, 10000);
@@ -709,8 +733,10 @@ export default class AcademicNotes extends Plugin {
                     this.pdfJobs.delete(controller);
                 }
             }
-            else
-                new Notice(t("HTML 快照已保存：") + snapshot);
+            else {
+                await saveSnapshot();
+                new Notice(t("HTML 快照已保存：") + snapshot.path);
+            }
             log.done();
         }
         catch (e) {
@@ -772,7 +798,7 @@ export default class AcademicNotes extends Plugin {
             return raw.replace(/^([ \t]*(?:>[ \t]*)+\[!(?:proof|pf)(?:\|[^\]]*)?\][+-]?)(?=\[\[)/i, '$1 ');
         }).join('\n');
     }
-    async snapshot({ files, options }: ExportSelection, log: ProgressModal, signal?: AbortSignal) {
+    async snapshot({ files, options }: ExportSelection, log: ProgressModal, signal?: AbortSignal,forPdf=false) {
         const check = () => { if (signal?.aborted) throw new Error(t('导出已取消。')); };
         check();
         const warnings: string[] = [], notes: ParsedNote[] = [];
@@ -896,7 +922,7 @@ export default class AcademicNotes extends Plugin {
             stage.querySelectorAll<HTMLElement>('.an-uniform-height').forEach(updateFigureImageRatio);
             if (stage.querySelector('[data-mml-node="merror"],mjx-merror'))
                 throw new Error(t("检测到数学渲染错误，已停止 PDF 导出；请先检查原公式。"));
-            const opts = { ...options, preNumbered: true, toc: true }, meta = { ...opts, ...DocCore.prepare(stage, opts), nativeSnapshot: true, numberingMode: options.book ? this.settings.exportNumbering : 'note', targets: notes.flatMap(n => n.records.flatMap(r => r.ids.filter(id => n.blocks.get(id) === r).map(id => ({ path: r.path, block: id, kind: r.kind, number: Engine.referenceNumber(r, id), reference: Engine.refText(r, graph.settings, id) })))) };
+            const opts = { ...options, preNumbered: true, toc: true, mediaLists: forPdf&&this.settings.pdfLists }, meta = { ...opts, ...DocCore.prepare(stage, opts), nativeSnapshot: true, numberingMode: options.book ? this.settings.exportNumbering : 'note', targets: notes.flatMap(n => n.records.flatMap(r => r.ids.filter(id => n.blocks.get(id) === r).map(id => ({ path: r.path, block: id, kind: r.kind, number: Engine.referenceNumber(r, id), reference: Engine.refText(r, graph.settings, id) })))) };
             meta.warnings.push(...warnings);
             // Export every globally cached MathJax glyph used by the snapshot.
             const svg = doc.win.createSvg('svg'), defs = doc.win.createSvg('defs');
@@ -910,7 +936,7 @@ export default class AcademicNotes extends Plugin {
                     copied.add(e.id);
                 }
             } });
-            const baseCss = calloutCss + '\n' + layoutCss + '\n' + diagramCss + '\n' + typographyCss + '\n' + algorithmCss, printCss = documentCss;
+            const baseCss = calloutCss + '\n' + layoutCss + '\n' + diagramCss + '\n' + typographyCss + '\n' + algorithmCss, printCss = documentCss+(forPdf?printRules({header:this.settings.pdfHeader,duplex:this.settings.pdfDuplex},meta.title,files.map(f=>f.title)):'');
             let css = this.settings.captureTheme ? await this.collectCss(doc, meta.warnings, signal) : baseCss;
             const bodyStyle = doc.defaultView!.getComputedStyle(doc.body), variables = [...bodyStyle].filter(k => k.startsWith('--')).map(k => `${k}:${bodyStyle.getPropertyValue(k)};`).join('');
             const classes = [...doc.body.classList].filter(c => !['is-mobile', 'is-phone'].includes(c)).join(' ') + ' phb-export';
@@ -926,9 +952,7 @@ export default class AcademicNotes extends Plugin {
             const safe = String(options.title || 'Book').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').slice(0, 80), stamp = new Date().toISOString().replace(/[:.]/g, '-');
             const path = folder + '/' + safe + '-' + stamp + '.phb.html';
             check();
-            await this.app.vault.adapter.write(path, html);
-            await this.app.vault.adapter.write(path + '.report.json', JSON.stringify(meta, null, 2));
-            return path;
+            return {path,html,meta};
         }
         finally {
             component.unload();
@@ -1033,10 +1057,11 @@ export default class AcademicNotes extends Plugin {
                     continue;
                 }
                 let text = rule.cssText;
-                const pattern = /url\((?:"([^"]*)"|'([^']*)'|([^)]*))\)/g;
+                const pattern = /url\((?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([^)]*))\)/g;
                 let out = '', from = 0;
                 for (const m of text.matchAll(pattern)) {
                     const url = (m[1] || m[2] || m[3] || '').trim();
+                    if (/^(?:data:|#)/i.test(url)) continue;
                     out += text.slice(from, m.index) + 'url("' + (await resource(url, sheet.href)).replace(/"/g, '%22') + '")';
                     from = m.index + m[0].length;
                 }

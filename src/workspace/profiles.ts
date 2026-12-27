@@ -2,11 +2,12 @@ import Engine from '../indexing/engine';
 import { DEFAULTS, type AcademicSettingsData } from '../settings';
 import { customPalettes, paletteOverrides, selectedPalette, migratePaletteSettings, PRESETS } from '../rendering/palettes';
 import { t } from '../i18n';
+import { typography, type Typography } from '../typography/preferences';
 
 const JSON_FIELDS = ['customEnvironments', 'referenceOverrides', 'customPalettes', 'paletteAppearance'] as const;
 const VALUE_FIELDS = ['lightPalette', 'darkPalette', 'neutralBody', 'hideMotif', 'shortReferences', 'theoremFormat', 'eqFormat', 'figureFormat', 'tableFormat', 'algorithmFormat'] as const;
 type SharedKey = typeof JSON_FIELDS[number] | typeof VALUE_FIELDS[number];
-export interface StyleProfile { kind: 'academic-notes-style'; version: 1; settings: Record<SharedKey, unknown> }
+export interface StyleProfile { kind: 'academic-notes-style'; version: 1; settings: Record<SharedKey, unknown>; typography?:Typography }
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 function stable(value: unknown): string {
     if (object(value)) return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + stable(value[key])).join(',') + '}';
@@ -20,14 +21,16 @@ function shared(settings: AcademicSettingsData): StyleProfile['settings'] {
 }
 export function exportProfile(settings: AcademicSettingsData): string {
     const copy = { ...settings }; Engine.migrateReferenceFormats(copy); migratePaletteSettings(copy);
-    return JSON.stringify({ kind: 'academic-notes-style', version: 1, settings: shared(copy) }, null, 2);
+    return JSON.stringify({ kind: 'academic-notes-style', version: 1, settings: shared(copy), ...(copy.typography!=='{}'?{typography:typography(copy.typography)}:{}) }, null, 2);
 }
 export function parseProfile(raw: string): StyleProfile {
     if (raw.length > 700000) throw new Error(t('方案文件过大，最多允许 700 KB 文本。'));
     let data: unknown;
     try { data = JSON.parse(raw); } catch { throw new Error(t('方案不是有效的 JSON。')); }
     if (!object(data) || data.kind !== 'academic-notes-style' || data.version !== 1 || !object(data.settings) ||
-        Object.keys(data).some(key => !['kind', 'version', 'settings'].includes(key))) throw new Error(t('方案格式或版本不受支持。'));
+        Object.keys(data).some(key => !['kind', 'version', 'settings','typography'].includes(key))) throw new Error(t('方案格式或版本不受支持。'));
+    const type=data.typography===undefined?undefined:typography(JSON.stringify(data.typography));
+    if(type&&stable(type)!==stable(data.typography))throw new Error(t('方案设置值无效：{0}','typography'));
     const input = data.settings, allowed = [...JSON_FIELDS, ...VALUE_FIELDS];
     if (Object.keys(input).length !== allowed.length || Object.keys(input).some(key => !allowed.includes(key as SharedKey))) throw new Error(t('方案含有缺失或不允许的设置项。'));
     const candidate = { ...DEFAULTS };
@@ -45,7 +48,7 @@ export function parseProfile(raw: string): StyleProfile {
     const canonical = shared(candidate);
     if (stable(input) !== stable(canonical) || selectedPalette(candidate, 'light') !== candidate.lightPalette || selectedPalette(candidate, 'dark') !== candidate.darkPalette)
         throw new Error(t('方案包含无效的环境、颜色、图标或配色引用。'));
-    return { kind: 'academic-notes-style', version: 1, settings: canonical };
+    return { kind: 'academic-notes-style', version: 1, settings: canonical,...(type?{typography:type}:{}) };
 }
 function mergeMap(local: Record<string, unknown>, incoming: Record<string, unknown>, replace: boolean) { return replace ? { ...local, ...incoming } : { ...incoming, ...local }; }
 export function mergeProfile(settings: AcademicSettingsData, profile: StyleProfile, replace: boolean, activate: boolean): AcademicSettingsData {
@@ -61,6 +64,7 @@ export function mergeProfile(settings: AcademicSettingsData, profile: StyleProfi
         } else result[key] = JSON.stringify(mergeMap(local[key] as Record<string, unknown>, input[key] as Record<string, unknown>, replace));
     }
     if (activate) for (const key of VALUE_FIELDS) Object.assign(result, { [key]: input[key] });
+    if(activate&&profile.typography)result.typography=JSON.stringify(profile.typography);
     // A merge can exceed limits even if both original profiles are valid.
     parseProfile(JSON.stringify({ kind: 'academic-notes-style', version: 1, settings: {
         ...Object.fromEntries(VALUE_FIELDS.map(key => [key, result[key]])),
@@ -73,6 +77,7 @@ export function profileSummary(profile: StyleProfile, settings: AcademicSettings
     const environmentSettings = { customEnvironments: JSON.stringify(incoming.customEnvironments), referenceOverrides: JSON.stringify(incoming.referenceOverrides) };
     const palettes = customPalettes(JSON.stringify(incoming.customPalettes));
     const entries: { name: string; conflict: boolean }[] = [];
+    if(profile.typography)entries.push({name:t('正文与数学排版'),conflict:stable(profile.typography)!==stable(typography(settings.typography))});
     for (const key of JSON_FIELDS) {
         for (const [name, value] of Object.entries(incoming[key] as Record<string, unknown>)) {
             if (key === 'paletteAppearance') {

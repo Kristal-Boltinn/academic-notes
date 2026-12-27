@@ -1,4 +1,4 @@
-import { KP_FORBIDDEN, solveParagraph, type KpItem } from './solver';
+import { KP_FORBIDDEN, solveParagraph, type KpItem, type KpLine, type KpSolution } from './solver';
 
 export type Kind = 'word' | 'cjk' | 'punct' | 'space' | 'inline';
 export interface Part { text: string; kind: Kind; math?: boolean }
@@ -43,7 +43,7 @@ export function intercharacterGap(left: Part, right: Part) {
 
 // A visual space never changes the underlying text. Classify the neighbours
 // identically whether the writer typed a space or joined Han and math directly.
-function formulaSpace(left: Part, right: Part, em: number, natural: number): KpItem | undefined {
+function formulaSpace(left: Part, right: Part, em: number, natural: number, gap: number): KpItem | undefined {
     if (!left.math && !right.math) return;
     const other = left.math ? right : left;
     if (!legalBoundary(left, right)) {
@@ -53,7 +53,7 @@ function formulaSpace(left: Part, right: Part, em: number, natural: number): KpI
         return { type: 'glue', width: 0, stretch: 0, shrink: 0, mathSpace: true, breakCost: KP_FORBIDDEN };
     }
     let width: number;
-    if (other.kind === 'cjk') width = em * .2;
+    if (other.kind === 'cjk') width = em * gap;
     else if (other.kind === 'punct' && CJK_PUNCTUATION.test(other.text)) {
         // Full-width stops already include trailing whitespace.
         width = /^[、。，．！？：；]$/u.test(other.text) ? 0 : em * .1;
@@ -62,24 +62,45 @@ function formulaSpace(left: Part, right: Part, em: number, natural: number): KpI
     return { type: 'glue', width, stretch: 0, shrink: 0, mathSpace: true };
 }
 
-export function textItem(part: Part, width: number, em: number, previous?: Part, next?: Part): KpItem {
+export function textItem(part: Part, width: number, em: number, previous?: Part, next?: Part, gap=.2): KpItem {
     if (part.kind === 'space') {
         if (previous && next && !part.text.includes('\t')) {
-            const gap = formulaSpace(previous, next, em, width);
-            if (gap) return gap;
+            const space = formulaSpace(previous, next, em, width, gap);
+            if (space) return space;
         }
         if (legalBoundary(previous, next)) return { type: 'glue', width, stretch: Math.max(width * .65, em * .12), shrink: width * .4 };
     }
     return { type: 'box', width };
 }
 
-export function characterGap(em: number, left: Part, right: Part): KpItem {
-    return formulaSpace(left, right, em, 0) ?? { type: 'glue', width: 0, stretch: em * .12, shrink: 0 };
+export function characterGap(em: number, left: Part, right: Part, gap=.2, mixed=0): KpItem {
+    const word = left.kind==='cjk' ? right : left;
+    if(mixed && (left.kind==='cjk'||right.kind==='cjk') && word.kind==='word' && /\p{Script=Latin}/u.test(word.text))
+        return {type:'glue',width:em*mixed,stretch:0,shrink:0,mathSpace:true};
+    return formulaSpace(left, right, em, 0, gap) ?? { type: 'glue', width: 0, stretch: em * .12, shrink: 0 };
 }
 
 export function needsMathSpacing(item: KpItem) { return item.type === 'glue' && item.mathSpace; }
 
-export function fitProse(items: KpItem[], widths: number | number[], reserve: number, em: number, math: boolean) {
+export function fitProse(items: KpItem[], widths: number | number[], reserve: number, em: number, math: boolean):KpSolution|null {
+    // Reconsider the last two rows of each window in the next pass. Never
+    // commit a provisional last line, indent or end-of-proof reservation.
+    if(items.length>900){
+        if(items.length>3600)return null;
+        const lines:KpLine[]=[];
+        let from=0,demerits=0;
+        for(let pass=0;pass<12;pass++){
+            const end=Math.min(items.length,from+900),last=end===items.length;
+            const result=fitProse(items.slice(from,end),from&&Array.isArray(widths)?widths[1]??widths[0]:widths,last?reserve:0,em,math);
+            if(!result)return null;
+            const count=result.lines.length-(last?0:2);if(count<1)return null;
+            for(const line of result.lines.slice(0,count))lines.push({...line,from:from+line.from,to:from+line.to});
+            demerits+=result.demerits;
+            if(last)return {lines,demerits};
+            from+=result.lines[count].from;
+        }
+        return null;
+    }
     const result = solveParagraph(items, widths, reserve, 0, math ? em : 0);
     if (result || !(math || reserve > 0 || Array.isArray(widths))) return result;
     return solveParagraph(items, widths, reserve, em * 2, math ? em : 0);

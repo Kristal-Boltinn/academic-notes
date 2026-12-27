@@ -1,0 +1,47 @@
+[
+  {
+    "trigger": ";anthm",
+    "replacement": "> [!thm] $0\n> $1\n\n^thm-$2\n\n$3",
+    "options": "t"
+  },
+  {
+    "trigger": ";anlem",
+    "replacement": "> [!lem] $0\n> $1\n\n^lem-$2\n\n$3",
+    "options": "t"
+  },
+  {
+    "trigger": ";andef",
+    "replacement": "> [!def] $0\n> $1\n\n^def-$2\n\n$3",
+    "options": "t"
+  },
+  {
+    "trigger": ";anpf",
+    "replacement": "> [!proof]\n> $0\n\n$1",
+    "options": "t"
+  },
+  {
+    "trigger": ";anpfref",
+    "replacement": "> [!proof] [[#^$0]]\n> $1\n\n$2",
+    "options": "t"
+  },
+  {
+    "trigger": ";anfig",
+    "replacement": "> [!figure] $0\n> ![[$1]]\n\n^fig-$2\n\n$3",
+    "options": "t"
+  },
+  {
+    "trigger": ";analg",
+    "replacement": "> [!algorithm] $0\n> \\STATE $1\n> \\RETURN $2\n\n^alg-$3\n\n$4",
+    "options": "t"
+  },
+  {
+    "trigger": ";ansf2",
+    "replacement": "> [!figure] $0\n> > [!subfigure] $1\n> > ![[$2]]\n>\n> > [!subfigure] $3\n> > ![[$4]]\n\n^fig-$5\n\n$6",
+    "options": "t"
+  },
+  {
+    "trigger": ";ansf4",
+    "replacement": "> [!figure] $0\n> > [!subfigure] $1\n> > ![[$2]]\n>\n> > [!subfigure] $3\n> > ![[$4]]\n>\n> > [!subfigure] $5\n> > ![[$6]]\n>\n> > [!subfigure] $7\n> > ![[$8]]\n\n^fig-$9\n\n$10",
+    "options": "t"
+  }
+]

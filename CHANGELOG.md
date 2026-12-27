@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.17.0-beta.1 — GitHub prerelease
+
+Install the beta ZIP in a test vault. The plugin reports 2.17.0 in settings. Keep a backup of the plugin folder before testing.
+
+- Navigate between statements and proofs, review with proofs hidden, flag pending proofs and explore a two-level dependency diagram. Exclude comparison references from the diagram.
+- Register scoped TeX symbols against labelled definitions. Look up standalone inline symbols and generate linked Markdown tables.
+- Preview text fonts, line height, formula scale and spacing. Fit longer paragraphs in overlapping windows and measure common Live Preview links and emphasis as inline objects.
+- Export a PDF without intermediate files by default. Optional outputs include a snapshot and diagnostic reports. Add running headers, page numbers, mirrored margins, media lists and a review before saving.
+
 ## 2.16.0 — 2026-12-12
 
 - Keep a 0.2 em gap between CJK characters and inline math in optimized paragraphs, with or without a typed space. Keep Latin word spaces at their measured width next to math and attach closing punctuation without editing the source.

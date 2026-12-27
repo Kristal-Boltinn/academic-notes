@@ -1,4 +1,4 @@
-/* Academic Notes 2.16.0 | MIT | generated from src/main.ts */
+/* Academic Notes 2.17.0 | MIT | generated from src/main.ts */
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -680,13 +680,13 @@ var require_identity = __commonJS({
 var require_visit = __commonJS({
   "node_modules/yaml/dist/visit.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var BREAK = /* @__PURE__ */ Symbol("break visit");
     var SKIP = /* @__PURE__ */ Symbol("skip children");
     var REMOVE = /* @__PURE__ */ Symbol("remove node");
     function visit(node, visitor) {
       const visitor_ = initVisitor(visitor);
-      if (identity.isDocument(node)) {
+      if (identity2.isDocument(node)) {
         const cd = visit_(null, node.contents, visitor_, Object.freeze([node]));
         if (cd === REMOVE)
           node.contents = null;
@@ -698,12 +698,12 @@ var require_visit = __commonJS({
     visit.REMOVE = REMOVE;
     function visit_(key2, node, visitor, path) {
       const ctrl = callVisitor(key2, node, visitor, path);
-      if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
+      if (identity2.isNode(ctrl) || identity2.isPair(ctrl)) {
         replaceNode(key2, path, ctrl);
         return visit_(key2, ctrl, visitor, path);
       }
       if (typeof ctrl !== "symbol") {
-        if (identity.isCollection(node)) {
+        if (identity2.isCollection(node)) {
           path = Object.freeze(path.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
             const ci = visit_(i, node.items[i], visitor, path);
@@ -716,7 +716,7 @@ var require_visit = __commonJS({
               i -= 1;
             }
           }
-        } else if (identity.isPair(node)) {
+        } else if (identity2.isPair(node)) {
           path = Object.freeze(path.concat(node));
           const ck = visit_("key", node.key, visitor, path);
           if (ck === BREAK)
@@ -734,7 +734,7 @@ var require_visit = __commonJS({
     }
     async function visitAsync(node, visitor) {
       const visitor_ = initVisitor(visitor);
-      if (identity.isDocument(node)) {
+      if (identity2.isDocument(node)) {
         const cd = await visitAsync_(null, node.contents, visitor_, Object.freeze([node]));
         if (cd === REMOVE)
           node.contents = null;
@@ -746,12 +746,12 @@ var require_visit = __commonJS({
     visitAsync.REMOVE = REMOVE;
     async function visitAsync_(key2, node, visitor, path) {
       const ctrl = await callVisitor(key2, node, visitor, path);
-      if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
+      if (identity2.isNode(ctrl) || identity2.isPair(ctrl)) {
         replaceNode(key2, path, ctrl);
         return visitAsync_(key2, ctrl, visitor, path);
       }
       if (typeof ctrl !== "symbol") {
-        if (identity.isCollection(node)) {
+        if (identity2.isCollection(node)) {
           path = Object.freeze(path.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
             const ci = await visitAsync_(i, node.items[i], visitor, path);
@@ -764,7 +764,7 @@ var require_visit = __commonJS({
               i -= 1;
             }
           }
-        } else if (identity.isPair(node)) {
+        } else if (identity2.isPair(node)) {
           path = Object.freeze(path.concat(node));
           const ck = await visitAsync_("key", node.key, visitor, path);
           if (ck === BREAK)
@@ -801,31 +801,31 @@ var require_visit = __commonJS({
     function callVisitor(key2, node, visitor, path) {
       if (typeof visitor === "function")
         return visitor(key2, node, path);
-      if (identity.isMap(node))
+      if (identity2.isMap(node))
         return visitor.Map?.(key2, node, path);
-      if (identity.isSeq(node))
+      if (identity2.isSeq(node))
         return visitor.Seq?.(key2, node, path);
-      if (identity.isPair(node))
+      if (identity2.isPair(node))
         return visitor.Pair?.(key2, node, path);
-      if (identity.isScalar(node))
+      if (identity2.isScalar(node))
         return visitor.Scalar?.(key2, node, path);
-      if (identity.isAlias(node))
+      if (identity2.isAlias(node))
         return visitor.Alias?.(key2, node, path);
       return void 0;
     }
     function replaceNode(key2, path, node) {
       const parent = path[path.length - 1];
-      if (identity.isCollection(parent)) {
+      if (identity2.isCollection(parent)) {
         parent.items[key2] = node;
-      } else if (identity.isPair(parent)) {
+      } else if (identity2.isPair(parent)) {
         if (key2 === "key")
           parent.key = node;
         else
           parent.value = node;
-      } else if (identity.isDocument(parent)) {
+      } else if (identity2.isDocument(parent)) {
         parent.contents = node;
       } else {
-        const pt = identity.isAlias(parent) ? "alias" : "scalar";
+        const pt = identity2.isAlias(parent) ? "alias" : "scalar";
         throw new Error(`Cannot replace node with ${pt} parent`);
       }
     }
@@ -838,7 +838,7 @@ var require_visit = __commonJS({
 var require_directives = __commonJS({
   "node_modules/yaml/dist/doc/directives.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var visit = require_visit();
     var escapeChars = {
       "!": "%21",
@@ -981,10 +981,10 @@ var require_directives = __commonJS({
         const lines = this.yaml.explicit ? [`%YAML ${this.yaml.version || "1.2"}`] : [];
         const tagEntries = Object.entries(this.tags);
         let tagNames;
-        if (doc && tagEntries.length > 0 && identity.isNode(doc.contents)) {
+        if (doc && tagEntries.length > 0 && identity2.isNode(doc.contents)) {
           const tags = {};
           visit.visit(doc.contents, (_key, node) => {
-            if (identity.isNode(node) && node.tag)
+            if (identity2.isNode(node) && node.tag)
               tags[node.tag] = true;
           });
           tagNames = Object.keys(tags);
@@ -1009,7 +1009,7 @@ var require_directives = __commonJS({
 var require_anchors = __commonJS({
   "node_modules/yaml/dist/doc/anchors.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var visit = require_visit();
     function anchorIsValid(anchor) {
       if (/[\x00-\x19\s,[\]{}]/.test(anchor)) {
@@ -1056,7 +1056,7 @@ var require_anchors = __commonJS({
         setAnchors: () => {
           for (const source of aliasObjects) {
             const ref = sourceObjects.get(source);
-            if (typeof ref === "object" && ref.anchor && (identity.isScalar(ref.node) || identity.isCollection(ref.node))) {
+            if (typeof ref === "object" && ref.anchor && (identity2.isScalar(ref.node) || identity2.isCollection(ref.node))) {
               ref.node.anchor = ref.anchor;
             } else {
               const error = new Error("Failed to resolve repeated object (this should not happen)");
@@ -1129,12 +1129,12 @@ var require_applyReviver = __commonJS({
 var require_toJS = __commonJS({
   "node_modules/yaml/dist/nodes/toJS.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     function toJS(value, arg, ctx) {
       if (Array.isArray(value))
         return value.map((v, i) => toJS(v, String(i), ctx));
       if (value && typeof value.toJSON === "function") {
-        if (!ctx || !identity.hasAnchor(value))
+        if (!ctx || !identity2.hasAnchor(value))
           return value.toJSON(arg, ctx);
         const data = { aliasCount: 0, count: 1, res: void 0 };
         ctx.anchors.set(value, data);
@@ -1160,11 +1160,11 @@ var require_Node = __commonJS({
   "node_modules/yaml/dist/nodes/Node.js"(exports2) {
     "use strict";
     var applyReviver = require_applyReviver();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var toJS = require_toJS();
     var NodeBase = class {
       constructor(type) {
-        Object.defineProperty(this, identity.NODE_TYPE, { value: type });
+        Object.defineProperty(this, identity2.NODE_TYPE, { value: type });
       }
       /** Create a copy of this node.  */
       clone() {
@@ -1175,7 +1175,7 @@ var require_Node = __commonJS({
       }
       /** A plain JavaScript representation of this node. */
       toJS(doc, { mapAsMap, maxAliasCount, onAnchor, reviver } = {}) {
-        if (!identity.isDocument(doc))
+        if (!identity2.isDocument(doc))
           throw new TypeError("A document argument is required");
         const ctx = {
           anchors: /* @__PURE__ */ new Map(),
@@ -1202,12 +1202,12 @@ var require_Alias = __commonJS({
     "use strict";
     var anchors = require_anchors();
     var visit = require_visit();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Node = require_Node();
     var toJS = require_toJS();
     var Alias = class extends Node.NodeBase {
       constructor(source) {
-        super(identity.ALIAS);
+        super(identity2.ALIAS);
         this.source = source;
         Object.defineProperty(this, "tag", {
           set() {
@@ -1229,7 +1229,7 @@ var require_Alias = __commonJS({
           nodes = [];
           visit.visit(doc, {
             Node: (_key, node) => {
-              if (identity.isAlias(node) || identity.hasAnchor(node))
+              if (identity2.isAlias(node) || identity2.hasAnchor(node))
                 nodes.push(node);
             }
           });
@@ -1291,11 +1291,11 @@ var require_Alias = __commonJS({
       }
     };
     function getAliasCount(doc, node, anchors2) {
-      if (identity.isAlias(node)) {
+      if (identity2.isAlias(node)) {
         const source = node.resolve(doc);
         const anchor = anchors2 && source && anchors2.get(source);
         return anchor ? anchor.count * anchor.aliasCount : 0;
-      } else if (identity.isCollection(node)) {
+      } else if (identity2.isCollection(node)) {
         let count = 0;
         for (const item of node.items) {
           const c = getAliasCount(doc, item, anchors2);
@@ -1303,7 +1303,7 @@ var require_Alias = __commonJS({
             count = c;
         }
         return count;
-      } else if (identity.isPair(node)) {
+      } else if (identity2.isPair(node)) {
         const kc = getAliasCount(doc, node.key, anchors2);
         const vc = getAliasCount(doc, node.value, anchors2);
         return Math.max(kc, vc);
@@ -1318,13 +1318,13 @@ var require_Alias = __commonJS({
 var require_Scalar = __commonJS({
   "node_modules/yaml/dist/nodes/Scalar.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Node = require_Node();
     var toJS = require_toJS();
     var isScalarValue = (value) => !value || typeof value !== "function" && typeof value !== "object";
     var Scalar = class extends Node.NodeBase {
       constructor(value) {
-        super(identity.SCALAR);
+        super(identity2.SCALAR);
         this.value = value;
       }
       toJSON(arg, ctx) {
@@ -1349,7 +1349,7 @@ var require_createNode = __commonJS({
   "node_modules/yaml/dist/doc/createNode.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Scalar = require_Scalar();
     var defaultTagPrefix = "tag:yaml.org,2002:";
     function findTagObject(value, tagName, tags) {
@@ -1363,12 +1363,12 @@ var require_createNode = __commonJS({
       return tags.find((t2) => t2.identify?.(value) && !t2.format);
     }
     function createNode(value, tagName, ctx) {
-      if (identity.isDocument(value))
+      if (identity2.isDocument(value))
         value = value.contents;
-      if (identity.isNode(value))
+      if (identity2.isNode(value))
         return value;
-      if (identity.isPair(value)) {
-        const map = ctx.schema[identity.MAP].createNode?.(ctx.schema, null, ctx);
+      if (identity2.isPair(value)) {
+        const map = ctx.schema[identity2.MAP].createNode?.(ctx.schema, null, ctx);
         map.items.push(value);
         return map;
       }
@@ -1400,7 +1400,7 @@ var require_createNode = __commonJS({
             ref.node = node2;
           return node2;
         }
-        tagObj = value instanceof Map ? schema[identity.MAP] : Symbol.iterator in Object(value) ? schema[identity.SEQ] : schema[identity.MAP];
+        tagObj = value instanceof Map ? schema[identity2.MAP] : Symbol.iterator in Object(value) ? schema[identity2.SEQ] : schema[identity2.MAP];
       }
       if (onTagObj) {
         onTagObj(tagObj);
@@ -1424,7 +1424,7 @@ var require_Collection = __commonJS({
   "node_modules/yaml/dist/nodes/Collection.js"(exports2) {
     "use strict";
     var createNode = require_createNode();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Node = require_Node();
     function collectionFromPath(schema, path, value) {
       let v = value;
@@ -1468,7 +1468,7 @@ var require_Collection = __commonJS({
         const copy2 = Object.create(Object.getPrototypeOf(this), Object.getOwnPropertyDescriptors(this));
         if (schema)
           copy2.schema = schema;
-        copy2.items = copy2.items.map((it) => identity.isNode(it) || identity.isPair(it) ? it.clone(schema) : it);
+        copy2.items = copy2.items.map((it) => identity2.isNode(it) || identity2.isPair(it) ? it.clone(schema) : it);
         if (this.range)
           copy2.range = this.range.slice();
         return copy2;
@@ -1484,7 +1484,7 @@ var require_Collection = __commonJS({
         else {
           const [key2, ...rest] = path;
           const node = this.get(key2, true);
-          if (identity.isCollection(node))
+          if (identity2.isCollection(node))
             node.addIn(rest, value);
           else if (node === void 0 && this.schema)
             this.set(key2, collectionFromPath(this.schema, rest, value));
@@ -1501,7 +1501,7 @@ var require_Collection = __commonJS({
         if (rest.length === 0)
           return this.delete(key2);
         const node = this.get(key2, true);
-        if (identity.isCollection(node))
+        if (identity2.isCollection(node))
           return node.deleteIn(rest);
         else
           throw new Error(`Expected YAML collection at ${key2}. Remaining path: ${rest}`);
@@ -1515,16 +1515,16 @@ var require_Collection = __commonJS({
         const [key2, ...rest] = path;
         const node = this.get(key2, true);
         if (rest.length === 0)
-          return !keepScalar && identity.isScalar(node) ? node.value : node;
+          return !keepScalar && identity2.isScalar(node) ? node.value : node;
         else
-          return identity.isCollection(node) ? node.getIn(rest, keepScalar) : void 0;
+          return identity2.isCollection(node) ? node.getIn(rest, keepScalar) : void 0;
       }
       hasAllNullValues(allowScalar) {
         return this.items.every((node) => {
-          if (!identity.isPair(node))
+          if (!identity2.isPair(node))
             return false;
           const n = node.value;
-          return n == null || allowScalar && identity.isScalar(n) && n.value == null && !n.commentBefore && !n.comment && !n.tag;
+          return n == null || allowScalar && identity2.isScalar(n) && n.value == null && !n.commentBefore && !n.comment && !n.tag;
         });
       }
       /**
@@ -1535,7 +1535,7 @@ var require_Collection = __commonJS({
         if (rest.length === 0)
           return this.has(key2);
         const node = this.get(key2, true);
-        return identity.isCollection(node) ? node.hasIn(rest) : false;
+        return identity2.isCollection(node) ? node.hasIn(rest) : false;
       }
       /**
        * Sets a value in this collection. For `!!set`, `value` needs to be a
@@ -1547,7 +1547,7 @@ var require_Collection = __commonJS({
           this.set(key2, value);
         } else {
           const node = this.get(key2, true);
-          if (identity.isCollection(node))
+          if (identity2.isCollection(node))
             node.setIn(rest, value);
           else if (node === void 0 && this.schema)
             this.set(key2, collectionFromPath(this.schema, rest, value));
@@ -2003,7 +2003,7 @@ var require_stringify = __commonJS({
   "node_modules/yaml/dist/stringify/stringify.js"(exports2) {
     "use strict";
     var anchors = require_anchors();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var stringifyComment = require_stringifyComment();
     var stringifyString = require_stringifyString();
     function createStringifyContext(doc, options) {
@@ -2056,7 +2056,7 @@ var require_stringify = __commonJS({
       }
       let tagObj = void 0;
       let obj;
-      if (identity.isScalar(item)) {
+      if (identity2.isScalar(item)) {
         obj = item.value;
         let match = tags.filter((t2) => t2.identify?.(obj));
         if (match.length > 1) {
@@ -2079,7 +2079,7 @@ var require_stringify = __commonJS({
       if (!doc.directives)
         return "";
       const props = [];
-      const anchor = (identity.isScalar(node) || identity.isCollection(node)) && node.anchor;
+      const anchor = (identity2.isScalar(node) || identity2.isCollection(node)) && node.anchor;
       if (anchor && anchors.anchorIsValid(anchor)) {
         anchors$1.add(anchor);
         props.push(`&${anchor}`);
@@ -2090,9 +2090,9 @@ var require_stringify = __commonJS({
       return props.join(" ");
     }
     function stringify(item, ctx, onComment, onChompKeep) {
-      if (identity.isPair(item))
+      if (identity2.isPair(item))
         return item.toString(ctx, onComment, onChompKeep);
-      if (identity.isAlias(item)) {
+      if (identity2.isAlias(item)) {
         if (ctx.doc.directives)
           return item.toString(ctx);
         if (ctx.resolvedAliases?.has(item)) {
@@ -2106,15 +2106,15 @@ var require_stringify = __commonJS({
         }
       }
       let tagObj = void 0;
-      const node = identity.isNode(item) ? item : ctx.doc.createNode(item, { onTagObj: (o) => tagObj = o });
+      const node = identity2.isNode(item) ? item : ctx.doc.createNode(item, { onTagObj: (o) => tagObj = o });
       tagObj ?? (tagObj = getTagObject(ctx.doc.schema.tags, node));
       const props = stringifyProps(node, tagObj, ctx);
       if (props.length > 0)
         ctx.indentAtStart = (ctx.indentAtStart ?? 0) + props.length + 1;
-      const str = typeof tagObj.stringify === "function" ? tagObj.stringify(node, ctx, onComment, onChompKeep) : identity.isScalar(node) ? stringifyString.stringifyString(node, ctx, onComment, onChompKeep) : node.toString(ctx, onComment, onChompKeep);
+      const str = typeof tagObj.stringify === "function" ? tagObj.stringify(node, ctx, onComment, onChompKeep) : identity2.isScalar(node) ? stringifyString.stringifyString(node, ctx, onComment, onChompKeep) : node.toString(ctx, onComment, onChompKeep);
       if (!props)
         return str;
-      return identity.isScalar(node) || str[0] === "{" || str[0] === "[" ? `${props} ${str}` : `${props}
+      return identity2.isScalar(node) || str[0] === "{" || str[0] === "[" ? `${props} ${str}` : `${props}
 ${ctx.indent}${str}`;
     }
     exports2.createStringifyContext = createStringifyContext;
@@ -2126,23 +2126,23 @@ ${ctx.indent}${str}`;
 var require_stringifyPair = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyPair.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Scalar = require_Scalar();
     var stringify = require_stringify();
     var stringifyComment = require_stringifyComment();
     function stringifyPair({ key: key2, value }, ctx, onComment, onChompKeep) {
       const { allNullValues, doc, indent, indentStep, options: { commentString, indentSeq, simpleKeys } } = ctx;
-      let keyComment = identity.isNode(key2) && key2.comment || null;
+      let keyComment = identity2.isNode(key2) && key2.comment || null;
       if (simpleKeys) {
         if (keyComment) {
           throw new Error("With simple keys, key nodes cannot have comments");
         }
-        if (identity.isCollection(key2) || !identity.isNode(key2) && typeof key2 === "object") {
+        if (identity2.isCollection(key2) || !identity2.isNode(key2) && typeof key2 === "object") {
           const msg = "With simple keys, collection cannot be used as a key value";
           throw new Error(msg);
         }
       }
-      let explicitKey = !simpleKeys && (!key2 || keyComment && value == null && !ctx.inFlow || identity.isCollection(key2) || (identity.isScalar(key2) ? key2.type === Scalar.Scalar.BLOCK_FOLDED || key2.type === Scalar.Scalar.BLOCK_LITERAL : typeof key2 === "object"));
+      let explicitKey = !simpleKeys && (!key2 || keyComment && value == null && !ctx.inFlow || identity2.isCollection(key2) || (identity2.isScalar(key2) ? key2.type === Scalar.Scalar.BLOCK_FOLDED || key2.type === Scalar.Scalar.BLOCK_LITERAL : typeof key2 === "object"));
       ctx = Object.assign({}, ctx, {
         allNullValues: false,
         implicitKey: !explicitKey && (simpleKeys || !allNullValues),
@@ -2183,7 +2183,7 @@ ${indent}:`;
           str += stringifyComment.lineComment(str, ctx.indent, commentString(keyComment));
       }
       let vsb, vcb, valueComment;
-      if (identity.isNode(value)) {
+      if (identity2.isNode(value)) {
         vsb = !!value.spaceBefore;
         vcb = value.commentBefore;
         valueComment = value.comment;
@@ -2195,10 +2195,10 @@ ${indent}:`;
           value = doc.createNode(value);
       }
       ctx.implicitKey = false;
-      if (!explicitKey && !keyComment && identity.isScalar(value))
+      if (!explicitKey && !keyComment && identity2.isScalar(value))
         ctx.indentAtStart = str.length + 1;
       chompKeep = false;
-      if (!indentSeq && indentStep.length >= 2 && !ctx.inFlow && !explicitKey && identity.isSeq(value) && !value.flow && !value.tag && !value.anchor) {
+      if (!indentSeq && indentStep.length >= 2 && !ctx.inFlow && !explicitKey && identity2.isSeq(value) && !value.flow && !value.tag && !value.anchor) {
         ctx.indent = ctx.indent.substring(2);
       }
       let valueCommentDone = false;
@@ -2218,7 +2218,7 @@ ${stringifyComment.indentComment(cs, ctx.indent)}`;
           ws += `
 ${ctx.indent}`;
         }
-      } else if (!explicitKey && identity.isCollection(value)) {
+      } else if (!explicitKey && identity2.isCollection(value)) {
         const vs0 = valueStr[0];
         const nl0 = valueStr.indexOf("\n");
         const hasNewline = nl0 !== -1;
@@ -2281,7 +2281,7 @@ var require_log = __commonJS({
 var require_merge = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Scalar = require_Scalar();
     var MERGE_KEY = "<<";
     var merge = {
@@ -2294,10 +2294,10 @@ var require_merge = __commonJS({
       }),
       stringify: () => MERGE_KEY
     };
-    var isMergeKey = (ctx, key2) => (merge.identify(key2) || identity.isScalar(key2) && (!key2.type || key2.type === Scalar.Scalar.PLAIN) && merge.identify(key2.value)) && ctx?.doc.schema.tags.some((tag) => tag.tag === merge.tag && tag.default);
+    var isMergeKey = (ctx, key2) => (merge.identify(key2) || identity2.isScalar(key2) && (!key2.type || key2.type === Scalar.Scalar.PLAIN) && merge.identify(key2.value)) && ctx?.doc.schema.tags.some((tag) => tag.tag === merge.tag && tag.default);
     function addMergeToJSMap(ctx, map, value) {
       const source = resolveAliasValue(ctx, value);
-      if (identity.isSeq(source))
+      if (identity2.isSeq(source))
         for (const it of source.items)
           mergeValue(ctx, map, it);
       else if (Array.isArray(source))
@@ -2308,7 +2308,7 @@ var require_merge = __commonJS({
     }
     function mergeValue(ctx, map, value) {
       const source = resolveAliasValue(ctx, value);
-      if (!identity.isMap(source))
+      if (!identity2.isMap(source))
         throw new Error("Merge sources must be maps or map aliases");
       const srcMap = source.toJSON(null, ctx, Map);
       for (const [key2, value2] of srcMap) {
@@ -2329,7 +2329,7 @@ var require_merge = __commonJS({
       return map;
     }
     function resolveAliasValue(ctx, value) {
-      return ctx && identity.isAlias(value) ? value.resolve(ctx.doc, ctx) : value;
+      return ctx && identity2.isAlias(value) ? value.resolve(ctx.doc, ctx) : value;
     }
     exports2.addMergeToJSMap = addMergeToJSMap;
     exports2.isMergeKey = isMergeKey;
@@ -2344,10 +2344,10 @@ var require_addPairToJSMap = __commonJS({
     var log = require_log();
     var merge = require_merge();
     var stringify = require_stringify();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var toJS = require_toJS();
     function addPairToJSMap(ctx, map, { key: key2, value }) {
-      if (identity.isNode(key2) && key2.addToJSMap)
+      if (identity2.isNode(key2) && key2.addToJSMap)
         key2.addToJSMap(ctx, map, value);
       else if (merge.isMergeKey(ctx, key2))
         merge.addMergeToJSMap(ctx, map, value);
@@ -2378,7 +2378,7 @@ var require_addPairToJSMap = __commonJS({
         return "";
       if (typeof jsKey !== "object")
         return String(jsKey);
-      if (identity.isNode(key2) && ctx?.doc) {
+      if (identity2.isNode(key2) && ctx?.doc) {
         const strCtx = stringify.createStringifyContext(ctx.doc, {});
         strCtx.anchors = /* @__PURE__ */ new Set();
         for (const node of ctx.anchors.keys())
@@ -2408,7 +2408,7 @@ var require_Pair = __commonJS({
     var createNode = require_createNode();
     var stringifyPair = require_stringifyPair();
     var addPairToJSMap = require_addPairToJSMap();
-    var identity = require_identity();
+    var identity2 = require_identity();
     function createPair(key2, value, ctx) {
       const k = createNode.createNode(key2, void 0, ctx);
       const v = createNode.createNode(value, void 0, ctx);
@@ -2416,15 +2416,15 @@ var require_Pair = __commonJS({
     }
     var Pair = class _Pair {
       constructor(key2, value = null) {
-        Object.defineProperty(this, identity.NODE_TYPE, { value: identity.PAIR });
+        Object.defineProperty(this, identity2.NODE_TYPE, { value: identity2.PAIR });
         this.key = key2;
         this.value = value;
       }
       clone(schema) {
         let { key: key2, value } = this;
-        if (identity.isNode(key2))
+        if (identity2.isNode(key2))
           key2 = key2.clone(schema);
-        if (identity.isNode(value))
+        if (identity2.isNode(value))
           value = value.clone(schema);
         return new _Pair(key2, value);
       }
@@ -2445,7 +2445,7 @@ var require_Pair = __commonJS({
 var require_stringifyCollection = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyCollection.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var stringify = require_stringify();
     var stringifyComment = require_stringifyComment();
     function stringifyCollection(collection, ctx, options) {
@@ -2461,14 +2461,14 @@ var require_stringifyCollection = __commonJS({
       for (let i = 0; i < items.length; ++i) {
         const item = items[i];
         let comment2 = null;
-        if (identity.isNode(item)) {
+        if (identity2.isNode(item)) {
           if (!chompKeep && item.spaceBefore)
             lines.push("");
           addCommentBefore(ctx, lines, item.commentBefore, chompKeep);
           if (item.comment)
             comment2 = item.comment;
-        } else if (identity.isPair(item)) {
-          const ik = identity.isNode(item.key) ? item.key : null;
+        } else if (identity2.isPair(item)) {
+          const ik = identity2.isNode(item.key) ? item.key : null;
           if (ik) {
             if (!chompKeep && ik.spaceBefore)
               lines.push("");
@@ -2516,14 +2516,14 @@ ${indent}${line}` : "\n";
       for (let i = 0; i < items.length; ++i) {
         const item = items[i];
         let comment = null;
-        if (identity.isNode(item)) {
+        if (identity2.isNode(item)) {
           if (item.spaceBefore)
             lines.push("");
           addCommentBefore(ctx, lines, item.commentBefore, false);
           if (item.comment)
             comment = item.comment;
-        } else if (identity.isPair(item)) {
-          const ik = identity.isNode(item.key) ? item.key : null;
+        } else if (identity2.isPair(item)) {
+          const ik = identity2.isNode(item.key) ? item.key : null;
           if (ik) {
             if (ik.spaceBefore)
               lines.push("");
@@ -2531,7 +2531,7 @@ ${indent}${line}` : "\n";
             if (ik.comment)
               reqNewline = true;
           }
-          const iv = identity.isNode(item.value) ? item.value : null;
+          const iv = identity2.isNode(item.value) ? item.value : null;
           if (iv) {
             if (iv.comment)
               comment = iv.comment;
@@ -2599,16 +2599,16 @@ var require_YAMLMap = __commonJS({
     var stringifyCollection = require_stringifyCollection();
     var addPairToJSMap = require_addPairToJSMap();
     var Collection = require_Collection();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Pair = require_Pair();
     var Scalar = require_Scalar();
     function findPair(items, key2) {
-      const k = identity.isScalar(key2) ? key2.value : key2;
+      const k = identity2.isScalar(key2) ? key2.value : key2;
       for (const it of items) {
-        if (identity.isPair(it)) {
+        if (identity2.isPair(it)) {
           if (it.key === key2 || it.key === k)
             return it;
-          if (identity.isScalar(it.key) && it.key.value === k)
+          if (identity2.isScalar(it.key) && it.key.value === k)
             return it;
         }
       }
@@ -2619,7 +2619,7 @@ var require_YAMLMap = __commonJS({
         return "tag:yaml.org,2002:map";
       }
       constructor(schema) {
-        super(identity.MAP, schema);
+        super(identity2.MAP, schema);
         this.items = [];
       }
       /**
@@ -2629,7 +2629,7 @@ var require_YAMLMap = __commonJS({
       static from(schema, obj, ctx) {
         const { keepUndefined, replacer } = ctx;
         const map = new this(schema);
-        const add = (key2, value) => {
+        const add2 = (key2, value) => {
           if (typeof replacer === "function")
             value = replacer.call(obj, key2, value);
           else if (Array.isArray(replacer) && !replacer.includes(key2))
@@ -2639,10 +2639,10 @@ var require_YAMLMap = __commonJS({
         };
         if (obj instanceof Map) {
           for (const [key2, value] of obj)
-            add(key2, value);
+            add2(key2, value);
         } else if (obj && typeof obj === "object") {
           for (const key2 of Object.keys(obj))
-            add(key2, obj[key2]);
+            add2(key2, obj[key2]);
         }
         if (typeof schema.sortMapEntries === "function") {
           map.items.sort(schema.sortMapEntries);
@@ -2657,7 +2657,7 @@ var require_YAMLMap = __commonJS({
        */
       add(pair, overwrite) {
         let _pair;
-        if (identity.isPair(pair))
+        if (identity2.isPair(pair))
           _pair = pair;
         else if (!pair || typeof pair !== "object" || !("key" in pair)) {
           _pair = new Pair.Pair(pair, pair?.value);
@@ -2668,7 +2668,7 @@ var require_YAMLMap = __commonJS({
         if (prev) {
           if (!overwrite)
             throw new Error(`Key ${_pair.key} already set`);
-          if (identity.isScalar(prev.value) && Scalar.isScalarValue(_pair.value))
+          if (identity2.isScalar(prev.value) && Scalar.isScalarValue(_pair.value))
             prev.value.value = _pair.value;
           else
             prev.value = _pair.value;
@@ -2692,7 +2692,7 @@ var require_YAMLMap = __commonJS({
       get(key2, keepScalar) {
         const it = findPair(this.items, key2);
         const node = it?.value;
-        return (!keepScalar && identity.isScalar(node) ? node.value : node) ?? void 0;
+        return (!keepScalar && identity2.isScalar(node) ? node.value : node) ?? void 0;
       }
       has(key2) {
         return !!findPair(this.items, key2);
@@ -2717,7 +2717,7 @@ var require_YAMLMap = __commonJS({
         if (!ctx)
           return JSON.stringify(this);
         for (const item of this.items) {
-          if (!identity.isPair(item))
+          if (!identity2.isPair(item))
             throw new Error(`Map items must all be pairs; found ${JSON.stringify(item)} instead`);
         }
         if (!ctx.allNullValues && this.hasAllNullValues(false))
@@ -2740,7 +2740,7 @@ var require_YAMLMap = __commonJS({
 var require_map = __commonJS({
   "node_modules/yaml/dist/schema/common/map.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var YAMLMap = require_YAMLMap();
     var map = {
       collection: "map",
@@ -2748,7 +2748,7 @@ var require_map = __commonJS({
       nodeClass: YAMLMap.YAMLMap,
       tag: "tag:yaml.org,2002:map",
       resolve(map2, onError) {
-        if (!identity.isMap(map2))
+        if (!identity2.isMap(map2))
           onError("Expected a mapping for this tag");
         return map2;
       },
@@ -2765,7 +2765,7 @@ var require_YAMLSeq = __commonJS({
     var createNode = require_createNode();
     var stringifyCollection = require_stringifyCollection();
     var Collection = require_Collection();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Scalar = require_Scalar();
     var toJS = require_toJS();
     var YAMLSeq = class extends Collection.Collection {
@@ -2773,7 +2773,7 @@ var require_YAMLSeq = __commonJS({
         return "tag:yaml.org,2002:seq";
       }
       constructor(schema) {
-        super(identity.SEQ, schema);
+        super(identity2.SEQ, schema);
         this.items = [];
       }
       add(value) {
@@ -2799,7 +2799,7 @@ var require_YAMLSeq = __commonJS({
         if (typeof idx !== "number")
           return void 0;
         const it = this.items[idx];
-        return !keepScalar && identity.isScalar(it) ? it.value : it;
+        return !keepScalar && identity2.isScalar(it) ? it.value : it;
       }
       /**
        * Checks if the collection includes a value with the key `key`.
@@ -2823,7 +2823,7 @@ var require_YAMLSeq = __commonJS({
         if (typeof idx !== "number")
           throw new Error(`Expected a valid index, not ${key2}.`);
         const prev = this.items[idx];
-        if (identity.isScalar(prev) && Scalar.isScalarValue(value))
+        if (identity2.isScalar(prev) && Scalar.isScalarValue(value))
           prev.value = value;
         else
           this.items[idx] = value;
@@ -2865,7 +2865,7 @@ var require_YAMLSeq = __commonJS({
       }
     };
     function asItemIndex(key2) {
-      let idx = identity.isScalar(key2) ? key2.value : key2;
+      let idx = identity2.isScalar(key2) ? key2.value : key2;
       if (idx && typeof idx === "string")
         idx = Number(idx);
       return typeof idx === "number" && Number.isInteger(idx) && idx >= 0 ? idx : null;
@@ -2878,7 +2878,7 @@ var require_YAMLSeq = __commonJS({
 var require_seq = __commonJS({
   "node_modules/yaml/dist/schema/common/seq.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var YAMLSeq = require_YAMLSeq();
     var seq = {
       collection: "seq",
@@ -2886,7 +2886,7 @@ var require_seq = __commonJS({
       nodeClass: YAMLSeq.YAMLSeq,
       tag: "tag:yaml.org,2002:seq",
       resolve(seq2, onError) {
-        if (!identity.isSeq(seq2))
+        if (!identity2.isSeq(seq2))
           onError("Expected a sequence for this tag");
         return seq2;
       },
@@ -3240,17 +3240,17 @@ var require_binary = __commonJS({
 var require_pairs = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Pair = require_Pair();
     var Scalar = require_Scalar();
     var YAMLSeq = require_YAMLSeq();
     function resolvePairs(seq, onError) {
-      if (identity.isSeq(seq)) {
+      if (identity2.isSeq(seq)) {
         for (let i = 0; i < seq.items.length; ++i) {
           let item = seq.items[i];
-          if (identity.isPair(item))
+          if (identity2.isPair(item))
             continue;
-          else if (identity.isMap(item)) {
+          else if (identity2.isMap(item)) {
             if (item.items.length > 1)
               onError("Each pair must have its own sequence indicator");
             const pair = item.items[0] || new Pair.Pair(new Scalar.Scalar(null));
@@ -3264,7 +3264,7 @@ ${cn.comment}` : item.comment;
             }
             item = pair;
           }
-          seq.items[i] = identity.isPair(item) ? item : new Pair.Pair(item);
+          seq.items[i] = identity2.isPair(item) ? item : new Pair.Pair(item);
         }
       } else
         onError("Expected a sequence for this tag");
@@ -3318,7 +3318,7 @@ ${cn.comment}` : item.comment;
 var require_omap = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/omap.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var toJS = require_toJS();
     var YAMLMap = require_YAMLMap();
     var YAMLSeq = require_YAMLSeq();
@@ -3345,7 +3345,7 @@ var require_omap = __commonJS({
           ctx.onCreate(map);
         for (const pair of this.items) {
           let key2, value;
-          if (identity.isPair(pair)) {
+          if (identity2.isPair(pair)) {
             key2 = toJS.toJS(pair.key, "", ctx);
             value = toJS.toJS(pair.value, key2, ctx);
           } else {
@@ -3375,7 +3375,7 @@ var require_omap = __commonJS({
         const pairs$1 = pairs.resolvePairs(seq, onError);
         const seenKeys = [];
         for (const { key: key2 } of pairs$1.items) {
-          if (identity.isScalar(key2)) {
+          if (identity2.isScalar(key2)) {
             if (seenKeys.includes(key2.value)) {
               onError(`Ordered maps must not include duplicate keys: ${key2.value}`);
             } else {
@@ -3556,7 +3556,7 @@ var require_int2 = __commonJS({
 var require_set = __commonJS({
   "node_modules/yaml/dist/schema/yaml-1.1/set.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Pair = require_Pair();
     var YAMLMap = require_YAMLMap();
     var YAMLSet = class _YAMLSet extends YAMLMap.YAMLMap {
@@ -3566,7 +3566,7 @@ var require_set = __commonJS({
       }
       add(key2) {
         let pair;
-        if (identity.isPair(key2))
+        if (identity2.isPair(key2))
           pair = key2;
         else if (key2 && typeof key2 === "object" && "key" in key2 && "value" in key2 && key2.value === null)
           pair = new Pair.Pair(key2.key, null);
@@ -3582,7 +3582,7 @@ var require_set = __commonJS({
        */
       get(key2, keepPair) {
         const pair = YAMLMap.findPair(this.items, key2);
-        return !keepPair && identity.isPair(pair) ? identity.isScalar(pair.key) ? pair.key.value : pair.key : pair;
+        return !keepPair && identity2.isPair(pair) ? identity2.isScalar(pair.key) ? pair.key.value : pair.key : pair;
       }
       set(key2, value) {
         if (typeof value !== "boolean")
@@ -3626,7 +3626,7 @@ var require_set = __commonJS({
       tag: "tag:yaml.org,2002:set",
       createNode: (schema, iterable, ctx) => YAMLSet.from(schema, iterable, ctx),
       resolve(map, onError) {
-        if (identity.isMap(map)) {
+        if (identity2.isMap(map)) {
           if (map.hasAllNullValues(true))
             return Object.assign(new YAMLSet(), map);
           else
@@ -3871,12 +3871,12 @@ var require_tags = __commonJS({
 var require_Schema = __commonJS({
   "node_modules/yaml/dist/schema/Schema.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var map = require_map();
     var seq = require_seq();
     var string = require_string();
     var tags = require_tags();
-    var sortMapEntriesByKey = (a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+    var sortMapEntriesByKey = (a, b3) => a.key < b3.key ? -1 : a.key > b3.key ? 1 : 0;
     var Schema = class _Schema {
       constructor({ compat, customTags, merge, resolveKnownTags, schema, sortMapEntries, toStringDefaults }) {
         this.compat = Array.isArray(compat) ? tags.getTags(compat, "compat") : compat ? tags.getTags(null, compat) : null;
@@ -3884,9 +3884,9 @@ var require_Schema = __commonJS({
         this.knownTags = resolveKnownTags ? tags.coreKnownTags : {};
         this.tags = tags.getTags(customTags, this.name, merge);
         this.toStringOptions = toStringDefaults ?? null;
-        Object.defineProperty(this, identity.MAP, { value: map.map });
-        Object.defineProperty(this, identity.SCALAR, { value: string.string });
-        Object.defineProperty(this, identity.SEQ, { value: seq.seq });
+        Object.defineProperty(this, identity2.MAP, { value: map.map });
+        Object.defineProperty(this, identity2.SCALAR, { value: string.string });
+        Object.defineProperty(this, identity2.SEQ, { value: seq.seq });
         this.sortMapEntries = typeof sortMapEntries === "function" ? sortMapEntries : sortMapEntries === true ? sortMapEntriesByKey : null;
       }
       clone() {
@@ -3903,7 +3903,7 @@ var require_Schema = __commonJS({
 var require_stringifyDocument = __commonJS({
   "node_modules/yaml/dist/stringify/stringifyDocument.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var stringify = require_stringify();
     var stringifyComment = require_stringifyComment();
     function stringifyDocument(doc, options) {
@@ -3930,7 +3930,7 @@ var require_stringifyDocument = __commonJS({
       let chompKeep = false;
       let contentComment = null;
       if (doc.contents) {
-        if (identity.isNode(doc.contents)) {
+        if (identity2.isNode(doc.contents)) {
           if (doc.contents.spaceBefore && hasDirectives)
             lines.push("");
           if (doc.contents.commentBefore) {
@@ -3985,7 +3985,7 @@ var require_Document = __commonJS({
     "use strict";
     var Alias = require_Alias();
     var Collection = require_Collection();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Pair = require_Pair();
     var toJS = require_toJS();
     var Schema = require_Schema();
@@ -4000,7 +4000,7 @@ var require_Document = __commonJS({
         this.comment = null;
         this.errors = [];
         this.warnings = [];
-        Object.defineProperty(this, identity.NODE_TYPE, { value: identity.DOC });
+        Object.defineProperty(this, identity2.NODE_TYPE, { value: identity2.DOC });
         let _replacer = null;
         if (typeof replacer === "function" || Array.isArray(replacer)) {
           _replacer = replacer;
@@ -4036,7 +4036,7 @@ var require_Document = __commonJS({
        */
       clone() {
         const copy2 = Object.create(_Document.prototype, {
-          [identity.NODE_TYPE]: { value: identity.DOC }
+          [identity2.NODE_TYPE]: { value: identity2.DOC }
         });
         copy2.commentBefore = this.commentBefore;
         copy2.comment = this.comment;
@@ -4046,7 +4046,7 @@ var require_Document = __commonJS({
         if (this.directives)
           copy2.directives = this.directives.clone();
         copy2.schema = this.schema.clone();
-        copy2.contents = identity.isNode(this.contents) ? this.contents.clone(copy2.schema) : this.contents;
+        copy2.contents = identity2.isNode(this.contents) ? this.contents.clone(copy2.schema) : this.contents;
         if (this.range)
           copy2.range = this.range.slice();
         return copy2;
@@ -4109,7 +4109,7 @@ var require_Document = __commonJS({
           sourceObjects
         };
         const node = createNode.createNode(value, tag, ctx);
-        if (flow && identity.isCollection(node))
+        if (flow && identity2.isCollection(node))
           node.flow = true;
         setAnchors();
         return node;
@@ -4149,7 +4149,7 @@ var require_Document = __commonJS({
        * `true` (collections are always returned intact).
        */
       get(key2, keepScalar) {
-        return identity.isCollection(this.contents) ? this.contents.get(key2, keepScalar) : void 0;
+        return identity2.isCollection(this.contents) ? this.contents.get(key2, keepScalar) : void 0;
       }
       /**
        * Returns item at `path`, or `undefined` if not found. By default unwraps
@@ -4158,14 +4158,14 @@ var require_Document = __commonJS({
        */
       getIn(path, keepScalar) {
         if (Collection.isEmptyPath(path))
-          return !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents;
-        return identity.isCollection(this.contents) ? this.contents.getIn(path, keepScalar) : void 0;
+          return !keepScalar && identity2.isScalar(this.contents) ? this.contents.value : this.contents;
+        return identity2.isCollection(this.contents) ? this.contents.getIn(path, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
        */
       has(key2) {
-        return identity.isCollection(this.contents) ? this.contents.has(key2) : false;
+        return identity2.isCollection(this.contents) ? this.contents.has(key2) : false;
       }
       /**
        * Checks if the document includes a value at `path`.
@@ -4173,7 +4173,7 @@ var require_Document = __commonJS({
       hasIn(path) {
         if (Collection.isEmptyPath(path))
           return this.contents !== void 0;
-        return identity.isCollection(this.contents) ? this.contents.hasIn(path) : false;
+        return identity2.isCollection(this.contents) ? this.contents.hasIn(path) : false;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -4280,7 +4280,7 @@ var require_Document = __commonJS({
       }
     };
     function assertCollection(contents) {
-      if (identity.isCollection(contents))
+      if (identity2.isCollection(contents))
         return true;
       throw new Error("Expected a YAML collection as document contents");
     }
@@ -4551,12 +4551,12 @@ var require_util_flow_indent_check = __commonJS({
 var require_util_map_includes = __commonJS({
   "node_modules/yaml/dist/compose/util-map-includes.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     function mapIncludes(ctx, items, search) {
       const { uniqueKeys } = ctx.options;
       if (uniqueKeys === false)
         return false;
-      const isEqual = typeof uniqueKeys === "function" ? uniqueKeys : (a, b) => a === b || identity.isScalar(a) && identity.isScalar(b) && a.value === b.value;
+      const isEqual = typeof uniqueKeys === "function" ? uniqueKeys : (a, b3) => a === b3 || identity2.isScalar(a) && identity2.isScalar(b3) && a.value === b3.value;
       return items.some((pair) => isEqual(pair.key, search));
     }
     exports2.mapIncludes = mapIncludes;
@@ -4769,7 +4769,7 @@ var require_resolve_end = __commonJS({
 var require_resolve_flow_collection = __commonJS({
   "node_modules/yaml/dist/compose/resolve-flow-collection.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Pair = require_Pair();
     var YAMLMap = require_YAMLMap();
     var YAMLSeq = require_YAMLSeq();
@@ -4848,7 +4848,7 @@ var require_resolve_flow_collection = __commonJS({
             }
             if (prevItemComment) {
               let prev = coll.items[coll.items.length - 1];
-              if (identity.isPair(prev))
+              if (identity2.isPair(prev))
                 prev = prev.value ?? prev.key;
               if (prev.comment)
                 prev.comment += "\n" + prevItemComment;
@@ -4963,7 +4963,7 @@ var require_resolve_flow_collection = __commonJS({
 var require_compose_collection = __commonJS({
   "node_modules/yaml/dist/compose/compose-collection.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Scalar = require_Scalar();
     var YAMLMap = require_YAMLMap();
     var YAMLSeq = require_YAMLSeq();
@@ -5013,7 +5013,7 @@ var require_compose_collection = __commonJS({
       }
       const coll = resolveCollection(CN, ctx, token, onError, tagName, tag);
       const res = tag.resolve?.(coll, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg), ctx.options) ?? coll;
-      const node = identity.isNode(res) ? res : new Scalar.Scalar(res);
+      const node = identity2.isNode(res) ? res : new Scalar.Scalar(res);
       node.range = coll.range;
       node.tag = tagName;
       if (tag?.format)
@@ -5432,7 +5432,7 @@ var require_resolve_flow_scalar = __commonJS({
 var require_compose_scalar = __commonJS({
   "node_modules/yaml/dist/compose/compose-scalar.js"(exports2) {
     "use strict";
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Scalar = require_Scalar();
     var resolveBlockScalar = require_resolve_block_scalar();
     var resolveFlowScalar = require_resolve_flow_scalar();
@@ -5441,17 +5441,17 @@ var require_compose_scalar = __commonJS({
       const tagName = tagToken ? ctx.directives.tagName(tagToken.source, (msg) => onError(tagToken, "TAG_RESOLVE_FAILED", msg)) : null;
       let tag;
       if (ctx.options.stringKeys && ctx.atKey) {
-        tag = ctx.schema[identity.SCALAR];
+        tag = ctx.schema[identity2.SCALAR];
       } else if (tagName)
         tag = findScalarTagByName(ctx.schema, value, tagName, tagToken, onError);
       else if (token.type === "scalar")
         tag = findScalarTagByTest(ctx, value, token, onError);
       else
-        tag = ctx.schema[identity.SCALAR];
+        tag = ctx.schema[identity2.SCALAR];
       let scalar;
       try {
         const res = tag.resolve(value, (msg) => onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg), ctx.options);
-        scalar = identity.isScalar(res) ? res : new Scalar.Scalar(res);
+        scalar = identity2.isScalar(res) ? res : new Scalar.Scalar(res);
       } catch (error) {
         const msg = error instanceof Error ? error.message : String(error);
         onError(tagToken ?? token, "TAG_RESOLVE_FAILED", msg);
@@ -5471,7 +5471,7 @@ var require_compose_scalar = __commonJS({
     }
     function findScalarTagByName(schema, value, tagName, tagToken, onError) {
       if (tagName === "!")
-        return schema[identity.SCALAR];
+        return schema[identity2.SCALAR];
       const matchWithTest = [];
       for (const tag of schema.tags) {
         if (!tag.collection && tag.tag === tagName) {
@@ -5490,12 +5490,12 @@ var require_compose_scalar = __commonJS({
         return kt;
       }
       onError(tagToken, "TAG_RESOLVE_FAILED", `Unresolved tag: ${tagName}`, tagName !== "tag:yaml.org,2002:str");
-      return schema[identity.SCALAR];
+      return schema[identity2.SCALAR];
     }
     function findScalarTagByTest({ atKey, directives, schema }, value, token, onError) {
-      const tag = schema.tags.find((tag2) => (tag2.default === true || atKey && tag2.default === "key") && tag2.test?.test(value)) || schema[identity.SCALAR];
+      const tag = schema.tags.find((tag2) => (tag2.default === true || atKey && tag2.default === "key") && tag2.test?.test(value)) || schema[identity2.SCALAR];
       if (schema.compat) {
-        const compat = schema.compat.find((tag2) => tag2.default && tag2.test?.test(value)) ?? schema[identity.SCALAR];
+        const compat = schema.compat.find((tag2) => tag2.default && tag2.test?.test(value)) ?? schema[identity2.SCALAR];
         if (tag.tag !== compat.tag) {
           const ts = directives.tagString(tag.tag);
           const cs = directives.tagString(compat.tag);
@@ -5544,7 +5544,7 @@ var require_compose_node = __commonJS({
   "node_modules/yaml/dist/compose/compose-node.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var composeCollection = require_compose_collection();
     var composeScalar = require_compose_scalar();
     var resolveEnd = require_resolve_end();
@@ -5590,7 +5590,7 @@ var require_compose_node = __commonJS({
       node ?? (node = composeEmptyNode(ctx, token.offset, void 0, null, props, onError));
       if (anchor && node.anchor === "")
         onError(anchor, "BAD_ALIAS", "Anchor cannot be an empty string");
-      if (atKey && ctx.options.stringKeys && (!identity.isScalar(node) || typeof node.value !== "string" || node.tag && node.tag !== "tag:yaml.org,2002:str")) {
+      if (atKey && ctx.options.stringKeys && (!identity2.isScalar(node) || typeof node.value !== "string" || node.tag && node.tag !== "tag:yaml.org,2002:str")) {
         const msg = "With stringKeys, all keys must be strings";
         onError(tag ?? token, "NON_STRING_KEY", msg);
       }
@@ -5696,7 +5696,7 @@ var require_composer = __commonJS({
     var directives = require_directives();
     var Document = require_Document();
     var errors = require_errors();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var composeDoc = require_compose_doc();
     var resolveEnd = require_resolve_end();
     function getErrorPos(src) {
@@ -5758,9 +5758,9 @@ var require_composer = __commonJS({
 ${comment}` : comment;
           } else if (afterEmptyLine || doc.directives.docStart || !dc) {
             doc.commentBefore = comment;
-          } else if (identity.isCollection(dc) && !dc.flow && dc.items.length > 0) {
+          } else if (identity2.isCollection(dc) && !dc.flow && dc.items.length > 0) {
             let it = dc.items[0];
-            if (identity.isPair(it))
+            if (identity2.isPair(it))
               it = it.key;
             const cb = it.commentBefore;
             it.commentBefore = cb ? `${comment}
@@ -6933,15 +6933,15 @@ var require_parser = __commonJS({
     var node_process = require("process");
     var cst = require_cst();
     var lexer = require_lexer();
-    function includesToken(list, type) {
-      for (let i = 0; i < list.length; ++i)
-        if (list[i].type === type)
+    function includesToken(list2, type) {
+      for (let i = 0; i < list2.length; ++i)
+        if (list2[i].type === type)
           return true;
       return false;
     }
-    function findNonEmptyIndex(list) {
-      for (let i = 0; i < list.length; ++i) {
-        switch (list[i].type) {
+    function findNonEmptyIndex(list2) {
+      for (let i = 0; i < list2.length; ++i) {
+        switch (list2[i].type) {
           case "space":
           case "comment":
           case "newline":
@@ -7808,7 +7808,7 @@ var require_public_api = __commonJS({
     var Document = require_Document();
     var errors = require_errors();
     var log = require_log();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var lineCounter = require_line_counter();
     var parser = require_parser();
     function parseOptions(options) {
@@ -7886,7 +7886,7 @@ var require_public_api = __commonJS({
         if (!keepUndefined)
           return void 0;
       }
-      if (identity.isDocument(value) && !_replacer)
+      if (identity2.isDocument(value) && !_replacer)
         return value.toString(options);
       return new Document.Document(value, _replacer, options).toString(options);
     }
@@ -7906,7 +7906,7 @@ var require_dist = __commonJS({
     var Schema = require_Schema();
     var errors = require_errors();
     var Alias = require_Alias();
-    var identity = require_identity();
+    var identity2 = require_identity();
     var Pair = require_Pair();
     var Scalar = require_Scalar();
     var YAMLMap = require_YAMLMap();
@@ -7924,14 +7924,14 @@ var require_dist = __commonJS({
     exports2.YAMLParseError = errors.YAMLParseError;
     exports2.YAMLWarning = errors.YAMLWarning;
     exports2.Alias = Alias.Alias;
-    exports2.isAlias = identity.isAlias;
-    exports2.isCollection = identity.isCollection;
-    exports2.isDocument = identity.isDocument;
-    exports2.isMap = identity.isMap;
-    exports2.isNode = identity.isNode;
-    exports2.isPair = identity.isPair;
-    exports2.isScalar = identity.isScalar;
-    exports2.isSeq = identity.isSeq;
+    exports2.isAlias = identity2.isAlias;
+    exports2.isCollection = identity2.isCollection;
+    exports2.isDocument = identity2.isDocument;
+    exports2.isMap = identity2.isMap;
+    exports2.isNode = identity2.isNode;
+    exports2.isPair = identity2.isPair;
+    exports2.isScalar = identity2.isScalar;
+    exports2.isSeq = identity2.isSeq;
     exports2.Pair = Pair.Pair;
     exports2.Scalar = Scalar.Scalar;
     exports2.YAMLMap = YAMLMap.YAMLMap;
@@ -8075,22 +8075,22 @@ var require_HTMLAdaptor = __commonJS({
   "node_modules/mathjax-full/js/adaptors/HTMLAdaptor.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -8660,22 +8660,22 @@ var require_FunctionList = __commonJS({
   "node_modules/mathjax-full/js/util/FunctionList.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -9037,8 +9037,8 @@ var require_LinkedList = __commonJS({
         this.list.next = this.list.prev = this.list;
         this.push.apply(this, __spreadArray([], __read2(args), false));
       }
-      LinkedList2.prototype.isBefore = function(a, b) {
-        return a < b;
+      LinkedList2.prototype.isBefore = function(a, b3) {
+        return a < b3;
       };
       LinkedList2.prototype.push = function() {
         var e_1, _a;
@@ -9239,7 +9239,7 @@ var require_LinkedList = __commonJS({
         }
         return this;
       };
-      LinkedList2.prototype.merge = function(list, isBefore) {
+      LinkedList2.prototype.merge = function(list2, isBefore) {
         var _a, _b, _c, _d, _e;
         if (isBefore === void 0) {
           isBefore = null;
@@ -9248,24 +9248,24 @@ var require_LinkedList = __commonJS({
           isBefore = this.isBefore.bind(this);
         }
         var lcur = this.list.next;
-        var mcur = list.list.next;
+        var mcur = list2.list.next;
         while (lcur.data !== exports2.END && mcur.data !== exports2.END) {
           if (isBefore(mcur.data, lcur.data)) {
             _a = __read2([lcur, mcur], 2), mcur.prev.next = _a[0], lcur.prev.next = _a[1];
             _b = __read2([lcur.prev, mcur.prev], 2), mcur.prev = _b[0], lcur.prev = _b[1];
-            _c = __read2([list.list, this.list], 2), this.list.prev.next = _c[0], list.list.prev.next = _c[1];
-            _d = __read2([list.list.prev, this.list.prev], 2), this.list.prev = _d[0], list.list.prev = _d[1];
+            _c = __read2([list2.list, this.list], 2), this.list.prev.next = _c[0], list2.list.prev.next = _c[1];
+            _d = __read2([list2.list.prev, this.list.prev], 2), this.list.prev = _d[0], list2.list.prev = _d[1];
             _e = __read2([mcur.next, lcur], 2), lcur = _e[0], mcur = _e[1];
           } else {
             lcur = lcur.next;
           }
         }
         if (mcur.data !== exports2.END) {
-          this.list.prev.next = list.list.next;
-          list.list.next.prev = this.list.prev;
-          list.list.prev.next = this.list;
-          this.list.prev = list.list.prev;
-          list.list.next = list.list.prev = list.list;
+          this.list.prev.next = list2.list.next;
+          list2.list.next.prev = this.list.prev;
+          list2.list.prev.next = this.list;
+          this.list.prev = list2.list.prev;
+          list2.list.next = list2.list.prev = list2.list;
         }
         return this;
       };
@@ -9280,22 +9280,22 @@ var require_MathList = __commonJS({
   "node_modules/mathjax-full/js/core/MathList.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -9306,8 +9306,8 @@ var require_MathList = __commonJS({
       function AbstractMathList2() {
         return _super !== null && _super.apply(this, arguments) || this;
       }
-      AbstractMathList2.prototype.isBefore = function(a, b) {
-        return a.start.i < b.start.i || a.start.i === b.start.i && a.start.n < b.start.n;
+      AbstractMathList2.prototype.isBefore = function(a, b3) {
+        return a.start.i < b3.start.i || a.start.i === b3.start.i && a.start.n < b3.start.n;
       };
       return AbstractMathList2;
     })(LinkedList_js_1.LinkedList);
@@ -9583,22 +9583,22 @@ var require_NodeFactory = __commonJS({
   "node_modules/mathjax-full/js/core/Tree/NodeFactory.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -9643,18 +9643,18 @@ var require_Attributes = __commonJS({
     exports2.Attributes = exports2.INHERIT = void 0;
     exports2.INHERIT = "_inherit_";
     var Attributes = (function() {
-      function Attributes2(defaults, global) {
+      function Attributes2(defaults2, global) {
         this.global = global;
         this.defaults = Object.create(global);
         this.inherited = Object.create(this.defaults);
         this.attributes = Object.create(this.inherited);
-        Object.assign(this.defaults, defaults);
+        Object.assign(this.defaults, defaults2);
       }
       Attributes2.prototype.set = function(name, value) {
         this.attributes[name] = value;
       };
-      Attributes2.prototype.setList = function(list) {
-        Object.assign(this.attributes, list);
+      Attributes2.prototype.setList = function(list2) {
+        Object.assign(this.attributes, list2);
       };
       Attributes2.prototype.get = function(name) {
         var value = this.attributes[name];
@@ -9742,22 +9742,22 @@ var require_Node2 = __commonJS({
   "node_modules/mathjax-full/js/core/Tree/Node.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -9994,22 +9994,22 @@ var require_MmlNode = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNode.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -10376,11 +10376,11 @@ var require_MmlNode = __commonJS({
         if (prime === void 0) {
           prime = false;
         }
-        var defaults = this.attributes.getAllDefaults();
+        var defaults2 = this.attributes.getAllDefaults();
         try {
           for (var _b = __values2(Object.keys(attributes)), _c = _b.next(); !_c.done; _c = _b.next()) {
             var key2 = _c.value;
-            if (defaults.hasOwnProperty(key2) || AbstractMmlNode2.alwaysInherit.hasOwnProperty(key2)) {
+            if (defaults2.hasOwnProperty(key2) || AbstractMmlNode2.alwaysInherit.hasOwnProperty(key2)) {
               var _d = __read2(attributes[key2], 2), node = _d[0], value = _d[1];
               var noinherit = (AbstractMmlNode2.noInherit[node] || {})[this.kind] || {};
               if (!noinherit[key2]) {
@@ -10462,11 +10462,11 @@ var require_MmlNode = __commonJS({
         var attributes = node.attributes;
         var display = attributes.get("displaystyle");
         var scriptlevel = attributes.get("scriptlevel");
-        var defaults = !attributes.isSet("mathsize") ? {} : {
+        var defaults2 = !attributes.isSet("mathsize") ? {} : {
           mathsize: ["math", attributes.get("mathsize")]
         };
         var prime = node.getProperty("texprimestyle") || false;
-        this.setInheritedAttributes(defaults, display, scriptlevel, prime);
+        this.setInheritedAttributes(defaults2, display, scriptlevel, prime);
       };
       AbstractMmlNode2.prototype.verifyTree = function(options) {
         if (options === void 0) {
@@ -10961,22 +10961,22 @@ var require_math = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/math.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -11034,22 +11034,22 @@ var require_mi = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mi.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -11122,22 +11122,22 @@ var require_mn = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mn.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -12515,8 +12515,8 @@ var require_string2 = __commonJS({
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.split = exports2.isPercent = exports2.unicodeString = exports2.unicodeChars = exports2.quotePattern = exports2.sortLength = void 0;
-    function sortLength(a, b) {
-      return a.length !== b.length ? b.length - a.length : a === b ? 0 : a < b ? -1 : 1;
+    function sortLength(a, b3) {
+      return a.length !== b3.length ? b3.length - a.length : a === b3 ? 0 : a < b3 ? -1 : 1;
     }
     exports2.sortLength = sortLength;
     function quotePattern(text) {
@@ -12549,22 +12549,22 @@ var require_mo = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mo.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -12929,22 +12929,22 @@ var require_mtext = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mtext.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -12994,22 +12994,22 @@ var require_mspace = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mspace.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13077,22 +13077,22 @@ var require_ms = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/ms.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13135,22 +13135,22 @@ var require_mrow = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mrow.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13402,22 +13402,22 @@ var require_mfrac = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mfrac.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13509,22 +13509,22 @@ var require_msqrt = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/msqrt.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13589,22 +13589,22 @@ var require_mroot = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mroot.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13664,22 +13664,22 @@ var require_mstyle = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mstyle.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13751,22 +13751,22 @@ var require_merror = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/merror.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13823,22 +13823,22 @@ var require_mpadded = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mpadded.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13879,22 +13879,22 @@ var require_mphantom = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mphantom.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -13937,22 +13937,22 @@ var require_mfenced = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mfenced.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -14100,22 +14100,22 @@ var require_menclose = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/menclose.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -14177,22 +14177,22 @@ var require_maction = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/maction.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -14292,22 +14292,22 @@ var require_msubsup = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/msubsup.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -14445,22 +14445,22 @@ var require_munderover = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/munderover.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -14627,22 +14627,22 @@ var require_mmultiscripts = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mmultiscripts.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -14796,22 +14796,22 @@ var require_mtable = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mtable.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -14987,22 +14987,22 @@ var require_mtr = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mtr.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15174,22 +15174,22 @@ var require_mtd = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mtd.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15257,22 +15257,22 @@ var require_maligngroup = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/maligngroup.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15325,22 +15325,22 @@ var require_malignmark = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/malignmark.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15395,22 +15395,22 @@ var require_mglyph = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mglyph.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15461,22 +15461,22 @@ var require_semantics = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/semantics.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15569,22 +15569,22 @@ var require_TeXAtom = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/TeXAtom.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15651,22 +15651,22 @@ var require_mathchoice = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlNodes/mathchoice.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -15769,22 +15769,22 @@ var require_MmlFactory = __commonJS({
   "node_modules/mathjax-full/js/core/MmlTree/MmlFactory.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -15815,22 +15815,22 @@ var require_BitField = __commonJS({
   "node_modules/mathjax-full/js/util/BitField.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -15956,22 +15956,22 @@ var require_MathDocument = __commonJS({
   "node_modules/mathjax-full/js/core/MathDocument.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -16028,13 +16028,13 @@ var require_MathDocument = __commonJS({
       }
       RenderList2.create = function(actions) {
         var e_1, _a;
-        var list = new this();
+        var list2 = new this();
         try {
           for (var _b = __values2(Object.keys(actions)), _c = _b.next(); !_c.done; _c = _b.next()) {
             var id2 = _c.value;
-            var _d = __read2(this.action(id2, actions[id2]), 2), action = _d[0], priority = _d[1];
+            var _d = __read2(this.action(id2, actions[id2]), 2), action2 = _d[0], priority = _d[1];
             if (priority) {
-              list.add(action, priority);
+              list2.add(action2, priority);
             }
           }
         } catch (e_1_1) {
@@ -16046,30 +16046,30 @@ var require_MathDocument = __commonJS({
             if (e_1) throw e_1.error;
           }
         }
-        return list;
+        return list2;
       };
-      RenderList2.action = function(id2, action) {
+      RenderList2.action = function(id2, action2) {
         var _a, _b, _c, _d;
-        var renderDoc, renderMath5;
+        var renderDoc, renderMath7;
         var convert = true;
-        var priority = action[0];
-        if (action.length === 1 || typeof action[1] === "boolean") {
-          action.length === 2 && (convert = action[1]);
-          _a = __read2(this.methodActions(id2), 2), renderDoc = _a[0], renderMath5 = _a[1];
-        } else if (typeof action[1] === "string") {
-          if (typeof action[2] === "string") {
-            action.length === 4 && (convert = action[3]);
-            var _e = __read2(action.slice(1), 2), method1 = _e[0], method2 = _e[1];
-            _b = __read2(this.methodActions(method1, method2), 2), renderDoc = _b[0], renderMath5 = _b[1];
+        var priority = action2[0];
+        if (action2.length === 1 || typeof action2[1] === "boolean") {
+          action2.length === 2 && (convert = action2[1]);
+          _a = __read2(this.methodActions(id2), 2), renderDoc = _a[0], renderMath7 = _a[1];
+        } else if (typeof action2[1] === "string") {
+          if (typeof action2[2] === "string") {
+            action2.length === 4 && (convert = action2[3]);
+            var _e = __read2(action2.slice(1), 2), method1 = _e[0], method2 = _e[1];
+            _b = __read2(this.methodActions(method1, method2), 2), renderDoc = _b[0], renderMath7 = _b[1];
           } else {
-            action.length === 3 && (convert = action[2]);
-            _c = __read2(this.methodActions(action[1]), 2), renderDoc = _c[0], renderMath5 = _c[1];
+            action2.length === 3 && (convert = action2[2]);
+            _c = __read2(this.methodActions(action2[1]), 2), renderDoc = _c[0], renderMath7 = _c[1];
           }
         } else {
-          action.length === 4 && (convert = action[3]);
-          _d = __read2(action.slice(1), 2), renderDoc = _d[0], renderMath5 = _d[1];
+          action2.length === 4 && (convert = action2[3]);
+          _d = __read2(action2.slice(1), 2), renderDoc = _d[0], renderMath7 = _d[1];
         }
-        return [{ id: id2, renderDoc, renderMath: renderMath5, convert }, priority];
+        return [{ id: id2, renderDoc, renderMath: renderMath7, convert }, priority];
       };
       RenderList2.methodActions = function(method1, method2) {
         if (method2 === void 0) {
@@ -16269,17 +16269,17 @@ var require_MathDocument = __commonJS({
         configurable: true
       });
       AbstractMathDocument2.prototype.addRenderAction = function(id2) {
-        var action = [];
+        var action2 = [];
         for (var _i = 1; _i < arguments.length; _i++) {
-          action[_i - 1] = arguments[_i];
+          action2[_i - 1] = arguments[_i];
         }
-        var _a = __read2(RenderList.action(id2, action), 2), fn = _a[0], p = _a[1];
+        var _a = __read2(RenderList.action(id2, action2), 2), fn = _a[0], p = _a[1];
         this.renderActions.add(fn, p);
       };
       AbstractMathDocument2.prototype.removeRenderAction = function(id2) {
-        var action = this.renderActions.findID(id2);
-        if (action) {
-          this.renderActions.remove(action);
+        var action2 = this.renderActions.findID(id2);
+        if (action2) {
+          this.renderActions.remove(action2);
         }
       };
       AbstractMathDocument2.prototype.render = function() {
@@ -16541,8 +16541,8 @@ var require_MathDocument = __commonJS({
         this.math.clear();
         return this;
       };
-      AbstractMathDocument2.prototype.concat = function(list) {
-        this.math.merge(list);
+      AbstractMathDocument2.prototype.concat = function(list2) {
+        this.math.merge(list2);
         return this;
       };
       AbstractMathDocument2.prototype.clearMathItemsWithin = function(containers) {
@@ -16624,22 +16624,22 @@ var require_Handler = __commonJS({
   "node_modules/mathjax-full/js/core/Handler.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -16686,22 +16686,22 @@ var require_HTMLMathItem = __commonJS({
   "node_modules/mathjax-full/js/handlers/html/HTMLMathItem.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -16801,22 +16801,22 @@ var require_HTMLMathList = __commonJS({
   "node_modules/mathjax-full/js/handlers/html/HTMLMathList.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -16972,22 +16972,22 @@ var require_HTMLDocument = __commonJS({
   "node_modules/mathjax-full/js/handlers/html/HTMLDocument.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -17053,8 +17053,8 @@ var require_HTMLDocument = __commonJS({
         var adaptor = this.adaptor;
         try {
           for (var _b = __values2(nodes[N]), _c = _b.next(); !_c.done; _c = _b.next()) {
-            var list = _c.value;
-            var _d = __read2(list, 2), node = _d[0], n = _d[1];
+            var list2 = _c.value;
+            var _d = __read2(list2, 2), node = _d[0], n = _d[1];
             if (index <= n && adaptor.kind(node) === "#text") {
               return { node, n: Math.max(index, 0), delim };
             }
@@ -17085,19 +17085,19 @@ var require_HTMLDocument = __commonJS({
           try {
             for (var _f = __values2(this.adaptor.getElements(options["elements"], this.document)), _g = _f.next(); !_g.done; _g = _f.next()) {
               var container = _g.value;
-              var _h = __read2([null, null], 2), strings = _h[0], nodes = _h[1];
+              var _h = __read2([null, null], 2), strings2 = _h[0], nodes = _h[1];
               try {
                 for (var _j = (e_3 = void 0, __values2(this.inputJax)), _k = _j.next(); !_k.done; _k = _j.next()) {
                   var jax = _k.value;
-                  var list = new this.options["MathList"]();
+                  var list2 = new this.options["MathList"]();
                   if (jax.processStrings) {
-                    if (strings === null) {
-                      _c = __read2(this.domStrings.find(container), 2), strings = _c[0], nodes = _c[1];
+                    if (strings2 === null) {
+                      _c = __read2(this.domStrings.find(container), 2), strings2 = _c[0], nodes = _c[1];
                     }
                     try {
-                      for (var _l = (e_4 = void 0, __values2(jax.findMath(strings))), _m = _l.next(); !_m.done; _m = _l.next()) {
+                      for (var _l = (e_4 = void 0, __values2(jax.findMath(strings2))), _m = _l.next(); !_m.done; _m = _l.next()) {
                         var math = _m.value;
-                        list.push(this.mathItem(math, jax, nodes));
+                        list2.push(this.mathItem(math, jax, nodes));
                       }
                     } catch (e_4_1) {
                       e_4 = { error: e_4_1 };
@@ -17113,7 +17113,7 @@ var require_HTMLDocument = __commonJS({
                       for (var _o = (e_5 = void 0, __values2(jax.findMath(container))), _p = _o.next(); !_p.done; _p = _o.next()) {
                         var math = _p.value;
                         var item = new this.options.MathItem(math.math, jax, math.display, math.start, math.end);
-                        list.push(item);
+                        list2.push(item);
                       }
                     } catch (e_5_1) {
                       e_5 = { error: e_5_1 };
@@ -17125,7 +17125,7 @@ var require_HTMLDocument = __commonJS({
                       }
                     }
                   }
-                  this.math.merge(list);
+                  this.math.merge(list2);
                 }
               } catch (e_3_1) {
                 e_3 = { error: e_3_1 };
@@ -17252,22 +17252,22 @@ var require_HTMLHandler = __commonJS({
   "node_modules/mathjax-full/js/handlers/html/HTMLHandler.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -17335,22 +17335,22 @@ var require_FindTeX = __commonJS({
   "node_modules/mathjax-full/js/input/tex/FindTeX.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -17467,11 +17467,11 @@ var require_FindTeX = __commonJS({
           }
         }
       };
-      FindTeX2.prototype.findMath = function(strings) {
+      FindTeX2.prototype.findMath = function(strings2) {
         var math = [];
         if (this.hasPatterns) {
-          for (var i = 0, m = strings.length; i < m; i++) {
-            this.findMathInString(math, i, strings[i]);
+          for (var i = 0, m = strings2.length; i < m; i++) {
+            this.findMathInString(math, i, strings2[i]);
           }
         }
         return math;
@@ -18090,22 +18090,22 @@ var require_HandlerList = __commonJS({
   "node_modules/mathjax-full/js/core/HandlerList.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -18636,11 +18636,11 @@ var require_Entities = __commonJS({
       lsquo: "\u2018"
     };
     var loaded = {};
-    function add(additions, file) {
+    function add2(additions, file) {
       Object.assign(exports2.entities, additions);
       loaded[file] = true;
     }
-    exports2.add = add;
+    exports2.add = add2;
     function remove(entity) {
       delete exports2.entities[entity];
     }
@@ -18857,11 +18857,11 @@ var require_ParseUtil = __commonJS({
         }
       }
       ParseUtil2.fixInitialMO = fixInitialMO;
-      function internalMath(parser, text, level, font) {
+      function internalMath(parser, text, level, font2) {
         if (parser.configuration.options.internalMath) {
-          return parser.configuration.options.internalMath(parser, text, level, font);
+          return parser.configuration.options.internalMath(parser, text, level, font2);
         }
-        var mathvariant = font || parser.stack.env.font;
+        var mathvariant = font2 || parser.stack.env.font;
         var def = mathvariant ? { mathvariant } : {};
         var mml = [], i = 0, k = 0, c, node, match = "", braces = 0;
         if (text.match(/\\?[${}\\]|\\\(|\\(eq)?ref\s*\{/)) {
@@ -19059,8 +19059,8 @@ var require_ParseUtil = __commonJS({
           var lists = (n.getProperty("in-lists") || "").split(/,/);
           try {
             for (var lists_1 = __values2(lists), lists_1_1 = lists_1.next(); !lists_1_1.done; lists_1_1 = lists_1.next()) {
-              var list = lists_1_1.value;
-              list && options.addNode(list, n);
+              var list2 = lists_1_1.value;
+              list2 && options.addNode(list2, n);
             }
           } catch (e_1_1) {
             e_1 = { error: e_1_1 };
@@ -19080,8 +19080,8 @@ var require_ParseUtil = __commonJS({
       }
       ParseUtil2.MmlFilterAttribute = MmlFilterAttribute;
       function getFontDef(parser) {
-        var font = parser.stack.env["font"];
-        return font ? { mathvariant: font } : {};
+        var font2 = parser.stack.env["font"];
+        return font2 ? { mathvariant: font2 } : {};
       }
       ParseUtil2.getFontDef = getFontDef;
       function keyvalOptions(attrib, allowed, error) {
@@ -19712,22 +19712,22 @@ var require_StackItem = __commonJS({
   "node_modules/mathjax-full/js/input/tex/StackItem.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -19989,22 +19989,22 @@ var require_StackItemFactory = __commonJS({
   "node_modules/mathjax-full/js/input/tex/StackItemFactory.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var _a;
@@ -20238,11 +20238,11 @@ var require_ParseOptions = __commonJS({
         this.tags.resetTag();
       };
       ParseOptions2.prototype.addNode = function(property, node) {
-        var list = this.nodeLists[property];
-        if (!list) {
-          list = this.nodeLists[property] = [];
+        var list2 = this.nodeLists[property];
+        if (!list2) {
+          list2 = this.nodeLists[property] = [];
         }
-        list.push(node);
+        list2.push(node);
         if (node.kind !== property) {
           var inlists = NodeUtil_js_1.default.getProperty(node, "in-lists") || "";
           var lists = (inlists ? inlists.split(/,/) : []).concat(property).join(",");
@@ -20251,10 +20251,10 @@ var require_ParseOptions = __commonJS({
       };
       ParseOptions2.prototype.getList = function(property) {
         var e_1, _a;
-        var list = this.nodeLists[property] || [];
+        var list2 = this.nodeLists[property] || [];
         var result = [];
         try {
-          for (var list_1 = __values2(list), list_1_1 = list_1.next(); !list_1_1.done; list_1_1 = list_1.next()) {
+          for (var list_1 = __values2(list2), list_1_1 = list_1.next(); !list_1_1.done; list_1_1 = list_1.next()) {
             var node = list_1_1.value;
             if (this.inTree(node)) {
               result.push(node);
@@ -20274,13 +20274,13 @@ var require_ParseOptions = __commonJS({
       };
       ParseOptions2.prototype.removeFromList = function(property, nodes) {
         var e_2, _a;
-        var list = this.nodeLists[property] || [];
+        var list2 = this.nodeLists[property] || [];
         try {
           for (var nodes_1 = __values2(nodes), nodes_1_1 = nodes_1.next(); !nodes_1_1.done; nodes_1_1 = nodes_1.next()) {
             var node = nodes_1_1.value;
-            var i = list.indexOf(node);
+            var i = list2.indexOf(node);
             if (i >= 0) {
-              list.splice(i, 1);
+              list2.splice(i, 1);
             }
           }
         } catch (e_2_1) {
@@ -20310,22 +20310,22 @@ var require_Tags = __commonJS({
   "node_modules/mathjax-full/js/input/tex/Tags.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -20460,8 +20460,8 @@ var require_Tags = __commonJS({
         get: function() {
           return this.currentTag.labelId;
         },
-        set: function(label3) {
-          this.currentTag.labelId = label3;
+        set: function(label4) {
+          this.currentTag.labelId = label4;
         },
         enumerable: false,
         configurable: true
@@ -21282,22 +21282,22 @@ var require_SymbolMap = __commonJS({
   "node_modules/mathjax-full/js/input/tex/SymbolMap.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -21545,22 +21545,22 @@ var require_BaseItems = __commonJS({
   "node_modules/mathjax-full/js/input/tex/base/BaseItems.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -22967,8 +22967,8 @@ var require_BaseMethods = __commonJS({
       var mml = new TexParser_js_1.default(text, __assign2(__assign2({}, parser.stack.env), { font: variant, multiLetterIdentifiers: /^[a-zA-Z]+/, noAutoOP: true }), parser.configuration).mml();
       parser.Push(parser.create("node", "TeXAtom", [mml]));
     };
-    BaseMethods.SetFont = function(parser, _name, font) {
-      parser.stack.env["font"] = font;
+    BaseMethods.SetFont = function(parser, _name, font2) {
+      parser.stack.env["font"] = font2;
     };
     BaseMethods.SetStyle = function(parser, _name, texStyle, style, level) {
       parser.stack.env["style"] = texStyle;
@@ -23369,8 +23369,8 @@ var require_BaseMethods = __commonJS({
       var atom = parser.create("node", "TeXAtom", [node], { texClass: MmlNode_js_1.TEXCLASS.REL });
       parser.Push(atom);
     };
-    BaseMethods.HBox = function(parser, name, style, font) {
-      parser.PushAll(ParseUtil_js_1.default.internalMath(parser, parser.GetArgument(name), style, font));
+    BaseMethods.HBox = function(parser, name, style, font2) {
+      parser.PushAll(ParseUtil_js_1.default.internalMath(parser, parser.GetArgument(name), style, font2));
     };
     BaseMethods.FBox = function(parser, name) {
       var internal = ParseUtil_js_1.default.internalMath(parser, parser.GetArgument(name));
@@ -23644,24 +23644,24 @@ var require_BaseMethods = __commonJS({
       parser.tags.notag();
     };
     BaseMethods.HandleLabel = function(parser, name) {
-      var label3 = parser.GetArgument(name);
-      if (label3 === "") {
+      var label4 = parser.GetArgument(name);
+      if (label4 === "") {
         return;
       }
       if (!parser.tags.refUpdate) {
         if (parser.tags.label) {
           throw new TexError_js_1.default("MultipleCommand", "Multiple %1", parser.currentCS);
         }
-        parser.tags.label = label3;
-        if ((parser.tags.allLabels[label3] || parser.tags.labels[label3]) && !parser.options["ignoreDuplicateLabels"]) {
-          throw new TexError_js_1.default("MultipleLabel", "Label '%1' multiply defined", label3);
+        parser.tags.label = label4;
+        if ((parser.tags.allLabels[label4] || parser.tags.labels[label4]) && !parser.options["ignoreDuplicateLabels"]) {
+          throw new TexError_js_1.default("MultipleLabel", "Label '%1' multiply defined", label4);
         }
-        parser.tags.labels[label3] = new Tags_js_1.Label();
+        parser.tags.labels[label4] = new Tags_js_1.Label();
       }
     };
     BaseMethods.HandleRef = function(parser, name, eqref) {
-      var label3 = parser.GetArgument(name);
-      var ref = parser.tags.allLabels[label3] || parser.tags.labels[label3];
+      var label4 = parser.GetArgument(name);
+      var ref = parser.tags.allLabels[label4] || parser.tags.labels[label4];
       if (!ref) {
         if (!parser.tags.refUpdate) {
           parser.tags.redo = true;
@@ -24550,22 +24550,22 @@ var require_BaseConfiguration = __commonJS({
   "node_modules/mathjax-full/js/input/tex/base/BaseConfiguration.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __createBinding2 = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -24627,8 +24627,8 @@ var require_BaseConfiguration = __commonJS({
       "`": "\u2018"
     });
     function Other(parser, char) {
-      var font = parser.stack.env["font"];
-      var def = font ? { mathvariant: parser.stack.env["font"] } : {};
+      var font2 = parser.stack.env["font"];
+      var def = font2 ? { mathvariant: parser.stack.env["font"] } : {};
       var remap = MapHandler_js_1.MapHandler.getMap("remap").lookup(char);
       var range = (0, OperatorDictionary_js_1.getRange)(char);
       var type = range ? range[3] : "mo";
@@ -24715,22 +24715,22 @@ var require_tex = __commonJS({
   "node_modules/mathjax-full/js/input/tex.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -24861,8 +24861,8 @@ var require_tex = __commonJS({
         this.mathNode = this.parseOptions.root;
         return this.mathNode;
       };
-      TeX3.prototype.findMath = function(strings) {
-        return this.findTeX.findMath(strings);
+      TeX3.prototype.findMath = function(strings2) {
+        return this.findTeX.findMath(strings2);
       };
       TeX3.prototype.formatError = function(err) {
         var message = err.message.replace(/\n.*/, "");
@@ -25527,22 +25527,22 @@ var require_OutputJax2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/OutputJax.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -25908,23 +25908,23 @@ var require_OutputJax2 = __commonJS({
         }
         return m.toFixed(n).replace(/\.?0+$/, "");
       };
-      CommonOutputJax2.prototype.measureText = function(text, variant, font) {
-        if (font === void 0) {
-          font = ["", false, false];
+      CommonOutputJax2.prototype.measureText = function(text, variant, font2) {
+        if (font2 === void 0) {
+          font2 = ["", false, false];
         }
         var node = this.unknownText(text, variant);
         if (variant === "-explicitFont") {
-          var styles = this.cssFontStyles(font);
+          var styles = this.cssFontStyles(font2);
           this.adaptor.setAttributes(node, { style: styles });
         }
-        return this.measureTextNodeWithCache(node, text, variant, font);
+        return this.measureTextNodeWithCache(node, text, variant, font2);
       };
-      CommonOutputJax2.prototype.measureTextNodeWithCache = function(text, chars, variant, font) {
-        if (font === void 0) {
-          font = ["", false, false];
+      CommonOutputJax2.prototype.measureTextNodeWithCache = function(text, chars, variant, font2) {
+        if (font2 === void 0) {
+          font2 = ["", false, false];
         }
         if (variant === "-explicitFont") {
-          variant = [font[0], font[1] ? "T" : "F", font[2] ? "T" : "F", ""].join("-");
+          variant = [font2[0], font2[1] ? "T" : "F", font2[2] ? "T" : "F", ""].join("-");
         }
         if (!this.unknownCache.has(variant)) {
           this.unknownCache.set(variant, /* @__PURE__ */ new Map());
@@ -25959,11 +25959,11 @@ var require_OutputJax2 = __commonJS({
         adaptor.remove(node);
         return { w, h, d };
       };
-      CommonOutputJax2.prototype.cssFontStyles = function(font, styles) {
+      CommonOutputJax2.prototype.cssFontStyles = function(font2, styles) {
         if (styles === void 0) {
           styles = {};
         }
-        var _a = __read2(font, 3), family = _a[0], italic = _a[1], bold = _a[2];
+        var _a = __read2(font2, 3), family = _a[0], italic = _a[1], bold = _a[2];
         styles["font-family"] = this.font.getFamily(family);
         if (italic)
           styles["font-style"] = "italic";
@@ -25995,22 +25995,22 @@ var require_WrapperFactory = __commonJS({
   "node_modules/mathjax-full/js/core/Tree/WrapperFactory.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -26065,22 +26065,22 @@ var require_WrapperFactory2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/WrapperFactory.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -26342,8 +26342,8 @@ var require_FontData = __commonJS({
         this.defineRemap("mo", CLASS.defaultMoMap);
         this.defineRemap("mn", CLASS.defaultMnMap);
       }
-      FontData2.charOptions = function(font, n) {
-        var char = font[n];
+      FontData2.charOptions = function(font2, n) {
+        var char = font2[n];
         if (char.length === 3) {
           char[3] = {};
         }
@@ -26690,22 +26690,22 @@ var require_Wrapper2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrapper.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __createBinding2 = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -27321,22 +27321,22 @@ var require_Wrapper3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrapper.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -27604,12 +27604,12 @@ var require_Wrapper3 = __commonJS({
       SVGWrapper2.prototype.handleAttributes = function() {
         var e_4, _a, e_5, _b;
         var attributes = this.node.attributes;
-        var defaults = attributes.getAllDefaults();
+        var defaults2 = attributes.getAllDefaults();
         var skip = SVGWrapper2.skipAttributes;
         try {
           for (var _c = __values2(attributes.getExplicitNames()), _d = _c.next(); !_d.done; _d = _c.next()) {
             var name_2 = _d.value;
-            if (skip[name_2] === false || !(name_2 in defaults) && !skip[name_2] && !this.adaptor.hasAttribute(this.element, name_2)) {
+            if (skip[name_2] === false || !(name_2 in defaults2) && !skip[name_2] && !this.adaptor.hasAttribute(this.element, name_2)) {
               this.adaptor.setAttribute(this.element, name_2, attributes.getExplicit(name_2));
             }
           }
@@ -27793,22 +27793,22 @@ var require_math2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/math.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -27834,22 +27834,22 @@ var require_math3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/math.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -27932,8 +27932,8 @@ var require_math3 = __commonJS({
         var speech = attributes.get("aria-label") || attributes.get("data-semantic-speech");
         if (speech) {
           var id2 = this.getTitleID();
-          var label3 = this.svg("title", { id: id2 }, [this.text(speech)]);
-          adaptor.insert(label3, adaptor.firstChild(this.element));
+          var label4 = this.svg("title", { id: id2 }, [this.text(speech)]);
+          adaptor.insert(label4, adaptor.firstChild(this.element));
           adaptor.setAttribute(this.element, "aria-labeledby", id2);
           adaptor.removeAttribute(this.element, "aria-label");
           try {
@@ -27992,22 +27992,22 @@ var require_mrow2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mrow.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -28176,22 +28176,22 @@ var require_mrow3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mrow.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -28230,22 +28230,22 @@ var require_mi2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mi.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -28275,22 +28275,22 @@ var require_mi3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mi.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -28315,22 +28315,22 @@ var require_mo2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mo.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -28605,22 +28605,22 @@ var require_mo3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mo.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -28855,22 +28855,22 @@ var require_mn2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mn.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -28907,22 +28907,22 @@ var require_mn3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mn.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -28947,22 +28947,22 @@ var require_ms2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/ms.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -29031,22 +29031,22 @@ var require_ms3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/ms.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -29071,22 +29071,22 @@ var require_mtext2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mtext.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -29104,9 +29104,9 @@ var require_mtext2 = __commonJS({
           var merror = (!!data.merrorFamily || !!options.merrorFont) && this.node.Parent.isKind("merror");
           if (!!data.mtextFamily || !!options.mtextFont || merror) {
             var variant = this.node.attributes.get("mathvariant");
-            var font = this.constructor.INHERITFONTS[variant] || this.jax.font.getCssFont(variant);
-            var family = font[0] || (merror ? data.merrorFamily || options.merrorFont : data.mtextFamily || options.mtextFont);
-            this.variant = this.explicitVariant(family, font[2] ? "bold" : "", font[1] ? "italic" : "");
+            var font2 = this.constructor.INHERITFONTS[variant] || this.jax.font.getCssFont(variant);
+            var family = font2[0] || (merror ? data.merrorFamily || options.merrorFont : data.mtextFamily || options.mtextFont);
+            this.variant = this.explicitVariant(family, font2[2] ? "bold" : "", font2[1] ? "italic" : "");
             return;
           }
           _super.prototype.getVariant.call(this);
@@ -29128,22 +29128,22 @@ var require_mtext3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mtext.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -29168,22 +29168,22 @@ var require_merror2 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/merror.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -29232,22 +29232,22 @@ var require_mspace2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mspace.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -29281,22 +29281,22 @@ var require_mspace3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mspace.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -29321,22 +29321,22 @@ var require_mpadded2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mpadded.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -29432,22 +29432,22 @@ var require_mpadded3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mpadded.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -29500,22 +29500,22 @@ var require_mphantom2 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mphantom.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -29542,22 +29542,22 @@ var require_mfrac2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mfrac.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -29721,22 +29721,22 @@ var require_mfrac3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mfrac.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -29847,22 +29847,22 @@ var require_msqrt2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/msqrt.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -29978,22 +29978,22 @@ var require_msqrt3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/msqrt.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -30045,22 +30045,22 @@ var require_mroot2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mroot.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -30103,8 +30103,8 @@ var require_mroot2 = __commonJS({
         };
         class_1.prototype.rootHeight = function(rbox, sbox, size, H) {
           var h = sbox.h + sbox.d;
-          var b = (size < 0 ? 1.9 : 0.55 * h) - (h - H);
-          return b + Math.max(0, rbox.d * rbox.rscale);
+          var b3 = (size < 0 ? 1.9 : 0.55 * h) - (h - H);
+          return b3 + Math.max(0, rbox.d * rbox.rscale);
         };
         return class_1;
       })(Base);
@@ -30118,22 +30118,22 @@ var require_mroot3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mroot.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -30182,22 +30182,22 @@ var require_mfenced2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mfenced.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -30313,22 +30313,22 @@ var require_mfenced3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mfenced.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -30387,22 +30387,22 @@ var require_scriptbase = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/scriptbase.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -30776,22 +30776,22 @@ var require_scriptbase2 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/scriptbase.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -30840,22 +30840,22 @@ var require_msubsup2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/msubsup.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -31001,22 +31001,22 @@ var require_msubsup3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/msubsup.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -31090,22 +31090,22 @@ var require_munderover2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/munderover.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -31297,22 +31297,22 @@ var require_munderover3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/munderover.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -31425,22 +31425,22 @@ var require_mmultiscripts2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mmultiscripts.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -31638,22 +31638,22 @@ var require_mmultiscripts3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mmultiscripts.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -31756,14 +31756,14 @@ var require_numeric = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.max = exports2.sum = void 0;
     function sum(A) {
-      return A.reduce(function(a, b) {
-        return a + b;
+      return A.reduce(function(a, b3) {
+        return a + b3;
       }, 0);
     }
     exports2.sum = sum;
     function max(A) {
-      return A.reduce(function(a, b) {
-        return Math.max(a, b);
+      return A.reduce(function(a, b3) {
+        return Math.max(a, b3);
       }, 0);
     }
     exports2.max = max;
@@ -31775,22 +31775,22 @@ var require_mtable2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mtable.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -32383,22 +32383,22 @@ var require_mtable2 = __commonJS({
             return [this.node.attributes.getDefault(name)];
           return (0, string_js_1.split)(value);
         };
-        class_1.prototype.addEm = function(list, n) {
+        class_1.prototype.addEm = function(list2, n) {
           var _this = this;
           if (n === void 0) {
             n = 1;
           }
-          if (!list)
+          if (!list2)
             return null;
-          return list.map(function(x) {
+          return list2.map(function(x) {
             return _this.em(x / n);
           });
         };
-        class_1.prototype.convertLengths = function(list) {
+        class_1.prototype.convertLengths = function(list2) {
           var _this = this;
-          if (!list)
+          if (!list2)
             return null;
-          return list.map(function(x) {
+          return list2.map(function(x) {
             return _this.length2em(x);
           });
         };
@@ -32414,22 +32414,22 @@ var require_mtable3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mtable.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -32723,22 +32723,22 @@ var require_mtr2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mtr.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -32919,22 +32919,22 @@ var require_mtr3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mtr.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -33003,10 +33003,10 @@ var require_mtr3 = __commonJS({
         var x = sizes2.x, y = sizes2.y, lSpace = sizes2.lSpace, w = sizes2.w, rSpace = sizes2.rSpace, lLine = sizes2.lLine, rLine = sizes2.rLine;
         var scale = 1 / this.getBBox().rscale;
         var _a = __read2([this.H * scale, this.D * scale], 2), h = _a[0], d = _a[1];
-        var _b = __read2([this.tSpace * scale, this.bSpace * scale], 2), t2 = _b[0], b = _b[1];
+        var _b = __read2([this.tSpace * scale, this.bSpace * scale], 2), t2 = _b[0], b3 = _b[1];
         var _c = __read2(cell.placeCell(x + lSpace, y, w, h, d), 2), dx = _c[0], dy = _c[1];
         var W = lSpace + w + rSpace;
-        cell.placeColor(-(dx + lSpace + lLine / 2), -(d + b + dy), W + (lLine + rLine) / 2, h + d + t2 + b);
+        cell.placeColor(-(dx + lSpace + lLine / 2), -(d + b3 + dy), W + (lLine + rLine) / 2, h + d + t2 + b3);
         return W + rLine;
       };
       SVGmtr2.prototype.placeColor = function() {
@@ -33050,22 +33050,22 @@ var require_mtd2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mtd.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -33107,22 +33107,22 @@ var require_mtd3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mtd.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -33168,22 +33168,22 @@ var require_maction2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/maction.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -33243,8 +33243,8 @@ var require_maction2 = __commonJS({
           }
           var _this = _super.apply(this, __spreadArray([], __read2(args), false)) || this;
           var actions = _this.constructor.actions;
-          var action = _this.node.attributes.get("actiontype");
-          var _a = __read2(actions.get(action) || [(function(_node, _data) {
+          var action2 = _this.node.attributes.get("actiontype");
+          var _a = __read2(actions.get(action2) || [(function(_node, _data) {
           }), {}], 2), handler = _a[0], data = _a[1];
           _this.action = handler;
           _this.data = data;
@@ -33285,22 +33285,22 @@ var require_maction3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/maction.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -33621,9 +33621,9 @@ var require_Notation = __commonJS({
           bbox: function(node) {
             var _a2 = node.arrowData(), a = _a2.a, x = _a2.x, y = _a2.y;
             var _b = __read2([node.arrowhead.x, node.arrowhead.y, node.arrowhead.dx], 3), ax = _b[0], ay = _b[1], adx = _b[2];
-            var _c = __read2(node.getArgMod(ax + adx, ay), 2), b = _c[0], ar = _c[1];
-            var dy = y + (b > a ? node.thickness * ar * Math.sin(b - a) : 0);
-            var dx = x + (b > Math.PI / 2 - a ? node.thickness * ar * Math.sin(b + a - Math.PI / 2) : 0);
+            var _c = __read2(node.getArgMod(ax + adx, ay), 2), b3 = _c[0], ar = _c[1];
+            var dy = y + (b3 > a ? node.thickness * ar * Math.sin(b3 - a) : 0);
+            var dx = x + (b3 > Math.PI / 2 - a ? node.thickness * ar * Math.sin(b3 + a - Math.PI / 2) : 0);
             return [dy, dx, dy, dx];
           },
           remove
@@ -33656,22 +33656,22 @@ var require_menclose2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/menclose.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __createBinding2 = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -34117,22 +34117,22 @@ var require_menclose3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/menclose.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __createBinding2 = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -34442,22 +34442,22 @@ var require_semantics2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/semantics.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -34491,22 +34491,22 @@ var require_semantics3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/semantics.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -34607,22 +34607,22 @@ var require_mglyph2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/mglyph.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __read2 = exports2 && exports2.__read || function(o, n) {
@@ -34702,22 +34702,22 @@ var require_mglyph3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/mglyph.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -34763,22 +34763,22 @@ var require_TeXAtom2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/TeXAtom.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -34818,22 +34818,22 @@ var require_TeXAtom3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/TeXAtom.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -34871,22 +34871,22 @@ var require_TextNode = __commonJS({
   "node_modules/mathjax-full/js/output/common/Wrappers/TextNode.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -34933,8 +34933,8 @@ var require_TextNode = __commonJS({
           var variant = this.parent.variant;
           var text = this.node.getText();
           if (variant === "-explicitFont") {
-            var font = this.jax.getFontData(this.parent.styles);
-            var _b = this.jax.measureText(text, variant, font), w = _b.w, h = _b.h, d = _b.d;
+            var font2 = this.jax.getFontData(this.parent.styles);
+            var _b = this.jax.measureText(text, variant, font2), w = _b.w, h = _b.h, d = _b.d;
             bbox.h = h;
             bbox.d = d;
             bbox.w = w;
@@ -34999,22 +34999,22 @@ var require_TextNode2 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/Wrappers/TextNode.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -35124,22 +35124,22 @@ var require_WrapperFactory3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/WrapperFactory.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -35165,22 +35165,22 @@ var require_FontData2 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/FontData.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -35230,21 +35230,21 @@ var require_FontData2 = __commonJS({
       function SVGFontData2() {
         return _super !== null && _super.apply(this, arguments) || this;
       }
-      SVGFontData2.charOptions = function(font, n) {
-        return _super.charOptions.call(this, font, n);
+      SVGFontData2.charOptions = function(font2, n) {
+        return _super.charOptions.call(this, font2, n);
       };
       SVGFontData2.OPTIONS = __assign2(__assign2({}, FontData_js_1.FontData.OPTIONS), { dynamicPrefix: "./output/svg/fonts" });
       SVGFontData2.JAX = "SVG";
       return SVGFontData2;
     })(FontData_js_1.FontData);
     exports2.SVGFontData = SVGFontData;
-    function AddPaths(font, paths, content) {
+    function AddPaths(font2, paths, content) {
       var e_1, _a, e_2, _b;
       try {
         for (var _c = __values2(Object.keys(paths)), _d = _c.next(); !_d.done; _d = _c.next()) {
           var c = _d.value;
           var n = parseInt(c);
-          SVGFontData.charOptions(font, n).p = paths[n];
+          SVGFontData.charOptions(font2, n).p = paths[n];
         }
       } catch (e_1_1) {
         e_1 = { error: e_1_1 };
@@ -35259,7 +35259,7 @@ var require_FontData2 = __commonJS({
         for (var _e = __values2(Object.keys(content)), _f = _e.next(); !_f.done; _f = _e.next()) {
           var c = _f.value;
           var n = parseInt(c);
-          SVGFontData.charOptions(font, n).c = content[n];
+          SVGFontData.charOptions(font2, n).c = content[n];
         }
       } catch (e_2_1) {
         e_2 = { error: e_2_1 };
@@ -35270,7 +35270,7 @@ var require_FontData2 = __commonJS({
           if (e_2) throw e_2.error;
         }
       }
-      return font;
+      return font2;
     }
     exports2.AddPaths = AddPaths;
   }
@@ -35281,22 +35281,22 @@ var require_tex2 = __commonJS({
   "node_modules/mathjax-full/js/output/common/fonts/tex.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -40870,22 +40870,22 @@ var require_tex3 = __commonJS({
   "node_modules/mathjax-full/js/output/svg/fonts/tex.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __values2 = exports2 && exports2.__values || function(o) {
@@ -41061,22 +41061,22 @@ var require_svg = __commonJS({
   "node_modules/mathjax-full/js/output/svg.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -41331,22 +41331,22 @@ var require_AmsItems = __commonJS({
   "node_modules/mathjax-full/js/input/tex/ams/AmsItems.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __assign2 = exports2 && exports2.__assign || function() {
@@ -41409,7 +41409,7 @@ var require_AmsItems = __commonJS({
       MultlineItem2.prototype.EndTable = function() {
         _super.prototype.EndTable.call(this);
         if (this.table.length) {
-          var m = this.table.length - 1, label3 = -1;
+          var m = this.table.length - 1, label4 = -1;
           if (!NodeUtil_js_1.default.getAttribute(NodeUtil_js_1.default.getChildren(this.table[0])[0], "columnalign")) {
             NodeUtil_js_1.default.setAttribute(NodeUtil_js_1.default.getChildren(this.table[0])[0], "columnalign", TexConstants_js_1.TexConstant.Align.LEFT);
           }
@@ -41418,11 +41418,11 @@ var require_AmsItems = __commonJS({
           }
           var tag = this.factory.configuration.tags.getTag();
           if (tag) {
-            label3 = this.arraydef.side === TexConstants_js_1.TexConstant.Align.LEFT ? 0 : this.table.length - 1;
-            var mtr = this.table[label3];
+            label4 = this.arraydef.side === TexConstants_js_1.TexConstant.Align.LEFT ? 0 : this.table.length - 1;
+            var mtr = this.table[label4];
             var mlabel = this.create("node", "mlabeledtr", [tag].concat(NodeUtil_js_1.default.getChildren(mtr)));
             NodeUtil_js_1.default.copyAttributes(mtr, mlabel);
-            this.table[label3] = mlabel;
+            this.table[label4] = mlabel;
           }
         }
         this.factory.configuration.tags.end();
@@ -42249,22 +42249,22 @@ var require_AmsConfiguration = __commonJS({
   "node_modules/mathjax-full/js/input/tex/ams/AmsConfiguration.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var _a;
@@ -42331,22 +42331,22 @@ var require_NewcommandItems = __commonJS({
   "node_modules/mathjax-full/js/input/tex/newcommand/NewcommandItems.js"(exports2) {
     "use strict";
     var __extends2 = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics2 = function(d, b) {
-        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics2 = function(d, b3) {
+        extendStatics2 = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+          d2.__proto__ = b4;
+        } || function(d2, b4) {
+          for (var p in b4) if (Object.prototype.hasOwnProperty.call(b4, p)) d2[p] = b4[p];
         };
-        return extendStatics2(d, b);
+        return extendStatics2(d, b3);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics2(d, b);
+      return function(d, b3) {
+        if (typeof b3 !== "function" && b3 !== null)
+          throw new TypeError("Class extends value " + String(b3) + " is not a constructor or null");
+        extendStatics2(d, b3);
         function __() {
           this.constructor = d;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
       };
     })();
     var __importDefault2 = exports2 && exports2.__importDefault || function(mod) {
@@ -42977,12 +42977,12 @@ __export(tslib_es6_exports, {
   __spreadArrays: () => __spreadArrays,
   __values: () => __values
 });
-function __extends(d, b) {
-  extendStatics(d, b);
+function __extends(d, b3) {
+  extendStatics(d, b3);
   function __() {
     this.constructor = d;
   }
-  d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+  d.prototype = b3 === null ? Object.create(b3) : (__.prototype = b3.prototype, new __());
 }
 function __rest(s, e) {
   var t2 = {};
@@ -43163,8 +43163,8 @@ function __asyncGenerator(thisArg, _arguments, generator) {
   }, i;
   function verb(n) {
     if (g[n]) i[n] = function(v) {
-      return new Promise(function(a, b) {
-        q.push([n, v, a, b]) > 1 || resume(n, v);
+      return new Promise(function(a, b3) {
+        q.push([n, v, a, b3]) > 1 || resume(n, v);
       });
     };
   }
@@ -43256,13 +43256,13 @@ function __classPrivateFieldSet(receiver, privateMap, value) {
 var extendStatics, __assign;
 var init_tslib_es6 = __esm({
   "node_modules/tslib/tslib.es6.js"() {
-    extendStatics = function(d, b) {
-      extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-        d2.__proto__ = b2;
-      } || function(d2, b2) {
-        for (var p in b2) if (b2.hasOwnProperty(p)) d2[p] = b2[p];
+    extendStatics = function(d, b3) {
+      extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b4) {
+        d2.__proto__ = b4;
+      } || function(d2, b4) {
+        for (var p in b4) if (b4.hasOwnProperty(p)) d2[p] = b4[p];
       };
-      return extendStatics(d, b);
+      return extendStatics(d, b3);
     };
     __assign = function() {
       __assign = Object.assign || function __assign2(t2) {
@@ -43565,8 +43565,8 @@ var require_arrays = __commonJS({
       }
       return str;
     };
-    exports2.byAscendingId = function(a, b) {
-      return a.id - b.id;
+    exports2.byAscendingId = function(a, b3) {
+      return a.id - b3.id;
     };
     exports2.sortedUniq = function(array, indexer) {
       var uniq = [];
@@ -44740,12 +44740,12 @@ var require_deflate = __commonJS({
       s.block_start = s.strstart;
       flush_pending(s.strm);
     }
-    function put_byte(s, b) {
-      s.pending_buf[s.pending++] = b;
+    function put_byte(s, b3) {
+      s.pending_buf[s.pending++] = b3;
     }
-    function putShortMSB(s, b) {
-      s.pending_buf[s.pending++] = b >>> 8 & 255;
-      s.pending_buf[s.pending++] = b & 255;
+    function putShortMSB(s, b3) {
+      s.pending_buf[s.pending++] = b3 >>> 8 & 255;
+      s.pending_buf[s.pending++] = b3 & 255;
     }
     function read_buf(strm, buf, start, size) {
       var len = strm.avail_in;
@@ -45869,7 +45869,7 @@ var require_deflate2 = __commonJS({
     "use strict";
     var zlib_deflate = require_deflate();
     var utils = require_common();
-    var strings = require_strings2();
+    var strings2 = require_strings2();
     var msg = require_messages();
     var ZStream = require_zstream();
     var toString = Object.prototype.toString;
@@ -45921,7 +45921,7 @@ var require_deflate2 = __commonJS({
       if (opt.dictionary) {
         var dict;
         if (typeof opt.dictionary === "string") {
-          dict = strings.string2buf(opt.dictionary);
+          dict = strings2.string2buf(opt.dictionary);
         } else if (toString.call(opt.dictionary) === "[object ArrayBuffer]") {
           dict = new Uint8Array(opt.dictionary);
         } else {
@@ -45943,7 +45943,7 @@ var require_deflate2 = __commonJS({
       }
       _mode = mode === ~~mode ? mode : mode === true ? Z_FINISH : Z_NO_FLUSH;
       if (typeof data === "string") {
-        strm.input = strings.string2buf(data);
+        strm.input = strings2.string2buf(data);
       } else if (toString.call(data) === "[object ArrayBuffer]") {
         strm.input = new Uint8Array(data);
       } else {
@@ -45965,7 +45965,7 @@ var require_deflate2 = __commonJS({
         }
         if (strm.avail_out === 0 || strm.avail_in === 0 && (_mode === Z_FINISH || _mode === Z_SYNC_FLUSH)) {
           if (this.options.to === "string") {
-            this.onData(strings.buf2binstring(utils.shrinkBuf(strm.output, strm.next_out)));
+            this.onData(strings2.buf2binstring(utils.shrinkBuf(strm.output, strm.next_out)));
           } else {
             this.onData(utils.shrinkBuf(strm.output, strm.next_out));
           }
@@ -47881,7 +47881,7 @@ var require_inflate2 = __commonJS({
     "use strict";
     var zlib_inflate = require_inflate();
     var utils = require_common();
-    var strings = require_strings2();
+    var strings2 = require_strings2();
     var c = require_constants();
     var msg = require_messages();
     var ZStream = require_zstream();
@@ -47926,7 +47926,7 @@ var require_inflate2 = __commonJS({
       zlib_inflate.inflateGetHeader(this.strm, this.header);
       if (opt.dictionary) {
         if (typeof opt.dictionary === "string") {
-          opt.dictionary = strings.string2buf(opt.dictionary);
+          opt.dictionary = strings2.string2buf(opt.dictionary);
         } else if (toString.call(opt.dictionary) === "[object ArrayBuffer]") {
           opt.dictionary = new Uint8Array(opt.dictionary);
         }
@@ -47950,7 +47950,7 @@ var require_inflate2 = __commonJS({
       }
       _mode = mode === ~~mode ? mode : mode === true ? c.Z_FINISH : c.Z_NO_FLUSH;
       if (typeof data === "string") {
-        strm.input = strings.binstring2buf(data);
+        strm.input = strings2.binstring2buf(data);
       } else if (toString.call(data) === "[object ArrayBuffer]") {
         strm.input = new Uint8Array(data);
       } else {
@@ -47980,9 +47980,9 @@ var require_inflate2 = __commonJS({
         if (strm.next_out) {
           if (strm.avail_out === 0 || status === c.Z_STREAM_END || strm.avail_in === 0 && (_mode === c.Z_FINISH || _mode === c.Z_SYNC_FLUSH)) {
             if (this.options.to === "string") {
-              next_out_utf8 = strings.utf8border(strm.output, strm.next_out);
+              next_out_utf8 = strings2.utf8border(strm.output, strm.next_out);
               tail = strm.next_out - next_out_utf8;
-              utf8str = strings.buf2string(strm.output, next_out_utf8);
+              utf8str = strings2.buf2string(strm.output, next_out_utf8);
               strm.next_out = tail;
               strm.avail_out = chunkSize - tail;
               if (tail) {
@@ -48297,20 +48297,20 @@ var require_Font = __commonJS({
           if (cachedFont)
             return cachedFont;
           var json = utils_1.decompressJson(compressedJsonForFontName[fontName]);
-          var font = Object.assign(new Font2(), JSON.parse(json));
-          font.CharWidths = font.CharMetrics.reduce(function(acc, metric) {
+          var font2 = Object.assign(new Font2(), JSON.parse(json));
+          font2.CharWidths = font2.CharMetrics.reduce(function(acc, metric) {
             acc[metric.N] = metric.WX;
             return acc;
           }, {});
-          font.KernPairXAmounts = font.KernPairs.reduce(function(acc, _a) {
+          font2.KernPairXAmounts = font2.KernPairs.reduce(function(acc, _a) {
             var name1 = _a[0], name2 = _a[1], width = _a[2];
             if (!acc[name1])
               acc[name1] = {};
             acc[name1][name2] = width;
             return acc;
           }, {});
-          fontCache[fontName] = font;
-          return font;
+          fontCache[fontName] = font2;
+          return font2;
         };
         return Font2;
       })()
@@ -48357,8 +48357,8 @@ var require_Encoding = __commonJS({
             return { code: mapped[0], name: mapped[1] };
           };
           this.name = name;
-          this.supportedCodePoints = Object.keys(unicodeMappings).map(Number).sort(function(a, b) {
-            return a - b;
+          this.supportedCodePoints = Object.keys(unicodeMappings).map(Number).sort(function(a, b3) {
+            return a - b3;
           });
           this.unicodeMappings = unicodeMappings;
         }
@@ -48402,8 +48402,8 @@ var require_objects = __commonJS({
     exports2.isStandardFont = function(input) {
       return exports2.StandardFontValues.includes(input);
     };
-    exports2.rectanglesAreEqual = function(a, b) {
-      return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+    exports2.rectanglesAreEqual = function(a, b3) {
+      return a.x === b3.x && a.y === b3.y && a.width === b3.width && a.height === b3.height;
     };
   }
 });
@@ -50386,8 +50386,8 @@ var require_PDFContext = __commonJS({
     var rng_1 = require_rng();
     var byAscendingObjectNumber = function(_a, _b) {
       var a = _a[0];
-      var b = _b[0];
-      return a.objectNumber - b.objectNumber;
+      var b3 = _b[0];
+      return a.objectNumber - b3.objectNumber;
     };
     var PDFContext = (
       /** @class */
@@ -51944,14 +51944,14 @@ var require_FontFlags = __commonJS({
         flipBit(19);
       return flags;
     };
-    exports2.deriveFontFlags = function(font) {
-      var familyClass = font["OS/2"] ? font["OS/2"].sFamilyClass : 0;
+    exports2.deriveFontFlags = function(font2) {
+      var familyClass = font2["OS/2"] ? font2["OS/2"].sFamilyClass : 0;
       var flags = makeFontFlags({
-        fixedPitch: font.post.isFixedPitch,
+        fixedPitch: font2.post.isFixedPitch,
         serif: 1 <= familyClass && familyClass <= 7,
         symbolic: true,
         script: familyClass === 10,
-        italic: font.head.macStyle.italic
+        italic: font2.head.macStyle.italic
       });
       return flags;
     };
@@ -52093,7 +52093,7 @@ var require_CustomFontEmbedder = __commonJS({
     var CustomFontEmbedder = (
       /** @class */
       (function() {
-        function CustomFontEmbedder2(font, fontData, customName, fontFeatures) {
+        function CustomFontEmbedder2(font2, fontData, customName, fontFeatures) {
           var _this = this;
           this.allGlyphsInFontSortedById = function() {
             var glyphs = new Array(_this.font.characterSet.length);
@@ -52105,7 +52105,7 @@ var require_CustomFontEmbedder = __commonJS({
               return g.id;
             });
           };
-          this.font = font;
+          this.font = font2;
           this.scale = 1e3 / this.font.unitsPerEm;
           this.fontData = fontData;
           this.fontName = this.font.postscriptName || "Font";
@@ -52116,14 +52116,14 @@ var require_CustomFontEmbedder = __commonJS({
         }
         CustomFontEmbedder2.for = function(fontkit, fontData, customName, fontFeatures) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
-            var font;
+            var font2;
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
                 case 0:
                   return [4, fontkit.create(fontData)];
                 case 1:
-                  font = _a.sent();
-                  return [2, new CustomFontEmbedder2(font, fontData, customName, fontFeatures)];
+                  font2 = _a.sent();
+                  return [2, new CustomFontEmbedder2(font2, fontData, customName, fontFeatures)];
               }
             });
           });
@@ -52335,8 +52335,8 @@ var require_CustomFontSubsetEmbedder = __commonJS({
       /** @class */
       (function(_super) {
         tslib_1.__extends(CustomFontSubsetEmbedder2, _super);
-        function CustomFontSubsetEmbedder2(font, fontData, customFontName, fontFeatures) {
-          var _this = _super.call(this, font, fontData, customFontName, fontFeatures) || this;
+        function CustomFontSubsetEmbedder2(font2, fontData, customFontName, fontFeatures) {
+          var _this = _super.call(this, font2, fontData, customFontName, fontFeatures) || this;
           _this.subset = _this.font.createSubset();
           _this.glyphs = [];
           _this.glyphCache = utils_1.Cache.populatedBy(function() {
@@ -52347,14 +52347,14 @@ var require_CustomFontSubsetEmbedder = __commonJS({
         }
         CustomFontSubsetEmbedder2.for = function(fontkit, fontData, customFontName, fontFeatures) {
           return tslib_1.__awaiter(this, void 0, void 0, function() {
-            var font;
+            var font2;
             return tslib_1.__generator(this, function(_a) {
               switch (_a.label) {
                 case 0:
                   return [4, fontkit.create(fontData)];
                 case 1:
-                  font = _a.sent();
-                  return [2, new CustomFontSubsetEmbedder2(font, fontData, customFontName, fontFeatures)];
+                  font2 = _a.sent();
+                  return [2, new CustomFontSubsetEmbedder2(font2, fontData, customFontName, fontFeatures)];
               }
             });
           });
@@ -52884,7 +52884,7 @@ var require_UPNG = __commonJS({
       H.H.N = function(N, W) {
         var R = Uint8Array, i = 0, m = 0, J = 0, h = 0, Q = 0, X = 0, u = 0, w = 0, d = 0, v, C;
         if (N[0] == 3 && N[1] == 0) return W ? W : new R(0);
-        var V = H.H, n = V.b, A = V.e, l = V.R, M = V.n, I = V.A, e = V.Z, b = V.m, Z = W == null;
+        var V = H.H, n = V.b, A = V.e, l = V.R, M = V.n, I = V.A, e = V.Z, b3 = V.m, Z = W == null;
         if (Z) W = new R(N.length >>> 2 << 3);
         while (i == 0) {
           i = n(N, d, 1);
@@ -52901,8 +52901,8 @@ var require_UPNG = __commonJS({
           }
           if (Z) W = H.H.W(W, w + (1 << 17));
           if (m == 1) {
-            v = b.J;
-            C = b.h;
+            v = b3.J;
+            C = b3.h;
             X = (1 << 9) - 1;
             u = (1 << 5) - 1;
           }
@@ -52913,28 +52913,28 @@ var require_UPNG = __commonJS({
             d += 14;
             var E = d, j = 1;
             for (var c = 0; c < 38; c += 2) {
-              b.Q[c] = 0;
-              b.Q[c + 1] = 0;
+              b3.Q[c] = 0;
+              b3.Q[c + 1] = 0;
             }
             for (var c = 0; c < Q; c++) {
               var K = A(N, d + c * 3, 3);
-              b.Q[(b.X[c] << 1) + 1] = K;
+              b3.Q[(b3.X[c] << 1) + 1] = K;
               if (K > j) j = K;
             }
             d += 3 * Q;
-            M(b.Q, j);
-            I(b.Q, j, b.u);
-            v = b.w;
-            C = b.d;
-            d = l(b.u, (1 << j) - 1, J + h, N, d, b.v);
-            var r = V.V(b.v, 0, J, b.C);
+            M(b3.Q, j);
+            I(b3.Q, j, b3.u);
+            v = b3.w;
+            C = b3.d;
+            d = l(b3.u, (1 << j) - 1, J + h, N, d, b3.v);
+            var r = V.V(b3.v, 0, J, b3.C);
             X = (1 << r) - 1;
-            var S = V.V(b.v, J, h, b.D);
+            var S = V.V(b3.v, J, h, b3.D);
             u = (1 << S) - 1;
-            M(b.C, r);
-            I(b.C, r, v);
-            M(b.D, S);
-            I(b.D, S, C);
+            M(b3.C, r);
+            I(b3.C, r, v);
+            M(b3.D, S);
+            I(b3.D, S, C);
           }
           while (true) {
             var T = v[e(N, d) & X];
@@ -52947,13 +52947,13 @@ var require_UPNG = __commonJS({
             } else {
               var z = w + p - 254;
               if (p > 264) {
-                var _ = b.q[p - 257];
+                var _ = b3.q[p - 257];
                 z = w + (_ >>> 3) + A(N, d, _ & 7);
                 d += _ & 7;
               }
               var $ = C[e(N, d) & u];
               d += $ & 15;
-              var s = $ >>> 4, Y = b.c[s], a = (Y >>> 4) + n(N, d, Y & 15);
+              var s = $ >>> 4, Y = b3.c[s], a = (Y >>> 4) + n(N, d, Y & 15);
               d += Y & 15;
               while (w < z) {
                 W[w] = W[w++ - a];
@@ -52979,20 +52979,20 @@ var require_UPNG = __commonJS({
         while (I < R) {
           var e = N[M(V, n) & W];
           n += e & 15;
-          var b = e >>> 4;
-          if (b <= 15) {
-            A[I] = b;
+          var b3 = e >>> 4;
+          if (b3 <= 15) {
+            A[I] = b3;
             I++;
           } else {
             var Z = 0, m = 0;
-            if (b == 16) {
+            if (b3 == 16) {
               m = 3 + l(V, n, 2);
               n += 2;
               Z = A[I - 1];
-            } else if (b == 17) {
+            } else if (b3 == 17) {
               m = 3 + l(V, n, 3);
               n += 3;
-            } else if (b == 18) {
+            } else if (b3 == 18) {
               m = 11 + l(V, n, 7);
               n += 7;
             }
@@ -53025,25 +53025,25 @@ var require_UPNG = __commonJS({
         var R = H.H.m, V = N.length, n, A, l, M, I, e = R.j;
         for (var M = 0; M <= W; M++) e[M] = 0;
         for (M = 1; M < V; M += 2) e[N[M]]++;
-        var b = R.K;
+        var b3 = R.K;
         n = 0;
         e[0] = 0;
         for (A = 1; A <= W; A++) {
           n = n + e[A - 1] << 1;
-          b[A] = n;
+          b3[A] = n;
         }
         for (l = 0; l < V; l += 2) {
           I = N[l + 1];
           if (I != 0) {
-            N[l] = b[I];
-            b[I]++;
+            N[l] = b3[I];
+            b3[I]++;
           }
         }
       };
       H.H.A = function(N, W, R) {
         var V = N.length, n = H.H.m, A = n.r;
         for (var l = 0; l < V; l += 2) if (N[l + 1] != 0) {
-          var M = l >> 1, I = N[l + 1], e = M << 4 | I, b = W - I, Z = N[l] << b, m = Z + (1 << b);
+          var M = l >> 1, I = N[l + 1], e = M << 4 | I, b3 = W - I, Z = N[l] << b3, m = Z + (1 << b3);
           while (Z != m) {
             var J = A[Z] >>> 15 - W;
             R[J] = e;
@@ -53241,10 +53241,10 @@ var require_UPNG = __commonJS({
       }
       return data;
     };
-    UPNG.decode._paeth = function(a, b, c) {
-      var p = a + b - c, pa = p - a, pb = p - b, pc = p - c;
+    UPNG.decode._paeth = function(a, b3, c) {
+      var p = a + b3 - c, pa = p - a, pb = p - b3, pc = p - c;
       if (pa * pa <= pb * pb && pa * pa <= pc * pc) return a;
-      else if (pb * pb <= pc * pc) return b;
+      else if (pb * pb <= pc * pc) return b3;
       return c;
     };
     UPNG.decode._IHDR = function(data, offset, out) {
@@ -53476,10 +53476,10 @@ var require_UPNG = __commonJS({
         wAs(data, offset, "PLTE");
         offset += 4;
         for (var i = 0; i < dl; i++) {
-          var ti = i * 3, c = nimg.plte[i], r = c & 255, g = c >>> 8 & 255, b = c >>> 16 & 255;
+          var ti = i * 3, c = nimg.plte[i], r = c & 255, g = c >>> 8 & 255, b3 = c >>> 16 & 255;
           data[offset + ti + 0] = r;
           data[offset + ti + 1] = g;
-          data[offset + ti + 2] = b;
+          data[offset + ti + 2] = b3;
         }
         offset += dl * 3;
         wUi(data, offset, crc(data, offset - dl * 3 - 4, dl * 3 + 4));
@@ -53840,8 +53840,8 @@ var require_UPNG = __commonJS({
         for (var i = 0; i < len; i++) c = UPNG.crc.table[(c ^ buf[off + i]) & 255] ^ c >>> 8;
         return c;
       },
-      crc: function(b, o, l) {
-        return UPNG.crc.update(4294967295, b, o, l) ^ 4294967295;
+      crc: function(b3, o, l) {
+        return UPNG.crc.update(4294967295, b3, o, l) ^ 4294967295;
       }
     };
     UPNG.quantize = function(abuf, ps) {
@@ -53852,8 +53852,8 @@ var require_UPNG = __commonJS({
       var sb = oimg, tb = nimg32, len = sb.length;
       var inds = new Uint8Array(oimg.length >> 2);
       for (var i = 0; i < len; i += 4) {
-        var r = sb[i] * (1 / 255), g = sb[i + 1] * (1 / 255), b = sb[i + 2] * (1 / 255), a = sb[i + 3] * (1 / 255);
-        var nd = UPNG.quantize.getNearest(root, r, g, b, a);
+        var r = sb[i] * (1 / 255), g = sb[i + 1] * (1 / 255), b3 = sb[i + 2] * (1 / 255), a = sb[i + 3] * (1 / 255);
+        var nd = UPNG.quantize.getNearest(root, r, g, b3, a);
         inds[i >> 2] = nd.ind;
         tb[i >> 2] = nd.est.rgba;
       }
@@ -53925,34 +53925,34 @@ var require_UPNG = __commonJS({
         leafs[mi] = ln;
         leafs.push(rn);
       }
-      leafs.sort(function(a, b) {
-        return b.bst.N - a.bst.N;
+      leafs.sort(function(a, b3) {
+        return b3.bst.N - a.bst.N;
       });
       for (var i = 0; i < leafs.length; i++) leafs[i].ind = i;
       return [root, leafs];
     };
-    UPNG.quantize.getNearest = function(nd, r, g, b, a) {
+    UPNG.quantize.getNearest = function(nd, r, g, b3, a) {
       if (nd.left == null) {
-        nd.tdst = UPNG.quantize.dist(nd.est.q, r, g, b, a);
+        nd.tdst = UPNG.quantize.dist(nd.est.q, r, g, b3, a);
         return nd;
       }
-      var planeDst = UPNG.quantize.planeDst(nd.est, r, g, b, a);
+      var planeDst = UPNG.quantize.planeDst(nd.est, r, g, b3, a);
       var node0 = nd.left, node1 = nd.right;
       if (planeDst > 0) {
         node0 = nd.right;
         node1 = nd.left;
       }
-      var ln = UPNG.quantize.getNearest(node0, r, g, b, a);
+      var ln = UPNG.quantize.getNearest(node0, r, g, b3, a);
       if (ln.tdst <= planeDst * planeDst) return ln;
-      var rn = UPNG.quantize.getNearest(node1, r, g, b, a);
+      var rn = UPNG.quantize.getNearest(node1, r, g, b3, a);
       return rn.tdst < ln.tdst ? rn : ln;
     };
-    UPNG.quantize.planeDst = function(est, r, g, b, a) {
+    UPNG.quantize.planeDst = function(est, r, g, b3, a) {
       var e = est.e;
-      return e[0] * r + e[1] * g + e[2] * b + e[3] * a - est.eMq;
+      return e[0] * r + e[1] * g + e[2] * b3 + e[3] * a - est.eMq;
     };
-    UPNG.quantize.dist = function(q, r, g, b, a) {
-      var d0 = r - q[0], d1 = g - q[1], d2 = b - q[2], d3 = a - q[3];
+    UPNG.quantize.dist = function(q, r, g, b3, a) {
+      var d0 = r - q[0], d1 = g - q[1], d2 = b3 - q[2], d3 = a - q[3];
       return d0 * d0 + d1 * d1 + d2 * d2 + d3 * d3;
     };
     UPNG.quantize.splitPixels = function(nimg, nimg32, i0, i1, e, eMq) {
@@ -53980,20 +53980,20 @@ var require_UPNG = __commonJS({
       var m = [0, 0, 0, 0];
       var N = i1 - i0 >> 2;
       for (var i = i0; i < i1; i += 4) {
-        var r = nimg[i] * (1 / 255), g = nimg[i + 1] * (1 / 255), b = nimg[i + 2] * (1 / 255), a = nimg[i + 3] * (1 / 255);
+        var r = nimg[i] * (1 / 255), g = nimg[i + 1] * (1 / 255), b3 = nimg[i + 2] * (1 / 255), a = nimg[i + 3] * (1 / 255);
         m[0] += r;
         m[1] += g;
-        m[2] += b;
+        m[2] += b3;
         m[3] += a;
         R[0] += r * r;
         R[1] += r * g;
-        R[2] += r * b;
+        R[2] += r * b3;
         R[3] += r * a;
         R[5] += g * g;
-        R[6] += g * b;
+        R[6] += g * b3;
         R[7] += g * a;
-        R[10] += b * b;
-        R[11] += b * a;
+        R[10] += b3 * b3;
+        R[11] += b3 * a;
         R[15] += a * a;
       }
       R[4] = R[1];
@@ -54013,23 +54013,23 @@ var require_UPNG = __commonJS({
       var m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3], iN = N == 0 ? 0 : 1 / N;
       var Rj = [R[0] - m0 * m0 * iN, R[1] - m0 * m1 * iN, R[2] - m0 * m2 * iN, R[3] - m0 * m3 * iN, R[4] - m1 * m0 * iN, R[5] - m1 * m1 * iN, R[6] - m1 * m2 * iN, R[7] - m1 * m3 * iN, R[8] - m2 * m0 * iN, R[9] - m2 * m1 * iN, R[10] - m2 * m2 * iN, R[11] - m2 * m3 * iN, R[12] - m3 * m0 * iN, R[13] - m3 * m1 * iN, R[14] - m3 * m2 * iN, R[15] - m3 * m3 * iN];
       var A = Rj, M = UPNG.M4;
-      var b = [0.5, 0.5, 0.5, 0.5], mi = 0, tmi = 0;
+      var b3 = [0.5, 0.5, 0.5, 0.5], mi = 0, tmi = 0;
       if (N != 0) for (var i = 0; i < 10; i++) {
-        b = M.multVec(A, b);
-        tmi = Math.sqrt(M.dot(b, b));
-        b = M.sml(1 / tmi, b);
+        b3 = M.multVec(A, b3);
+        tmi = Math.sqrt(M.dot(b3, b3));
+        b3 = M.sml(1 / tmi, b3);
         if (Math.abs(tmi - mi) < 1e-9) break;
         mi = tmi;
       }
       var q = [m0 * iN, m1 * iN, m2 * iN, m3 * iN];
-      var eMq255 = M.dot(M.sml(255, q), b);
+      var eMq255 = M.dot(M.sml(255, q), b3);
       return {
         Cov: Rj,
         q,
-        e: b,
+        e: b3,
         L: mi,
         eMq255,
-        eMq: M.dot(b, q),
+        eMq: M.dot(b3, q),
         rgba: (Math.round(255 * q[3]) << 24 | Math.round(255 * q[2]) << 16 | Math.round(255 * q[1]) << 8 | Math.round(255 * q[0]) << 0) >>> 0
       };
     };
@@ -54051,11 +54051,11 @@ var require_UPNG = __commonJS({
       for (var i = 0; i < bufs.length; i++) {
         var img = new Uint8Array(bufs[i]), il = img.length;
         for (var j = 0; j < il; j += 4) {
-          var r = img[j], g = img[j + 1], b = img[j + 2], a = img[j + 3];
-          if (a == 0) r = g = b = 0;
+          var r = img[j], g = img[j + 1], b3 = img[j + 2], a = img[j + 3];
+          if (a == 0) r = g = b3 = 0;
           nimg[noff + j] = r;
           nimg[noff + j + 1] = g;
-          nimg[noff + j + 2] = b;
+          nimg[noff + j + 2] = b3;
           nimg[noff + j + 3] = a;
         }
         noff += il;
@@ -54261,9 +54261,9 @@ var require_Stream = __commonJS({
         Stream2.prototype.getInt32 = function() {
           var b0 = this.getByte();
           var b1 = this.getByte();
-          var b2 = this.getByte();
+          var b22 = this.getByte();
           var b3 = this.getByte();
-          return (b0 << 24) + (b1 << 16) + (b2 << 8) + b3;
+          return (b0 << 24) + (b1 << 16) + (b22 << 8) + b3;
         };
         Stream2.prototype.getBytes = function(length, forceClamped) {
           if (forceClamped === void 0) {
@@ -54378,9 +54378,9 @@ var require_DecodeStream = __commonJS({
         DecodeStream2.prototype.getInt32 = function() {
           var b0 = this.getByte();
           var b1 = this.getByte();
-          var b2 = this.getByte();
+          var b22 = this.getByte();
           var b3 = this.getByte();
-          return (b0 << 24) + (b1 << 16) + (b2 << 8) + b3;
+          return (b0 << 24) + (b1 << 16) + (b22 << 8) + b3;
         };
         DecodeStream2.prototype.getBytes = function(length, forceClamped) {
           if (forceClamped === void 0) {
@@ -55294,23 +55294,23 @@ var require_FlateStream = __commonJS({
           }
           hdr >>= 1;
           if (hdr === 0) {
-            var b = void 0;
-            if ((b = str.getByte()) === -1) {
+            var b3 = void 0;
+            if ((b3 = str.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
-            var blockLen = b;
-            if ((b = str.getByte()) === -1) {
+            var blockLen = b3;
+            if ((b3 = str.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
-            blockLen |= b << 8;
-            if ((b = str.getByte()) === -1) {
+            blockLen |= b3 << 8;
+            if ((b3 = str.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
-            var check = b;
-            if ((b = str.getByte()) === -1) {
+            var check = b3;
+            if ((b3 = str.getByte()) === -1) {
               throw new Error("Bad block header in flate stream");
             }
-            check |= b << 8;
+            check |= b3 << 8;
             if (check !== (~blockLen & 65535) && (blockLen !== 0 || check !== 0)) {
               throw new Error("Bad uncompressed block length in flate stream");
             }
@@ -55326,11 +55326,11 @@ var require_FlateStream = __commonJS({
               }
             } else {
               for (var n = bufferLength; n < end; ++n) {
-                if ((b = str.getByte()) === -1) {
+                if ((b3 = str.getByte()) === -1) {
                   this.eof = true;
                   break;
                 }
-                buffer[n] = b;
+                buffer[n] = b3;
               }
             }
             return;
@@ -55429,18 +55429,18 @@ var require_FlateStream = __commonJS({
           var str = this.stream;
           var codeSize = this.codeSize;
           var codeBuf = this.codeBuf;
-          var b;
+          var b3;
           while (codeSize < bits) {
-            if ((b = str.getByte()) === -1) {
+            if ((b3 = str.getByte()) === -1) {
               throw new Error("Bad encoding in flate stream");
             }
-            codeBuf |= b << codeSize;
+            codeBuf |= b3 << codeSize;
             codeSize += 8;
           }
-          b = codeBuf & (1 << bits) - 1;
+          b3 = codeBuf & (1 << bits) - 1;
           this.codeBuf = codeBuf >> bits;
           this.codeSize = codeSize -= bits;
-          return b;
+          return b3;
         };
         FlateStream2.prototype.getCode = function(table) {
           var str = this.stream;
@@ -55448,12 +55448,12 @@ var require_FlateStream = __commonJS({
           var maxLen = table[1];
           var codeSize = this.codeSize;
           var codeBuf = this.codeBuf;
-          var b;
+          var b3;
           while (codeSize < maxLen) {
-            if ((b = str.getByte()) === -1) {
+            if ((b3 = str.getByte()) === -1) {
               break;
             }
-            codeBuf |= b << codeSize;
+            codeBuf |= b3 << codeSize;
             codeSize += 8;
           }
           var code = codes[codeBuf & (1 << maxLen) - 1];
@@ -55671,10 +55671,10 @@ var require_RunLengthStream = __commonJS({
             }
           } else {
             n = 257 - n;
-            var b = repeatHeader[1];
+            var b3 = repeatHeader[1];
             buffer = this.ensureBuffer(bufferLength + n + 1);
             for (var i = 0; i < n; i++) {
-              buffer[bufferLength++] = b;
+              buffer[bufferLength++] = b3;
             }
           }
           this.bufferLength = bufferLength;
@@ -59239,17 +59239,17 @@ var require_rotations = __commonJS({
       }
       var x = rectangle.x, y = rectangle.y, w = rectangle.width, h = rectangle.height;
       var r = exports2.reduceRotation(degreeAngle);
-      var b = borderWidth / 2;
+      var b3 = borderWidth / 2;
       if (r === 0)
-        return { x: x - b, y: y - b, width: w, height: h };
+        return { x: x - b3, y: y - b3, width: w, height: h };
       else if (r === 90)
-        return { x: x - h + b, y: y - b, width: h, height: w };
+        return { x: x - h + b3, y: y - b3, width: h, height: w };
       else if (r === 180)
-        return { x: x - w + b, y: y - h + b, width: w, height: h };
+        return { x: x - w + b3, y: y - h + b3, width: w, height: h };
       else if (r === 270)
-        return { x: x - b, y: y - w + b, width: h, height: w };
+        return { x: x - b3, y: y - w + b3, width: h, height: w };
       else
-        return { x: x - b, y: y - b, width: w, height: h };
+        return { x: x - b3, y: y - b3, width: w, height: h };
     };
   }
 });
@@ -59272,10 +59272,10 @@ var require_operators = __commonJS({
     var cos = Math.cos;
     var sin = Math.sin;
     var tan = Math.tan;
-    exports2.concatTransformationMatrix = function(a, b, c, d, e, f) {
+    exports2.concatTransformationMatrix = function(a, b3, c, d, e, f) {
       return core_1.PDFOperator.of(core_1.PDFOperatorNames.ConcatTransformationMatrix, [
         objects_1.asPDFNumber(a),
-        objects_1.asPDFNumber(b),
+        objects_1.asPDFNumber(b3),
         objects_1.asPDFNumber(c),
         objects_1.asPDFNumber(d),
         objects_1.asPDFNumber(e),
@@ -59436,10 +59436,10 @@ var require_operators = __commonJS({
     exports2.setTextRenderingMode = function(mode) {
       return core_1.PDFOperator.of(core_1.PDFOperatorNames.SetTextRenderingMode, [objects_1.asPDFNumber(mode)]);
     };
-    exports2.setTextMatrix = function(a, b, c, d, e, f) {
+    exports2.setTextMatrix = function(a, b3, c, d, e, f) {
       return core_1.PDFOperator.of(core_1.PDFOperatorNames.SetTextMatrix, [
         objects_1.asPDFNumber(a),
-        objects_1.asPDFNumber(b),
+        objects_1.asPDFNumber(b3),
         objects_1.asPDFNumber(c),
         objects_1.asPDFNumber(d),
         objects_1.asPDFNumber(e),
@@ -60601,7 +60601,7 @@ var require_layout = __commonJS({
     var utils_1 = require_utils3();
     var MIN_FONT_SIZE = 4;
     var MAX_FONT_SIZE = 500;
-    var computeFontSize = function(lines, font, bounds, multiline) {
+    var computeFontSize = function(lines, font2, bounds, multiline) {
       if (multiline === void 0) {
         multiline = false;
       }
@@ -60616,7 +60616,7 @@ var require_layout = __commonJS({
           for (var idx = 0, len = words.length; idx < len; idx++) {
             var isLastWord = idx === len - 1;
             var word = isLastWord ? words[idx] : words[idx] + " ";
-            var widthOfWord = font.widthOfTextAtSize(word, fontSize);
+            var widthOfWord = font2.widthOfTextAtSize(word, fontSize);
             spaceInLineRemaining -= widthOfWord;
             if (spaceInLineRemaining <= 0) {
               linesUsed += 1;
@@ -60626,7 +60626,7 @@ var require_layout = __commonJS({
         }
         if (!multiline && linesUsed > lines.length)
           return fontSize - 1;
-        var height = font.heightAtSize(fontSize);
+        var height = font2.heightAtSize(fontSize);
         var lineHeight = height + height * 0.2;
         var totalHeight = lineHeight * linesUsed;
         if (totalHeight > Math.abs(bounds.height))
@@ -60635,7 +60635,7 @@ var require_layout = __commonJS({
       }
       return fontSize;
     };
-    var computeCombedFontSize = function(line, font, bounds, cellCount) {
+    var computeCombedFontSize = function(line, font2, bounds, cellCount) {
       var cellWidth = bounds.width / cellCount;
       var cellHeight = bounds.height;
       var fontSize = MIN_FONT_SIZE;
@@ -60643,11 +60643,11 @@ var require_layout = __commonJS({
       while (fontSize < MAX_FONT_SIZE) {
         for (var idx = 0, len = chars.length; idx < len; idx++) {
           var c = chars[idx];
-          var tooLong = font.widthOfTextAtSize(c, fontSize) > cellWidth * 0.75;
+          var tooLong = font2.widthOfTextAtSize(c, fontSize) > cellWidth * 0.75;
           if (tooLong)
             return fontSize - 1;
         }
-        var height = font.heightAtSize(fontSize, { descender: false });
+        var height = font2.heightAtSize(fontSize, { descender: false });
         if (height > cellHeight)
           return fontSize - 1;
         fontSize += 1;
@@ -60661,13 +60661,13 @@ var require_layout = __commonJS({
       }
       return void 0;
     };
-    var splitOutLines = function(input, maxWidth, font, fontSize) {
+    var splitOutLines = function(input, maxWidth, font2, fontSize) {
       var _a;
       var lastWhitespaceIdx = input.length;
       while (lastWhitespaceIdx > 0) {
         var line = input.substring(0, lastWhitespaceIdx);
-        var encoded = font.encodeText(line);
-        var width = font.widthOfTextAtSize(line, fontSize);
+        var encoded = font2.encodeText(line);
+        var width = font2.widthOfTextAtSize(line, fontSize);
         if (width < maxWidth) {
           var remainder = input.substring(lastWhitespaceIdx) || void 0;
           return { line, encoded, width, remainder };
@@ -60676,18 +60676,18 @@ var require_layout = __commonJS({
       }
       return {
         line: input,
-        encoded: font.encodeText(input),
-        width: font.widthOfTextAtSize(input, fontSize),
+        encoded: font2.encodeText(input),
+        width: font2.widthOfTextAtSize(input, fontSize),
         remainder: void 0
       };
     };
     exports2.layoutMultilineText = function(text, _a) {
-      var alignment = _a.alignment, fontSize = _a.fontSize, font = _a.font, bounds = _a.bounds;
+      var alignment = _a.alignment, fontSize = _a.fontSize, font2 = _a.font, bounds = _a.bounds;
       var lines = utils_1.lineSplit(utils_1.cleanText(text));
       if (fontSize === void 0 || fontSize === 0) {
-        fontSize = computeFontSize(lines, font, bounds, true);
+        fontSize = computeFontSize(lines, font2, bounds, true);
       }
-      var height = font.heightAtSize(fontSize);
+      var height = font2.heightAtSize(fontSize);
       var lineHeight = height + height * 0.2;
       var textLines = [];
       var minX = bounds.x;
@@ -60698,7 +60698,7 @@ var require_layout = __commonJS({
       for (var idx = 0, len = lines.length; idx < len; idx++) {
         var prevRemainder = lines[idx];
         while (prevRemainder !== void 0) {
-          var _b = splitOutLines(prevRemainder, bounds.width, font, fontSize), line = _b.line, encoded = _b.encoded, width = _b.width, remainder = _b.remainder;
+          var _b = splitOutLines(prevRemainder, bounds.width, font2, fontSize), line = _b.line, encoded = _b.encoded, width = _b.width, remainder = _b.remainder;
           var x = alignment === alignment_1.TextAlignment.Left ? bounds.x : alignment === alignment_1.TextAlignment.Center ? bounds.x + bounds.width / 2 - width / 2 : alignment === alignment_1.TextAlignment.Right ? bounds.x + bounds.width - width : bounds.x;
           y -= lineHeight;
           if (x < minX)
@@ -60726,16 +60726,16 @@ var require_layout = __commonJS({
       };
     };
     exports2.layoutCombedText = function(text, _a) {
-      var fontSize = _a.fontSize, font = _a.font, bounds = _a.bounds, cellCount = _a.cellCount;
+      var fontSize = _a.fontSize, font2 = _a.font, bounds = _a.bounds, cellCount = _a.cellCount;
       var line = utils_1.mergeLines(utils_1.cleanText(text));
       if (line.length > cellCount) {
         throw new errors_1.CombedTextLayoutError(line.length, cellCount);
       }
       if (fontSize === void 0 || fontSize === 0) {
-        fontSize = computeCombedFontSize(line, font, bounds, cellCount);
+        fontSize = computeCombedFontSize(line, font2, bounds, cellCount);
       }
       var cellWidth = bounds.width / cellCount;
-      var height = font.heightAtSize(fontSize, { descender: false });
+      var height = font2.heightAtSize(fontSize, { descender: false });
       var y = bounds.y + (bounds.height / 2 - height / 2);
       var cells = [];
       var minX = bounds.x;
@@ -60746,8 +60746,8 @@ var require_layout = __commonJS({
       var charOffset = 0;
       while (cellOffset < cellCount) {
         var _b = utils_1.charAtIndex(line, charOffset), char = _b[0], charLength = _b[1];
-        var encoded = font.encodeText(char);
-        var width = font.widthOfTextAtSize(char, fontSize);
+        var encoded = font2.encodeText(char);
+        var width = font2.widthOfTextAtSize(char, fontSize);
         var cellCenter = bounds.x + (cellWidth * cellOffset + cellWidth / 2);
         var x = cellCenter - width / 2;
         if (x < minX)
@@ -60774,14 +60774,14 @@ var require_layout = __commonJS({
       };
     };
     exports2.layoutSinglelineText = function(text, _a) {
-      var alignment = _a.alignment, fontSize = _a.fontSize, font = _a.font, bounds = _a.bounds;
+      var alignment = _a.alignment, fontSize = _a.fontSize, font2 = _a.font, bounds = _a.bounds;
       var line = utils_1.mergeLines(utils_1.cleanText(text));
       if (fontSize === void 0 || fontSize === 0) {
-        fontSize = computeFontSize([line], font, bounds);
+        fontSize = computeFontSize([line], font2, bounds);
       }
-      var encoded = font.encodeText(line);
-      var width = font.widthOfTextAtSize(line, fontSize);
-      var height = font.heightAtSize(fontSize, { descender: false });
+      var encoded = font2.encodeText(line);
+      var width = font2.widthOfTextAtSize(line, fontSize);
+      var height = font2.heightAtSize(fontSize, { descender: false });
       var x = alignment === alignment_1.TextAlignment.Left ? bounds.x : alignment === alignment_1.TextAlignment.Center ? bounds.x + bounds.width / 2 - width / 2 : alignment === alignment_1.TextAlignment.Right ? bounds.x + bounds.width - width : bounds.x;
       var y = bounds.y + (bounds.height / 2 - height / 2);
       return {
@@ -60837,14 +60837,14 @@ var require_appearances = __commonJS({
       }
       return void 0;
     };
-    var updateDefaultAppearance = function(field, color, font, fontSize) {
+    var updateDefaultAppearance = function(field, color, font2, fontSize) {
       var _a;
       if (fontSize === void 0) {
         fontSize = 0;
       }
       var da = [
         colors_1.setFillingColor(color).toString(),
-        operators_1.setFontAndSize((_a = font === null || font === void 0 ? void 0 : font.name) !== null && _a !== void 0 ? _a : "dummy__noop", fontSize).toString()
+        operators_1.setFontAndSize((_a = font2 === null || font2 === void 0 ? void 0 : font2.name) !== null && _a !== void 0 ? _a : "dummy__noop", fontSize).toString()
       ].join("\n");
       field.setDefaultAppearance(da);
     };
@@ -60931,7 +60931,7 @@ var require_appearances = __commonJS({
         }
       };
     };
-    exports2.defaultButtonAppearanceProvider = function(button, widget, font) {
+    exports2.defaultButtonAppearanceProvider = function(button, widget, font2) {
       var _a, _b, _c, _d, _e;
       var widgetColor = getDefaultColor(widget);
       var fieldColor = getDefaultColor(button.acroField);
@@ -60960,21 +60960,21 @@ var require_appearances = __commonJS({
       var normalLayout = layout_1.layoutSinglelineText(normalText, {
         alignment: alignment_1.TextAlignment.Center,
         fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
-        font,
+        font: font2,
         bounds
       });
       var downLayout = layout_1.layoutSinglelineText(downText, {
         alignment: alignment_1.TextAlignment.Center,
         fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
-        font,
+        font: font2,
         bounds
       });
       var fontSize = Math.min(normalLayout.fontSize, downLayout.fontSize);
       var textColor = (_e = widgetColor !== null && widgetColor !== void 0 ? widgetColor : fieldColor) !== null && _e !== void 0 ? _e : black;
       if (widgetColor || widgetFontSize !== void 0) {
-        updateDefaultAppearance(widget, textColor, font, fontSize);
+        updateDefaultAppearance(widget, textColor, font2, fontSize);
       } else {
-        updateDefaultAppearance(button.acroField, textColor, font, fontSize);
+        updateDefaultAppearance(button.acroField, textColor, font2, fontSize);
       }
       var options = {
         x: 0 + borderWidth / 2,
@@ -60984,7 +60984,7 @@ var require_appearances = __commonJS({
         borderWidth,
         borderColor,
         textColor,
-        font: font.name,
+        font: font2.name,
         fontSize
       };
       return {
@@ -60992,7 +60992,7 @@ var require_appearances = __commonJS({
         down: tslib_1.__spreadArrays(rotate, operations_1.drawButton(tslib_1.__assign(tslib_1.__assign({}, options), { color: downBackgroundColor, textLines: [downLayout.line] })))
       };
     };
-    exports2.defaultTextFieldAppearanceProvider = function(textField, widget, font) {
+    exports2.defaultTextFieldAppearanceProvider = function(textField, widget, font2) {
       var _a, _b, _c, _d;
       var widgetColor = getDefaultColor(widget);
       var fieldColor = getDefaultColor(textField.acroField);
@@ -61022,7 +61022,7 @@ var require_appearances = __commonJS({
         var layout2 = layout_1.layoutMultilineText(text, {
           alignment: textField.getAlignment(),
           fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
-          font,
+          font: font2,
           bounds
         });
         textLines = layout2.lines;
@@ -61030,7 +61030,7 @@ var require_appearances = __commonJS({
       } else if (textField.isCombed()) {
         var layout2 = layout_1.layoutCombedText(text, {
           fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
-          font,
+          font: font2,
           bounds,
           cellCount: (_c = textField.getMaxLength()) !== null && _c !== void 0 ? _c : 0
         });
@@ -61040,7 +61040,7 @@ var require_appearances = __commonJS({
         var layout2 = layout_1.layoutSinglelineText(text, {
           alignment: textField.getAlignment(),
           fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
-          font,
+          font: font2,
           bounds
         });
         textLines = [layout2.line];
@@ -61048,9 +61048,9 @@ var require_appearances = __commonJS({
       }
       var textColor = (_d = widgetColor !== null && widgetColor !== void 0 ? widgetColor : fieldColor) !== null && _d !== void 0 ? _d : black;
       if (widgetColor || widgetFontSize !== void 0) {
-        updateDefaultAppearance(widget, textColor, font, fontSize);
+        updateDefaultAppearance(widget, textColor, font2, fontSize);
       } else {
-        updateDefaultAppearance(textField.acroField, textColor, font, fontSize);
+        updateDefaultAppearance(textField.acroField, textColor, font2, fontSize);
       }
       var options = {
         x: 0 + borderWidth / 2,
@@ -61060,7 +61060,7 @@ var require_appearances = __commonJS({
         borderWidth: borderWidth !== null && borderWidth !== void 0 ? borderWidth : 0,
         borderColor,
         textColor,
-        font: font.name,
+        font: font2.name,
         fontSize,
         color: normalBackgroundColor,
         textLines,
@@ -61068,7 +61068,7 @@ var require_appearances = __commonJS({
       };
       return tslib_1.__spreadArrays(rotate, operations_1.drawTextField(options));
     };
-    exports2.defaultDropdownAppearanceProvider = function(dropdown, widget, font) {
+    exports2.defaultDropdownAppearanceProvider = function(dropdown, widget, font2) {
       var _a, _b, _c;
       var widgetColor = getDefaultColor(widget);
       var fieldColor = getDefaultColor(dropdown.acroField);
@@ -61095,14 +61095,14 @@ var require_appearances = __commonJS({
       var _e = layout_1.layoutSinglelineText(text, {
         alignment: alignment_1.TextAlignment.Left,
         fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
-        font,
+        font: font2,
         bounds
       }), line = _e.line, fontSize = _e.fontSize;
       var textColor = (_c = widgetColor !== null && widgetColor !== void 0 ? widgetColor : fieldColor) !== null && _c !== void 0 ? _c : black;
       if (widgetColor || widgetFontSize !== void 0) {
-        updateDefaultAppearance(widget, textColor, font, fontSize);
+        updateDefaultAppearance(widget, textColor, font2, fontSize);
       } else {
-        updateDefaultAppearance(dropdown.acroField, textColor, font, fontSize);
+        updateDefaultAppearance(dropdown.acroField, textColor, font2, fontSize);
       }
       var options = {
         x: 0 + borderWidth / 2,
@@ -61112,7 +61112,7 @@ var require_appearances = __commonJS({
         borderWidth: borderWidth !== null && borderWidth !== void 0 ? borderWidth : 0,
         borderColor,
         textColor,
-        font: font.name,
+        font: font2.name,
         fontSize,
         color: normalBackgroundColor,
         textLines: [line],
@@ -61120,7 +61120,7 @@ var require_appearances = __commonJS({
       };
       return tslib_1.__spreadArrays(rotate, operations_1.drawTextField(options));
     };
-    exports2.defaultOptionListAppearanceProvider = function(optionList, widget, font) {
+    exports2.defaultOptionListAppearanceProvider = function(optionList, widget, font2) {
       var _a, _b;
       var widgetColor = getDefaultColor(widget);
       var fieldColor = getDefaultColor(optionList.acroField);
@@ -61156,7 +61156,7 @@ var require_appearances = __commonJS({
       var _d = layout_1.layoutMultilineText(text, {
         alignment: alignment_1.TextAlignment.Left,
         fontSize: widgetFontSize !== null && widgetFontSize !== void 0 ? widgetFontSize : fieldFontSize,
-        font,
+        font: font2,
         bounds
       }), lines = _d.lines, fontSize = _d.fontSize, lineHeight = _d.lineHeight;
       var selectedLines = [];
@@ -61168,9 +61168,9 @@ var require_appearances = __commonJS({
       var blue = colors_1.rgb(153 / 255, 193 / 255, 218 / 255);
       var textColor = (_b = widgetColor !== null && widgetColor !== void 0 ? widgetColor : fieldColor) !== null && _b !== void 0 ? _b : black;
       if (widgetColor || widgetFontSize !== void 0) {
-        updateDefaultAppearance(widget, textColor, font, fontSize);
+        updateDefaultAppearance(widget, textColor, font2, fontSize);
       } else {
-        updateDefaultAppearance(optionList.acroField, textColor, font, fontSize);
+        updateDefaultAppearance(optionList.acroField, textColor, font2, fontSize);
       }
       return tslib_1.__spreadArrays(rotate, operations_1.drawOptionList({
         x: 0 + borderWidth / 2,
@@ -61180,7 +61180,7 @@ var require_appearances = __commonJS({
         borderWidth: borderWidth !== null && borderWidth !== void 0 ? borderWidth : 0,
         borderColor,
         textColor,
-        font: font.name,
+        font: font2.name,
         fontSize,
         color: normalBackgroundColor,
         textLines: lines,
@@ -61569,12 +61569,12 @@ var require_PDFField = __commonJS({
           }
           return widget;
         };
-        PDFField2.prototype.updateWidgetAppearanceWithFont = function(widget, font, _a) {
+        PDFField2.prototype.updateWidgetAppearanceWithFont = function(widget, font2, _a) {
           var normal = _a.normal, rollover = _a.rollover, down = _a.down;
           this.updateWidgetAppearances(widget, {
-            normal: this.createAppearanceStream(widget, normal, font),
-            rollover: rollover && this.createAppearanceStream(widget, rollover, font),
-            down: down && this.createAppearanceStream(widget, down, font)
+            normal: this.createAppearanceStream(widget, normal, font2),
+            rollover: rollover && this.createAppearanceStream(widget, rollover, font2),
+            down: down && this.createAppearanceStream(widget, down, font2)
           });
         };
         PDFField2.prototype.updateOnOffWidgetAppearance = function(widget, onValue, _a) {
@@ -61599,11 +61599,11 @@ var require_PDFField = __commonJS({
             widget.removeDownAppearance();
           }
         };
-        PDFField2.prototype.createAppearanceStream = function(widget, appearance, font) {
+        PDFField2.prototype.createAppearanceStream = function(widget, appearance, font2) {
           var _a;
           var context = this.acroField.dict.context;
           var _b = widget.getRectangle(), width = _b.width, height = _b.height;
-          var Resources = font && { Font: (_a = {}, _a[font.name] = font.ref, _a) };
+          var Resources = font2 && { Font: (_a = {}, _a[font2.name] = font2.ref, _a) };
           var stream = context.formXObject(appearance, {
             Resources,
             BBox: context.obj([0, 0, width, height]),
@@ -61956,8 +61956,8 @@ var require_PDFDropdown = __commonJS({
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
-          var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
-          this.updateWidgetAppearance(widget, font);
+          var font2 = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
+          this.updateWidgetAppearance(widget, font2);
           page.node.addAnnot(widgetRef);
         };
         PDFDropdown2.prototype.needsAppearancesUpdate = function() {
@@ -61973,24 +61973,24 @@ var require_PDFDropdown = __commonJS({
           }
           return false;
         };
-        PDFDropdown2.prototype.defaultUpdateAppearances = function(font) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
-          this.updateAppearances(font);
+        PDFDropdown2.prototype.defaultUpdateAppearances = function(font2) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
+          this.updateAppearances(font2);
         };
-        PDFDropdown2.prototype.updateAppearances = function(font, provider) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
+        PDFDropdown2.prototype.updateAppearances = function(font2, provider) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
           utils_1.assertOrUndefined(provider, "provider", [Function]);
           var widgets = this.acroField.getWidgets();
           for (var idx = 0, len = widgets.length; idx < len; idx++) {
             var widget = widgets[idx];
-            this.updateWidgetAppearance(widget, font, provider);
+            this.updateWidgetAppearance(widget, font2, provider);
           }
           this.markAsClean();
         };
-        PDFDropdown2.prototype.updateWidgetAppearance = function(widget, font, provider) {
+        PDFDropdown2.prototype.updateWidgetAppearance = function(widget, font2, provider) {
           var apProvider = provider !== null && provider !== void 0 ? provider : appearances_1.defaultDropdownAppearanceProvider;
-          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font));
-          this.updateWidgetAppearanceWithFont(widget, font, appearances);
+          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font2));
+          this.updateWidgetAppearanceWithFont(widget, font2, appearances);
         };
         PDFDropdown2.of = function(acroComboBox, ref, doc) {
           return new PDFDropdown2(acroComboBox, ref, doc);
@@ -62152,8 +62152,8 @@ var require_PDFOptionList = __commonJS({
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
-          var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
-          this.updateWidgetAppearance(widget, font);
+          var font2 = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
+          this.updateWidgetAppearance(widget, font2);
           page.node.addAnnot(widgetRef);
         };
         PDFOptionList2.prototype.needsAppearancesUpdate = function() {
@@ -62169,24 +62169,24 @@ var require_PDFOptionList = __commonJS({
           }
           return false;
         };
-        PDFOptionList2.prototype.defaultUpdateAppearances = function(font) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
-          this.updateAppearances(font);
+        PDFOptionList2.prototype.defaultUpdateAppearances = function(font2) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
+          this.updateAppearances(font2);
         };
-        PDFOptionList2.prototype.updateAppearances = function(font, provider) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
+        PDFOptionList2.prototype.updateAppearances = function(font2, provider) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
           utils_1.assertOrUndefined(provider, "provider", [Function]);
           var widgets = this.acroField.getWidgets();
           for (var idx = 0, len = widgets.length; idx < len; idx++) {
             var widget = widgets[idx];
-            this.updateWidgetAppearance(widget, font, provider);
+            this.updateWidgetAppearance(widget, font2, provider);
           }
           this.markAsClean();
         };
-        PDFOptionList2.prototype.updateWidgetAppearance = function(widget, font, provider) {
+        PDFOptionList2.prototype.updateWidgetAppearance = function(widget, font2, provider) {
           var apProvider = provider !== null && provider !== void 0 ? provider : appearances_1.defaultOptionListAppearanceProvider;
-          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font));
-          this.updateWidgetAppearanceWithFont(widget, font, appearances);
+          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font2));
+          this.updateWidgetAppearanceWithFont(widget, font2, appearances);
         };
         PDFOptionList2.of = function(acroListBox, ref, doc) {
           return new PDFOptionList2(acroListBox, ref, doc);
@@ -62593,8 +62593,8 @@ var require_PDFTextField = __commonJS({
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
-          var font = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
-          this.updateWidgetAppearance(widget, font);
+          var font2 = (_g = options.font) !== null && _g !== void 0 ? _g : this.doc.getForm().getDefaultFont();
+          this.updateWidgetAppearance(widget, font2);
           page.node.addAnnot(widgetRef);
         };
         PDFTextField2.prototype.needsAppearancesUpdate = function() {
@@ -62610,24 +62610,24 @@ var require_PDFTextField = __commonJS({
           }
           return false;
         };
-        PDFTextField2.prototype.defaultUpdateAppearances = function(font) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
-          this.updateAppearances(font);
+        PDFTextField2.prototype.defaultUpdateAppearances = function(font2) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
+          this.updateAppearances(font2);
         };
-        PDFTextField2.prototype.updateAppearances = function(font, provider) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
+        PDFTextField2.prototype.updateAppearances = function(font2, provider) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
           utils_1.assertOrUndefined(provider, "provider", [Function]);
           var widgets = this.acroField.getWidgets();
           for (var idx = 0, len = widgets.length; idx < len; idx++) {
             var widget = widgets[idx];
-            this.updateWidgetAppearance(widget, font, provider);
+            this.updateWidgetAppearance(widget, font2, provider);
           }
           this.markAsClean();
         };
-        PDFTextField2.prototype.updateWidgetAppearance = function(widget, font, provider) {
+        PDFTextField2.prototype.updateWidgetAppearance = function(widget, font2, provider) {
           var apProvider = provider !== null && provider !== void 0 ? provider : appearances_1.defaultTextFieldAppearanceProvider;
-          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font));
-          this.updateWidgetAppearanceWithFont(widget, font, appearances);
+          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font2));
+          this.updateWidgetAppearanceWithFont(widget, font2, appearances);
         };
         PDFTextField2.of = function(acroText, ref, doc) {
           return new PDFTextField2(acroText, ref, doc);
@@ -62891,14 +62891,14 @@ var require_PDFForm = __commonJS({
           }
           this.doc.context.delete(field.ref);
         };
-        PDFForm2.prototype.updateFieldAppearances = function(font) {
-          utils_1.assertOrUndefined(font, "font", [[PDFFont_1.default, "PDFFont"]]);
-          font = font !== null && font !== void 0 ? font : this.getDefaultFont();
+        PDFForm2.prototype.updateFieldAppearances = function(font2) {
+          utils_1.assertOrUndefined(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
+          font2 = font2 !== null && font2 !== void 0 ? font2 : this.getDefaultFont();
           var fields = this.getFields();
           for (var idx = 0, len = fields.length; idx < len; idx++) {
             var field = fields[idx];
             if (field.needsAppearancesUpdate()) {
-              field.defaultUpdateAppearances(font);
+              field.defaultUpdateAppearances(font2);
             }
           }
         };
@@ -63662,7 +63662,7 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument3.prototype.embedFont = function(font, options) {
+        PDFDocument3.prototype.embedFont = function(font2, options) {
           if (options === void 0) {
             options = {};
           }
@@ -63672,14 +63672,14 @@ var require_PDFDocument = __commonJS({
               switch (_c.label) {
                 case 0:
                   _a = options.subset, subset = _a === void 0 ? false : _a, customName = options.customName, features = options.features;
-                  utils_1.assertIs(font, "font", ["string", Uint8Array, ArrayBuffer]);
+                  utils_1.assertIs(font2, "font", ["string", Uint8Array, ArrayBuffer]);
                   utils_1.assertIs(subset, "subset", ["boolean"]);
-                  if (!utils_1.isStandardFont(font)) return [3, 1];
-                  embedder = core_1.StandardFontEmbedder.for(font, customName);
+                  if (!utils_1.isStandardFont(font2)) return [3, 1];
+                  embedder = core_1.StandardFontEmbedder.for(font2, customName);
                   return [3, 7];
                 case 1:
-                  if (!utils_1.canBeConvertedToUint8Array(font)) return [3, 6];
-                  bytes = utils_1.toUint8Array(font);
+                  if (!utils_1.canBeConvertedToUint8Array(font2)) return [3, 6];
+                  bytes = utils_1.toUint8Array(font2);
                   fontkit = this.assertFontkit();
                   if (!subset) return [3, 3];
                   return [4, core_1.CustomFontSubsetEmbedder.for(fontkit, bytes, customName, features)];
@@ -63705,12 +63705,12 @@ var require_PDFDocument = __commonJS({
             });
           });
         };
-        PDFDocument3.prototype.embedStandardFont = function(font, customName) {
-          utils_1.assertIs(font, "font", ["string"]);
-          if (!utils_1.isStandardFont(font)) {
+        PDFDocument3.prototype.embedStandardFont = function(font2, customName) {
+          utils_1.assertIs(font2, "font", ["string"]);
+          if (!utils_1.isStandardFont(font2)) {
             throw new TypeError("`font` must be one of type `StandardFonts`");
           }
-          var embedder = core_1.StandardFontEmbedder.for(font, customName);
+          var embedder = core_1.StandardFontEmbedder.for(font2, customName);
           var ref = this.context.nextRef();
           var pdfFont = PDFFont_1.default.of(ref, this, embedder);
           this.fonts.push(pdfFont);
@@ -64223,9 +64223,9 @@ var require_PDFPage = __commonJS({
           this.x = 0;
           this.y = 0;
         };
-        PDFPage2.prototype.setFont = function(font) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
-          this.font = font;
+        PDFPage2.prototype.setFont = function(font2) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
+          this.font = font2;
           this.fontKey = this.node.newFontDictionary(this.font.name, this.font.ref);
         };
         PDFPage2.prototype.setFontSize = function(fontSize) {
@@ -64608,11 +64608,11 @@ var require_PDFPage = __commonJS({
           utils_1.assertOrUndefined(size, "size", ["number"]);
           this.drawEllipse(tslib_1.__assign(tslib_1.__assign({}, options), { xScale: size, yScale: size }));
         };
-        PDFPage2.prototype.setOrEmbedFont = function(font) {
+        PDFPage2.prototype.setOrEmbedFont = function(font2) {
           var oldFont = this.font;
           var oldFontKey = this.fontKey;
-          if (font)
-            this.setFont(font);
+          if (font2)
+            this.setFont(font2);
           else
             this.getFont();
           var newFont = this.font;
@@ -64621,8 +64621,8 @@ var require_PDFPage = __commonJS({
         };
         PDFPage2.prototype.getFont = function() {
           if (!this.font || !this.fontKey) {
-            var font = this.doc.embedStandardFont(StandardFonts_1.StandardFonts.Helvetica);
-            this.setFont(font);
+            var font2 = this.doc.embedStandardFont(StandardFonts_1.StandardFonts.Helvetica);
+            this.setFont(font2);
           }
           return [this.font, this.fontKey];
         };
@@ -64667,9 +64667,9 @@ var require_PDFPage = __commonJS({
         PDFPage2.prototype.scaleAnnot = function(annot, x, y) {
           var selectors = ["RD", "CL", "Vertices", "QuadPoints", "L", "Rect"];
           for (var idx = 0, len = selectors.length; idx < len; idx++) {
-            var list = annot.lookup(core_1.PDFName.of(selectors[idx]));
-            if (list instanceof core_1.PDFArray)
-              list.scalePDFNumbers(x, y);
+            var list2 = annot.lookup(core_1.PDFName.of(selectors[idx]));
+            if (list2 instanceof core_1.PDFArray)
+              list2.scalePDFNumbers(x, y);
           }
           var inkLists = annot.lookup(core_1.PDFName.of("InkList"));
           if (inkLists instanceof core_1.PDFArray) {
@@ -64762,8 +64762,8 @@ var require_PDFButton = __commonJS({
           });
           var widgetRef = this.doc.context.register(widget.dict);
           this.acroField.addWidget(widgetRef);
-          var font = (_l = options === null || options === void 0 ? void 0 : options.font) !== null && _l !== void 0 ? _l : this.doc.getForm().getDefaultFont();
-          this.updateWidgetAppearance(widget, font);
+          var font2 = (_l = options === null || options === void 0 ? void 0 : options.font) !== null && _l !== void 0 ? _l : this.doc.getForm().getDefaultFont();
+          this.updateWidgetAppearance(widget, font2);
           page.node.addAnnot(widgetRef);
         };
         PDFButton2.prototype.needsAppearancesUpdate = function() {
@@ -64779,23 +64779,23 @@ var require_PDFButton = __commonJS({
           }
           return false;
         };
-        PDFButton2.prototype.defaultUpdateAppearances = function(font) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
-          this.updateAppearances(font);
+        PDFButton2.prototype.defaultUpdateAppearances = function(font2) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
+          this.updateAppearances(font2);
         };
-        PDFButton2.prototype.updateAppearances = function(font, provider) {
-          utils_1.assertIs(font, "font", [[PDFFont_1.default, "PDFFont"]]);
+        PDFButton2.prototype.updateAppearances = function(font2, provider) {
+          utils_1.assertIs(font2, "font", [[PDFFont_1.default, "PDFFont"]]);
           utils_1.assertOrUndefined(provider, "provider", [Function]);
           var widgets = this.acroField.getWidgets();
           for (var idx = 0, len = widgets.length; idx < len; idx++) {
             var widget = widgets[idx];
-            this.updateWidgetAppearance(widget, font, provider);
+            this.updateWidgetAppearance(widget, font2, provider);
           }
         };
-        PDFButton2.prototype.updateWidgetAppearance = function(widget, font, provider) {
+        PDFButton2.prototype.updateWidgetAppearance = function(widget, font2, provider) {
           var apProvider = provider !== null && provider !== void 0 ? provider : appearances_1.defaultButtonAppearanceProvider;
-          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font));
-          this.updateWidgetAppearanceWithFont(widget, font, appearances);
+          var appearances = appearances_1.normalizeAppearance(apProvider(this, widget, font2));
+          this.updateWidgetAppearanceWithFont(widget, font2, appearances);
         };
         PDFButton2.of = function(acroPushButton, ref, doc) {
           return new PDFButton2(acroPushButton, ref, doc);
@@ -65281,7 +65281,7 @@ var ENGLISH = {
   "\u5B66\u672F\u7D22\u5F15\u5DF2\u66F4\u65B0\uFF1B\u624B\u5199\u5185\u5BB9\u4FDD\u7559\u3002": "Academic index updated; handwritten content preserved.",
   "\u66F4\u65B0\u5F53\u524D\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0": "Update current academic index note",
   "\u5206\u4EAB\u914D\u8272\u4E0E\u73AF\u5883\u65B9\u6848": "Share palettes and environments",
-  "\u65B9\u6848\u4EC5\u5305\u542B\u914D\u8272\u3001\u56FE\u6807\u3001\u73AF\u5883\u540D\u79F0\u548C\u5F15\u7528\u683C\u5F0F\u3002\u5BFC\u51FA\u4E0D\u5305\u542B\u7B14\u8BB0\u3001\u76EE\u5F55\u8DEF\u5F84\u3001\u8BCA\u65AD\u6216\u5BFC\u51FA\u8BBE\u7F6E\u3002": "Profiles include palettes, motifs, environment names and reference formats. Notes, folder paths, diagnostics and export settings are excluded.",
+  "\u65B9\u6848\u5305\u542B\u5916\u89C2\u3001\u73AF\u5883\u3001\u5F15\u7528\u53CA\u81EA\u5B9A\u4E49\u6392\u7248\u3002\u4E0D\u4F1A\u5206\u4EAB\u7B14\u8BB0\u3001\u8DEF\u5F84\u3001\u7B26\u53F7\u8868\u6216\u5BFC\u51FA\u8BBE\u7F6E\u3002": "Profiles include appearance, environments, references and custom typography. Notes, paths, symbols and export preferences are excluded.",
   "\u65B9\u6848 JSON": "Profile JSON",
   "\u5BFC\u5165\u65B9\u6848": "Import profile",
   "\u5BFC\u51FA\u65B9\u6848": "Export profile",
@@ -65291,7 +65291,7 @@ var ENGLISH = {
   "\u540C\u540D\u9879\u76EE\u5904\u7406": "Conflicts",
   "\u4FDD\u7559\u672C\u5730\u9879\u76EE": "Keep local entries",
   "\u4F7F\u7528\u5BFC\u5165\u9879\u76EE": "Use imported entries",
-  "\u540C\u65F6\u91C7\u7528\u65B9\u6848\u7684\u9ED8\u8BA4\u914D\u8272\u548C\u5F15\u7528\u9009\u9879": "Also apply the profile's palette selections and reference defaults",
+  "\u540C\u65F6\u91C7\u7528\u65B9\u6848\u7684\u914D\u8272\u3001\u5F15\u7528\u4E0E\u6392\u7248\u9009\u9879": "Also apply the profile's palette, reference and typography preferences",
   "\u5173\u95ED\u65F6\u53EA\u5408\u5E76\u73AF\u5883\u548C\u914D\u8272\u5B9A\u4E49\uFF0C\u4FDD\u7559\u5F53\u524D\u9009\u4E2D\u7684\u6D45\u8272\u4E0E\u6DF1\u8272\u65B9\u6848\u3002": "When off, merge definitions and keep your current light and dark palette selections.",
   "\u9884\u89C8\u5BFC\u5165": "Preview import",
   "\u65B9\u6848\u542B {0} \u4E2A\u9879\u76EE\uFF0C\u5176\u4E2D {1} \u4E2A\u4E0E\u672C\u5730\u540C\u540D\u3002": "The profile has {0} entries; {1} conflict with local entries.",
@@ -65682,6 +65682,29 @@ var ENGLISH = {
   "\u6570\u5B66\u7B14\u8BB0 \xB7 \u5408\u8BA2\u672C": "Mathematical notes \xB7 Collected chapters",
   "\u6570\u5B66\u7B14\u8BB0": "Mathematical notes",
   "\u6807\u8BB0\u4EA4\u6362": "Mark commutativity",
+  "\u6B63\u6587\u4E0E\u6570\u5B66\u6392\u7248": "Text and math typography",
+  "\u9884\u89C8\u4E0E\u8C03\u6574": "Preview and adjust",
+  "\u8BBE\u7F6E\u4E2D\u82F1\u6587\u5B57\u4F53\u3001\u884C\u9AD8\u3001\u884C\u5185\u516C\u5F0F\u6BD4\u4F8B\u548C\u6DF7\u6392\u95F4\u8DDD\u3002": "Choose Latin and CJK fonts, leading, inline math scale and spacing.",
+  "\u5B9A\u7406\u4E0E\u8BC1\u660E\u5BFC\u822A": "Theorem and proof navigation",
+  "\u5728\u9605\u8BFB\u89C6\u56FE\u663E\u793A\u5173\u8054\u8BC1\u660E\u3001\u4F9D\u8D56\u56FE\u548C\u5F15\u7528\u6B21\u6570\u3002": "Show proofs, dependencies and citation counts in Reading view.",
+  "PDF \u8F93\u51FA\u6587\u4EF6": "PDF output files",
+  "\u4EC5 PDF": "PDF only",
+  "PDF \u4E0E\u6253\u5370\u62A5\u544A": "PDF and print report",
+  "\u5168\u90E8\u56DB\u4E2A\u6587\u4EF6": "All four files",
+  "\u5168\u90E8\u5305\u62EC PDF\u3001HTML \u5FEB\u7167\u3001\u5FEB\u7167\u62A5\u544A\u4E0E\u6253\u5370\u62A5\u544A\u3002": "All files includes the PDF, HTML snapshot, snapshot report and print report.",
+  "\u9875\u7709": "Header",
+  "\u65E0\u9875\u7709": "No header",
+  "\u6587\u6863\u6807\u9898": "Document title",
+  "\u5F53\u524D\u7AE0\u8282": "Current chapter",
+  "\u9875\u811A": "Footer",
+  "\u65E0\u9875\u811A": "No footer",
+  "\u4EC5\u9875\u7801": "Page number",
+  "\u9875\u7801\u4E0E\u603B\u9875\u6570": "Page number and total",
+  "\u751F\u6210\u63D2\u56FE\u3001\u8868\u683C\u548C\u7B97\u6CD5\u76EE\u5F55": "Include lists of figures, tables and algorithms",
+  "\u53CC\u9762\u6253\u5370\u955C\u50CF\u9875\u8FB9\u8DDD": "Mirror margins for duplex printing",
+  "\u5185\u4FA7 22 mm\uFF0C\u5916\u4FA7 14 mm\u3002": "22 mm inside, 14 mm outside.",
+  "\u4FDD\u5B58 PDF \u524D\u9884\u68C0": "Review before saving PDF",
+  "\u68C0\u67E5\u8FC7\u5BBD\u5185\u5BB9\u3001\u8F83\u5927\u9875\u5C3E\u7559\u767D\u3001\u8DE8\u9875\u98CE\u9669\u4E0E\u94FE\u63A5\u3002": "Check overflow, large gaps, page breaks and links.",
   "\u5220\u9664\u5F53\u524D\u4EA4\u6362\u7B26": "Delete selected commutativity marker",
   "\u8BF7\u5148\u542F\u7528\u8282\u70B9\u5E76\u8FDE\u63A5\u4E09\u6761\u7BAD\u5934\u3002": "Enable the nodes and connect the three arrows first.",
   "\u9700\u8981\u975E\u5171\u7EBF\u7684\u4E09\u4E2A\u8282\u70B9\uFF0C\u4EE5\u53CA\u8D77\u70B9\u2192\u4E2D\u95F4\u70B9\u3001\u4E2D\u95F4\u70B9\u2192\u7EC8\u70B9\u548C\u8D77\u70B9\u2192\u7EC8\u70B9\u4E09\u6761\u7BAD\u5934\u3002": "Select three non-collinear nodes with arrows from \u2192 via, via \u2192 to, and from \u2192 to.",
@@ -65740,8 +65763,8 @@ function parseDiagram(source) {
   return data;
 }
 function isCommutingTriangle(data, from, via, to) {
-  const a = data.nodes.find((n) => n.id === from), b = data.nodes.find((n) => n.id === via), c = data.nodes.find((n) => n.id === to);
-  return !!(a && b && c && (b.col - a.col) * (c.row - a.row) !== (b.row - a.row) * (c.col - a.col) && [[from, via], [via, to], [from, to]].every(([start, end]) => data.arrows.some((e) => e.from === start && e.to === end)));
+  const a = data.nodes.find((n) => n.id === from), b3 = data.nodes.find((n) => n.id === via), c = data.nodes.find((n) => n.id === to);
+  return !!(a && b3 && c && (b3.col - a.col) * (c.row - a.row) !== (b3.row - a.row) * (c.col - a.col) && [[from, via], [via, to], [from, to]].every(([start, end]) => data.arrows.some((e) => e.from === start && e.to === end)));
 }
 function pruneCommutations(data) {
   if (data.commutations) data.commutations = data.commutations.filter((c) => isCommutingTriangle(data, c.from, c.via, c.to));
@@ -66044,7 +66067,7 @@ function parse(path, source, cache = {}, opts = {}) {
     };
     const latex = latexCommands(tex);
     if (latex.labels.length)
-      labelBindings.push({ rec, names: latex.labels.map((label3) => label3.name) });
+      labelBindings.push({ rec, names: latex.labels.map((label4) => label4.name) });
     const env = rowEnvironment(tex);
     if (env && ROW_ENVIRONMENTS.has(env.name)) {
       const rows = rowGroups(env.body, latex.labels, env.bodyStart);
@@ -66181,16 +66204,16 @@ function parse(path, source, cache = {}, opts = {}) {
     if (standalone2) {
       const candidates = records.filter((r) => r.endLine < ln && r.depth <= q.depth && lines.slice(r.endLine + 1, ln).every((x) => !quote(x).body.trim()));
       candidates.push(...callouts.filter((r) => r.depth === q.depth + 1 && r.endLine < ln && lines.slice(r.endLine + 1, ln).every((x) => !quote(x).body.trim())));
-      candidates.sort((a, b) => b.endLine - a.endLine || a.depth - b.depth || (a.kind === "theorem" ? -1 : 1));
+      candidates.sort((a, b3) => b3.endLine - a.endLine || a.depth - b3.depth || (a.kind === "theorem" ? -1 : 1));
       rec = candidates[0];
       if (!rec)
-        rec = callouts.filter((r) => r.line < ln && r.endLine >= ln && r.depth === q.depth).sort((a, b) => b.line - a.line)[0];
+        rec = callouts.filter((r) => r.line < ln && r.endLine >= ln && r.depth === q.depth).sort((a, b3) => b3.line - a.line)[0];
       if (!rec)
-        rec = callouts.filter((r) => r.line < ln && r.endLine >= ln).sort((a, b) => b.depth - a.depth || b.line - a.line)[0];
+        rec = callouts.filter((r) => r.line < ln && r.endLine >= ln).sort((a, b3) => b3.depth - a.depth || b3.line - a.line)[0];
     } else {
       const lineDepth = q.depth;
       const containing = callouts.filter((r) => r.line < ln && r.endLine >= ln);
-      rec = callouts.find((r) => r.line === ln) ?? containing.filter((r) => r.depth === lineDepth).sort((a, b) => b.line - a.line)[0] ?? containing.sort((a, b) => b.depth - a.depth || b.line - a.line)[0] ?? records.filter((r) => r.endLine === ln).sort((a, b) => b.depth - a.depth || (a.kind === "theorem" ? -1 : 1))[0];
+      rec = callouts.find((r) => r.line === ln) ?? containing.filter((r) => r.depth === lineDepth).sort((a, b3) => b3.line - a.line)[0] ?? containing.sort((a, b3) => b3.depth - a.depth || b3.line - a.line)[0] ?? records.filter((r) => r.endLine === ln).sort((a, b3) => b3.depth - a.depth || (a.kind === "theorem" ? -1 : 1))[0];
     }
     const eq = equations.find((r) => r.endLine === ln && m.index >= r.to);
     if (eq)
@@ -66232,13 +66255,13 @@ function parse(path, source, cache = {}, opts = {}) {
       seen.add(name);
     }
   }
-  for (const [id2, b] of Object.entries(cache.blocks || {})) {
-    const p = b.position;
-    if (!p || blocks.has(id2) || b.anSynthetic)
+  for (const [id2, b3] of Object.entries(cache.blocks || {})) {
+    const p = b3.position;
+    if (!p || blocks.has(id2) || b3.anSynthetic)
       continue;
     const lo = p.start.line, hi = p.end.line;
     const exact = records.filter((r) => r.line === lo && r.endLine <= hi);
-    const rec = exact.sort((a, b2) => b2.to - a.to)[0];
+    const rec = exact.sort((a, b4) => b4.to - a.to)[0];
     if (rec && !(blocks.has(id2) && blocks.get(id2) === null)) {
       bind(rec, id2);
     }
@@ -66256,9 +66279,9 @@ function parse(path, source, cache = {}, opts = {}) {
     if (target)
       refs.push({ ...target, raw, alias: m[1], embed: false, from: m.index, to: m.index + m[0].length, line: lineOf(starts, m.index), syntax: "markdown" });
   }
-  refs.sort((a, b) => a.from - b.from);
-  records.sort((a, b) => a.from - b.from);
-  media.sort((a, b) => a.from - b.from);
+  refs.sort((a, b3) => a.from - b3.from);
+  records.sort((a, b3) => a.from - b3.from);
+  media.sort((a, b3) => a.from - b3.from);
   const headings = [];
   for (let i = 0; i < proseLines2.length; i++) {
     const m = proseLines2[i].match(/^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$/);
@@ -66266,7 +66289,7 @@ function parse(path, source, cache = {}, opts = {}) {
       headings.push({ line: i, level: m[1].length, title: m[2] });
   }
   for (const r of media.filter((r2) => r2.kind === "subfigure")) {
-    r.parent = media.filter((p) => p.kind === "figure" && p.depth < r.depth && p.line < r.line && p.endLine >= r.endLine).sort((a, b) => b.depth - a.depth)[0] || null;
+    r.parent = media.filter((p) => p.kind === "figure" && p.depth < r.depth && p.line < r.line && p.endLine >= r.endLine).sort((a, b3) => b3.depth - a.depth)[0] || null;
     if (!r.parent)
       warnings.push(t("{0}:{1} subfigure \u4E0D\u5728 figure \u5185\uFF0C\u4EC5\u663E\u793A\u9898\u6CE8\uFF0C\u4E0D\u731C\u6D4B\u4E3B\u56FE\u7F16\u53F7\u3002", path, r.line + 1));
   }
@@ -66318,9 +66341,9 @@ function latexCommands(tex) {
       labels.push({ name, index: m.index ?? 0 });
   }
   for (const m of masked.matchAll(/(?<![A-Za-z\\])\\(eq)?ref\s*\{([^{}]*)\}/g)) {
-    const label3 = (m[2] || "").trim();
-    if (label3)
-      refs.push({ command: m[1] ? "eqref" : "ref", label: label3, index: m.index ?? 0, source: m[0] });
+    const label4 = (m[2] || "").trim();
+    if (label4)
+      refs.push({ command: m[1] ? "eqref" : "ref", label: label4, index: m.index ?? 0, source: m[0] });
   }
   return { labels, refs };
 }
@@ -66377,8 +66400,8 @@ function starRowEnvironment(tex) {
   const endLength = end[0].trimEnd().length;
   return tex.slice(0, start) + "\\begin{" + target + "*}" + tex.slice(begin[0].length, end.index) + "\\end{" + target + "*}" + tex.slice(end.index + endLength);
 }
-function encodeLabel(label3) {
-  return Array.from(new TextEncoder().encode(label3), (byte) => byte.toString(16).padStart(2, "0")).join("");
+function encodeLabel(label4) {
+  return Array.from(new TextEncoder().encode(label4), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 function decodeLabel(value) {
   if (!value || value.length % 2 || !/^[0-9a-f]+$/i.test(value))
@@ -66469,13 +66492,13 @@ function assign(note, settings, referenced, chapter) {
     if (!should || r.suppress || r.multiTag)
       continue;
     const k = bucket(r), taken = reserved.get(k) || /* @__PURE__ */ new Set();
-    let n = counters.get(k) || 0, label3;
+    let n = counters.get(k) || 0, label4;
     do {
       n++;
-      label3 = (r.prefix ? r.prefix + "." : "") + n;
-    } while (taken.has(label3));
+      label4 = (r.prefix ? r.prefix + "." : "") + n;
+    } while (taken.has(label4));
     counters.set(k, n);
-    r.number = label3;
+    r.number = label4;
   }
   const subcounts = /* @__PURE__ */ new Map();
   const alpha = (n) => {
@@ -66557,21 +66580,21 @@ function referenceFormat(key2, opts = {}, kind = key2) {
   }
   return format;
 }
-function referenceNumber(r, label3) {
-  return label3 && r.rowGroups?.some((group) => group.includes(label3)) ? r.rowTags?.[label3] ?? r.rowNumbers?.[label3] ?? "" : r.number;
+function referenceNumber(r, label4) {
+  return label4 && r.rowGroups?.some((group) => group.includes(label4)) ? r.rowTags?.[label4] ?? r.rowNumbers?.[label4] ?? "" : r.number;
 }
-function refText(r, settings = DEFAULTS, label3) {
+function refText(r, settings = DEFAULTS, label4) {
   if (!r)
     return null;
   settings = { ...DEFAULTS, ...settings };
   const override = referenceOverrides(settings)[r.key] || {};
   const name = override.name || typeNames(r.key, settings)[0];
   const abbr = override.abbr || r.environment?.abbr || ABBR[r.key] || r.key, type = settings.shortReferences ? abbr : name;
-  const number = referenceNumber(r, label3);
-  if (!number)
+  const number2 = referenceNumber(r, label4);
+  if (!number2)
     return `${type}${r.title ? " \xB7 " + plain(r.title) : t("\uFF08\u672A\u7F16\u53F7\uFF09")}`;
   const format = referenceFormat(r.key, settings, r.kind);
-  return String(format).replace(/\{(number|type|name|abbr|title|file)\}/g, (_, k) => ({ number, type, name, abbr, title: plain(r.title), file: r.path.replace(/\.md$/i, "").split("/").pop() || "" })[k]);
+  return String(format).replace(/\{(number|type|name|abbr|title|file)\}/g, (_, k) => ({ number: number2, type, name, abbr, title: plain(r.title), file: r.path.replace(/\.md$/i, "").split("/").pop() || "" })[k]);
 }
 function referenceTex(tex, resolve, links = false) {
   tex = tex.replace(/\\label\s*\{[^{}]*\}/g, "");
@@ -66579,11 +66602,11 @@ function referenceTex(tex, resolve, links = false) {
   for (const m of masked.matchAll(/(?<![A-Za-z\\])\\(eq)?ref\s*\{([^{}]*)\}/g)) {
     const key2 = m[2].trim(), target = resolve(key2), name = labelTarget(key2)?.block || key2.replace(/^\^/, "");
     const raw = target ? referenceNumber(target, name) : "";
-    const number = raw.replace(/[\\{}%#&$]/g, (ch) => "\\" + ch);
-    const shown = "\\text{" + (raw ? m[1] ? "(" + number + ")" : number : target ? t("\u672A\u7F16\u53F7") : "??") + "}";
+    const number2 = raw.replace(/[\\{}%#&$]/g, (ch) => "\\" + ch);
+    const shown = "\\text{" + (raw ? m[1] ? "(" + number2 + ")" : number2 : target ? t("\u672A\u7F16\u53F7") : "??") + "}";
     edits.push({ from: m.index, to: m.index + m[0].length, text: links && target ? "\\href{an-eqref:" + encodeLabel(key2) + "}{" + shown + "}" : shown });
   }
-  for (const edit of edits.sort((a, b) => b.from - a.from)) tex = tex.slice(0, edit.from) + edit.text + tex.slice(edit.to);
+  for (const edit of edits.sort((a, b3) => b3.from - a.from)) tex = tex.slice(0, edit.from) + edit.text + tex.slice(edit.to);
   return tex;
 }
 function taggedTex(eq, resolve, links = false) {
@@ -66597,7 +66620,7 @@ function taggedTex(eq, resolve, links = false) {
       edits.push({ from: at, to: at, text: "\\tag{" + row.number + "}" });
     }
   }
-  for (const edit of edits.sort((a, b) => b.from - a.from || b.to - a.to)) tex = tex.slice(0, edit.from) + edit.text + tex.slice(edit.to);
+  for (const edit of edits.sort((a, b3) => b3.from - a.from || b3.to - a.to)) tex = tex.slice(0, edit.from) + edit.text + tex.slice(edit.to);
   if (resolve) tex = referenceTex(tex, resolve, links);
   if (eq.rows) return starRowEnvironment(tex);
   if (!eq.manual && !eq.multiTag) {
@@ -66606,13 +66629,13 @@ function taggedTex(eq, resolve, links = false) {
   }
   return tex;
 }
-function previewTex(eq, label3, rowOnly = false, resolve) {
-  if (!rowOnly || !label3 || !eq.rows) return taggedTex(eq, resolve);
-  const row = eq.rows.find((item) => item.labels.includes(label3)), number = referenceNumber(eq, label3);
-  if (!row || !number) return taggedTex(eq, resolve);
+function previewTex(eq, label4, rowOnly = false, resolve) {
+  if (!rowOnly || !label4 || !eq.rows) return taggedTex(eq, resolve);
+  const row = eq.rows.find((item) => item.labels.includes(label4)), number2 = referenceNumber(eq, label4);
+  if (!row || !number2) return taggedTex(eq, resolve);
   const content = (eq.tex || "").slice(row.from, row.to).replace(/\\label\s*\{[^{}]*\}/g, "").replace(/\\(?:notag|nonumber)\b/g, "").trim();
   if (!content) return taggedTex(eq, resolve);
-  const tag = row.tag ? "" : "\\tag{" + number + "}\n";
+  const tag = row.tag ? "" : "\\tag{" + number2 + "}\n";
   let tex = "\\begin{align*}" + content + "\n" + tag + "\\end{align*}";
   if (resolve) tex = referenceTex(tex, resolve);
   return tex;
@@ -66763,7 +66786,7 @@ var RefactorConflict = class extends Error {
 };
 var move = (path, oldPath, newPath) => path === oldPath ? newPath : path.startsWith(oldPath + "/") ? newPath + path.slice(oldPath.length) : path;
 function apply(source, edits) {
-  for (const edit of edits.sort((a, b) => b.from - a.from)) source = source.slice(0, edit.from) + edit.text + source.slice(edit.to);
+  for (const edit of edits.sort((a, b3) => b3.from - a.from)) source = source.slice(0, edit.from) + edit.text + source.slice(edit.to);
   return source;
 }
 function referenceEdit(note, ref, file, block) {
@@ -66827,8 +66850,8 @@ function labelRenamePlan(graph2, path, oldLabel, newLabel) {
   }
   for (const span of engine_default.mathSpans(note.source).filter((s) => s.display && s.from >= record.from && s.to <= record.to)) {
     const tex = note.source.slice(span.contentFrom, span.contentTo);
-    for (const label3 of engine_default.latexCommands(tex).labels) if (label3.name === oldLabel) {
-      const at = span.contentFrom + label3.index, raw = note.source.slice(at).match(/^\\label\s*\{[^{}]*\}/)?.[0];
+    for (const label4 of engine_default.latexCommands(tex).labels) if (label4.name === oldLabel) {
+      const at = span.contentFrom + label4.index, raw = note.source.slice(at).match(/^\\label\s*\{[^{}]*\}/)?.[0];
       if (raw) declarations.push({ from: at, to: at + raw.length, text: "\\label{" + newLabel + "}" });
     }
   }
@@ -66917,20 +66940,20 @@ var RenameReferencePicker = class extends import_obsidian3.FuzzySuggestModal {
   }
 };
 var RenameReferenceModal = class extends import_obsidian3.Modal {
-  constructor(plugin, path, label3) {
+  constructor(plugin, path, label4) {
     super(plugin.app);
     this.plugin = plugin;
     this.path = path;
-    this.label = label3;
+    this.label = label4;
     this.changes = [];
     this.applying = false;
-    this.next = label3;
+    this.next = label4;
   }
   onOpen() {
     this.titleEl.setText(t("\u91CD\u547D\u540D\u5B66\u672F\u6807\u7B7E"));
     this.contentEl.createEl("p", { text: `${this.path} \xB7 ${this.label}` });
     this.contentEl.createEl("p", { text: t("\u5148\u9884\u89C8\u5B9A\u4E49\u4E0E\u5F15\u7528\u7684\u4FEE\u6539\uFF1B\u4EE3\u7801\u793A\u4F8B\u548C\u6CE8\u91CA\u4E0D\u4F1A\u88AB\u66FF\u6362\u3002") });
-    let confirm, undo, undoChanges = [];
+    let confirm, undo, undoChanges = [], appliedLabel = "";
     new import_obsidian3.Setting(this.contentEl).setName(t("\u65B0\u6807\u7B7E")).addText((input) => input.setValue(this.next).onChange((value) => {
       this.next = value.trim();
       this.changes = [];
@@ -66969,10 +66992,12 @@ var RenameReferenceModal = class extends import_obsidian3.Modal {
         const changes = this.changes;
         button.setDisabled(true);
         try {
+          appliedLabel = this.next;
           await applyReferenceChanges(this.plugin, changes);
           this.changes = [];
           undoChanges = changes;
           undo.setDisabled(false);
+          await this.plugin.knowledge?.renamed(this.path, this.path, this.label, appliedLabel);
           new import_obsidian3.Notice(t("\u6807\u7B7E\u53CA\u5F15\u7528\u5DF2\u66F4\u65B0\u3002"));
         } catch (error) {
           this.plugin.fail(t("\u91CD\u547D\u540D\u5B66\u672F\u6807\u7B7E"), error);
@@ -66986,6 +67011,7 @@ var RenameReferenceModal = class extends import_obsidian3.Modal {
         undo.setDisabled(true);
         try {
           await applyReferenceChanges(this.plugin, undoChanges.map((c) => ({ ...c, before: c.after, after: c.before })));
+          await this.plugin.knowledge?.renamed(this.path, this.path, appliedLabel, this.label);
           this.close();
         } catch (error) {
           this.plugin.fail(t("\u64A4\u9500\u6539\u540D"), error);
@@ -67027,11 +67053,11 @@ function prefersNativePreview(target, nativeAvailable = true, interaction) {
   return nativeAvailable && modifierReady && target.native && (!!record.diagram || record.kind === "theorem" && record.depth === 1 || ["figure", "subfigure", "table", "algorithm"].includes(record.kind));
 }
 function previewTarget(plugin, anchor) {
-  const label3 = anchor.dataset.anEqref, path = anchor.dataset.anSource || anchor.closest("[data-an-path]")?.dataset.anPath;
+  const label4 = anchor.dataset.anEqref, path = anchor.dataset.anSource || anchor.closest("[data-an-path]")?.dataset.anPath;
   if (!path || !plugin.graph) return null;
-  const raw = label3 || anchor.dataset.anTarget || "", target = label3 ? engine_default.labelTarget(raw) : engine_default.splitTarget(raw);
-  const record = label3 ? plugin.graph.resolveLabel(raw, path) : plugin.graph.resolve(raw, path);
-  return record && target ? { record, label: target.block, native: !label3 && !!anchor.getAttribute("href") && /^[A-Za-z0-9-]+$/.test(target.block) } : null;
+  const raw = label4 || anchor.dataset.anTarget || "", target = label4 ? engine_default.labelTarget(raw) : engine_default.splitTarget(raw);
+  const record = label4 ? plugin.graph.resolveLabel(raw, path) : plugin.graph.resolve(raw, path);
+  return record && target ? { record, label: target.block, native: !label4 && !!anchor.getAttribute("href") && /^[A-Za-z0-9-]+$/.test(target.block) } : null;
 }
 function referenceCallout(root, record, title) {
   const box = root.createDiv({ cls: "callout an-reference-callout", attr: { "data-callout": record.key } });
@@ -67053,11 +67079,11 @@ function referenceCallout(root, record, title) {
   return box.createDiv({ cls: "callout-content an-reference-excerpt" });
 }
 function renderReferencePreview(plugin, root, target, close) {
-  const { record, label: label3 } = target, graph2 = plugin.graph;
+  const { record, label: label4 } = target, graph2 = plugin.graph;
   root.addClass("an-reference-preview");
-  const title = engine_default.refText(record, plugin.settings, label3) || engine_default.labelName(record.key, plugin.settings);
+  const title = engine_default.refText(record, plugin.settings, label4) || engine_default.labelName(record.key, plugin.settings);
   if (record.kind !== "theorem") root.createEl("h3", { text: title });
-  root.createEl("p", { cls: "an-reference-location", text: `${record.path}:${record.line + 1} \xB7 ${label3}` });
+  root.createEl("p", { cls: "an-reference-location", text: `${record.path}:${record.line + 1} \xB7 ${label4}` });
   const body = record.kind === "theorem" ? referenceCallout(root, record, title) : root.createDiv({ cls: "an-reference-excerpt" });
   const prose = (value) => value.replace(/<[^>]*>/g, "").replace(/[*_`]/g, "");
   const math = (tex, display) => {
@@ -67070,7 +67096,7 @@ function renderReferencePreview(plugin, root, target, close) {
   if (record.kind === "equation" && (record.tex?.length || 0) > 8e3) body.createEl("p", { text: t("\u516C\u5F0F\u8F83\u957F\uFF0C\u8BF7\u6253\u5F00\u7B14\u8BB0\u67E5\u770B\u3002") });
   else if (record.kind === "equation") {
     try {
-      math(engine_default.previewTex(record, label3, plugin.settings.referencePreviewRowOnly, (key2) => graph2.resolveLabel(key2, record.path)), true);
+      math(engine_default.previewTex(record, label4, plugin.settings.referencePreviewRowOnly, (key2) => graph2.resolveLabel(key2, record.path)), true);
     } catch (error) {
       plugin.recordError(t("\u5F15\u7528\u5185\u5BB9\u9884\u89C8"), error);
       body.createEl("p", { text: t("\u516C\u5F0F\u8F83\u957F\uFF0C\u8BF7\u6253\u5F00\u7B14\u8BB0\u67E5\u770B\u3002") });
@@ -67100,21 +67126,21 @@ function renderReferencePreview(plugin, root, target, close) {
   });
   button(t("\u91CD\u547D\u540D\u6807\u7B7E"), () => {
     close();
-    new RenameReferenceModal(plugin, record.path, label3).open();
+    new RenameReferenceModal(plugin, record.path, label4).open();
   });
   button(t("\u5173\u95ED\u9884\u89C8"), close);
-  const aliases3 = record.rowGroups?.find((group) => group.includes(label3)) || record.ids;
+  const aliases3 = record.rowGroups?.find((group) => group.includes(label4)) || record.ids;
   const incoming = [...graph2.notes.values()].flatMap((note) => note.refs.filter((ref) => ref.target === record && aliases3.includes(ref.block)).map((ref) => ({ note, ref })));
-  const list = root.createEl("details");
-  list.createEl("summary", { text: t("\u88AB\u5F15\u7528 {0} \u6B21", incoming.length) });
+  const list2 = root.createEl("details");
+  list2.createEl("summary", { text: t("\u88AB\u5F15\u7528 {0} \u6B21", incoming.length) });
   for (const { note, ref } of incoming.slice(0, 50)) {
-    const link2 = list.createEl("button", { text: `${note.path}:${ref.line + 1}`, cls: "an-reference-incoming" });
+    const link2 = list2.createEl("button", { text: `${note.path}:${ref.line + 1}`, cls: "an-reference-incoming" });
     link2.addEventListener("click", () => {
       close();
       void plugin.openRecord({ ...record, path: note.path, line: ref.line }).catch((e) => plugin.fail(t("\u6253\u5F00\u5757\u5F15\u7528"), e));
     });
   }
-  if (incoming.length > 50) list.createEl("p", { text: t("\u4EC5\u663E\u793A\u524D 50 \u5904\u5F15\u7528\u3002") });
+  if (incoming.length > 50) list2.createEl("p", { text: t("\u4EC5\u663E\u793A\u524D 50 \u5904\u5F15\u7528\u3002") });
   void (0, import_obsidian4.finishRenderMath)().catch((e) => plugin.recordError(t("\u5F15\u7528\u5185\u5BB9\u9884\u89C8"), e));
 }
 var ReferencePreviews = class {
@@ -67248,6 +67274,693 @@ var ReferencePreviews = class {
   }
 };
 
+// src/ui/knowledge.ts
+var import_obsidian5 = require("obsidian");
+
+// src/workspace/knowledge.ts
+var identity = (r) => r.path + "#" + (r.id ? "^" + r.id : r.key + ":" + r.line);
+var edgeKey = (from, to) => JSON.stringify([identity(from), identity(to)]);
+var isStatement = (r) => r.kind === "theorem" && !["proof", "solution", "remark", "example"].includes(r.key);
+function currentEntry(graph2, previous) {
+  const note = graph2?.notes.get(previous.path);
+  if (!note) return;
+  if (previous.id) {
+    const current2 = note.blocks.get(previous.id);
+    if (current2?.key === previous.key) return current2;
+  }
+  return note.theorems.find((r) => r.line === previous.line && r.key === previous.key && r.title === previous.title && r.id === previous.id);
+}
+function strings(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return new Set(parsed.filter((s) => typeof s === "string"));
+  } catch {
+  }
+  return /* @__PURE__ */ new Set();
+}
+function add(map, from, to) {
+  const list2 = map.get(from) ?? [];
+  if (!list2.includes(to)) list2.push(to);
+  map.set(from, list2);
+}
+function relations(graph2, excluded = /* @__PURE__ */ new Set()) {
+  const proofs = /* @__PURE__ */ new Map(), proves = /* @__PURE__ */ new Map();
+  const needs = /* @__PURE__ */ new Map(), uses = /* @__PURE__ */ new Map(), ignored = /* @__PURE__ */ new Map();
+  const references = /* @__PURE__ */ new Map();
+  for (const note of graph2.notes.values()) {
+    const stack = [];
+    const own = /* @__PURE__ */ new Map();
+    const previous = /* @__PURE__ */ new Map();
+    for (const r of note.theorems) {
+      while (stack.length && stack.at(-1).endLine < r.line) stack.pop();
+      if (r.key === "proof") {
+        const link2 = r.title?.match(/^\[\[([^\]]+)\]\]$/);
+        let target = link2 ? graph2.resolve(link2[1].split("|")[0], r.path) : null;
+        if (!r.title) {
+          const last = previous.get(r.depth);
+          const adjacent = last && last.endLine < r.line && note.lines.slice(last.endLine + 1, r.line).every((line) => /^(?:\s*>)*\s*(?:\^[\w-]+)?\s*$/.test(line));
+          target = adjacent ? last : stack.at(-1) ?? null;
+        }
+        if (target && isStatement(target)) {
+          add(proofs, target, r);
+          proves.set(r, target);
+          own.set(r, target);
+        }
+      }
+      previous.set(r.depth, r);
+      stack.push(r);
+    }
+    stack.length = 0;
+    let cursor = 0;
+    for (const ref of [...note.refs].sort((a, b3) => a.from - b3.from)) {
+      const to = ref.target;
+      if (!to || ref.embed || !isStatement(to)) continue;
+      references.set(to, (references.get(to) ?? 0) + 1);
+      while (cursor < note.theorems.length && note.theorems[cursor].line <= ref.line) {
+        const r = note.theorems[cursor++];
+        while (stack.length && stack.at(-1).endLine < r.line) stack.pop();
+        stack.push(r);
+      }
+      while (stack.length && stack.at(-1).endLine < ref.line) stack.pop();
+      const proof = stack.at(-1);
+      if (!proof || ref.line === proof.line) continue;
+      const from = own.get(proof);
+      if (!from || from === to) continue;
+      if (excluded.has(edgeKey(from, to))) add(ignored, from, to);
+      else {
+        add(needs, from, to);
+        add(uses, to, from);
+      }
+    }
+  }
+  return { proofs, proves, needs, uses, ignored, references };
+}
+function neighbours(center, edges, limit = 24) {
+  const seen = /* @__PURE__ */ new Set([center]), levels = [];
+  let row = [center];
+  for (let i = 0; i < 2; i++) {
+    const next = [];
+    outer: for (const node of row) for (const entry of edges.get(node) ?? []) {
+      if (seen.has(entry)) continue;
+      seen.add(entry);
+      next.push(entry);
+      if (next.length >= limit) break outer;
+    }
+    if (!next.length) break;
+    row = next.slice(0, limit);
+    levels.push(row);
+  }
+  const near = levels[0] ?? [], far = levels[1] ?? [];
+  for (const other of near) {
+    const shared2 = near.some((v) => v !== other && edges.get(v)?.includes(other) && !edges.get(other)?.includes(v));
+    if (shared2 && far.length < limit) far.push(other);
+  }
+  const first = near.filter((n) => !far.includes(n));
+  return first.length ? [first, far].filter((r) => r.length) : levels;
+}
+var cleanTex = (s) => s.trim().replace(/^\$([^$]+)\$$/, "$1").trim();
+function bindings(raw) {
+  try {
+    const items = JSON.parse(raw);
+    if (!Array.isArray(items)) return [];
+    return items.filter((x) => !!x && ["note", "folder", "book", "vault"].includes(x.scope ?? "") && [x.tex, x.meaning, x.path, x.block].every((v) => typeof v === "string" && !!v.trim() && v.length < 2048) && (x.scope !== "book" || typeof x.book === "string"));
+  } catch {
+    return [];
+  }
+}
+function applicable(items, path, books, tex) {
+  return items.filter((item) => {
+    if (tex !== void 0 && cleanTex(item.tex) !== cleanTex(tex)) return false;
+    if (item.scope === "note") return path === item.path;
+    if (item.scope === "book") return books.get(item.book)?.has(path);
+    if (item.scope === "folder") return path.startsWith(item.path.slice(0, item.path.lastIndexOf("/") + 1));
+    return true;
+  }).sort((a, b3) => {
+    const rank = (item) => ["note", "folder", "book", "vault"].indexOf(item.scope);
+    return rank(a) - rank(b3) || (a.scope === "folder" ? b3.path.lastIndexOf("/") - a.path.lastIndexOf("/") : 0);
+  });
+}
+function symbolMarkdown(items, headers) {
+  const escape2 = (s) => s.replace(/\r?\n/g, " ").replace(/\|/g, "\\|");
+  return ["| " + headers.join(" | ") + " |", "| --- | --- | --- |", ...items.map((i) => "| $" + escape2(i.tex) + "$ | " + escape2(i.meaning) + " | [[" + escape2(i.path.replace(/\.md$/i, "")) + "#^" + i.block + "]] |")].join("\n") + "\n";
+}
+function remapKnowledge(settings, oldPath, newPath, oldId, newId) {
+  const path = (s) => s === oldPath || s.startsWith(oldPath + "/") ? newPath + s.slice(oldPath.length) : s;
+  const id2 = (s) => {
+    if (oldId) return s === oldPath + "#^" + oldId ? newPath + "#^" + newId : s;
+    return s.startsWith(oldPath + "#") ? newPath + s.slice(oldPath.length) : path(s);
+  };
+  const result = { pendingProofs: JSON.stringify([...strings(settings.pendingProofs)].map(id2)), excludedDependencies: JSON.stringify([...strings(settings.excludedDependencies)].map((raw) => {
+    try {
+      const pair = JSON.parse(raw);
+      if (Array.isArray(pair) && pair.length === 2 && pair.every((s) => typeof s === "string")) return JSON.stringify(pair.map(id2));
+    } catch {
+    }
+    return raw;
+  })), symbolBindings: JSON.stringify(bindings(settings.symbolBindings).map((entry) => oldId ? { ...entry, block: entry.path === oldPath && entry.block === oldId ? newId : entry.block } : { ...entry, path: path(entry.path), book: entry.book ? path(entry.book) : void 0 })) };
+  return result;
+}
+
+// src/ui/knowledge.ts
+var b = (zh, en) => language() === "zh" ? zh : en;
+function action(parent, text, fn, cls = "") {
+  const button = parent.createEl("button", { text, cls, attr: { type: "button" } });
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    fn();
+  });
+  return button;
+}
+function label2(p, r) {
+  return [engine_default.labelName(r.key, p.settings), r.number, r.key === "proof" ? "" : r.title].filter(Boolean).join(" ");
+}
+function location(r) {
+  return r.path.replace(/\.md$/i, "") + " \xB7 " + (r.line + 1);
+}
+function bookScopes(p) {
+  const books = /* @__PURE__ */ new Map();
+  for (const note of p.graph?.notes.values() ?? []) {
+    if (!note.source.slice(0, 4096).includes("phb-book")) continue;
+    const book = p.app.metadataCache.getCache(note.path)?.frontmatter?.["phb-book"];
+    const files = book && typeof book === "object" && "files" in book ? book.files : void 0;
+    if (!Array.isArray(files)) continue;
+    const paths = /* @__PURE__ */ new Set([note.path]);
+    for (const item of files) {
+      const raw = typeof item === "string" ? item : item && typeof item === "object" && "path" in item ? item.path : null;
+      if (typeof raw !== "string") continue;
+      const path = raw.replace(/^\[\[|\]\]$/g, "").split("|")[0];
+      paths.add(p.graph?.notes.has(path) ? path : p.app.metadataCache.getFirstLinkpathDest(path, note.path)?.path ?? path);
+    }
+    books.set(note.path, paths);
+  }
+  return books;
+}
+function list(p) {
+  return [...p.graph?.notes.values() ?? []].flatMap((n) => n.theorems.filter(isStatement));
+}
+var Knowledge = class {
+  constructor(p) {
+    this.p = p;
+    this.data = relations(engine_default.graph([]));
+    this.entries = [];
+    this.books = /* @__PURE__ */ new Map();
+    this.pending = /* @__PURE__ */ new Set();
+    this.reviewing = false;
+  }
+  async renamed(from, to, oldId, newId) {
+    const s = this.p.settings;
+    const next = remapKnowledge(s, from, to, oldId, newId);
+    if (next.symbolBindings === s.symbolBindings && next.excludedDependencies === s.excludedDependencies && next.pendingProofs === s.pendingProofs) return;
+    Object.assign(s, next);
+    this.rebuild();
+    await this.p.saveSettings();
+  }
+  rebuild() {
+    if (!this.p.graph) return;
+    this.data = relations(this.p.graph, strings(this.p.settings.excludedDependencies));
+    this.entries = bindings(this.p.settings.symbolBindings);
+    this.books = this.entries.some((x) => x.scope === "book") ? bookScopes(this.p) : /* @__PURE__ */ new Map();
+    this.pending = strings(this.p.settings.pendingProofs);
+  }
+  start() {
+    const p = this.p;
+    const command = (id2, name, run) => p.addCommand({ id: id2, name, callback: () => {
+      void p.rebuild().then(run).catch((e) => p.fail(name, e));
+    } });
+    command("theorem-map", b("\u5B9A\u7406\u3001\u8BC1\u660E\u4E0E\u4F9D\u8D56\u56FE", "Theorems, proofs and dependencies"), () => new RelationsModal(this).open());
+    command("symbol-table", b("\u6570\u5B66\u7B26\u53F7\u8868", "Math symbols"), () => new SymbolsModal(this).open());
+    command("toggle-proofs", b("\u590D\u4E60\u6A21\u5F0F\uFF1A\u9690\u85CF\u6216\u663E\u793A\u8BC1\u660E", "Review mode \u2013 hide or show proofs"), () => {
+      this.reviewing = !this.reviewing;
+      document.body.classList.toggle("an-review-proofs", this.reviewing);
+      new import_obsidian5.Notice(this.reviewing ? b("\u9605\u8BFB\u89C6\u56FE\u5DF2\u9690\u85CF\u8BC1\u660E\uFF0C\u70B9\u6807\u9898\u53EF\u5355\u72EC\u5C55\u5F00\u3002", "Proofs hidden in Reading view. Tap a title to reveal one.") : b("\u5DF2\u9000\u51FA\u590D\u4E60\u6A21\u5F0F\u3002", "Review mode off."));
+      document.querySelectorAll(".an-proof-reveal").forEach((n) => n.classList.remove("an-proof-reveal"));
+    });
+    p.registerDomEvent(document, "click", (event) => {
+      if (!this.reviewing) return;
+      const origin = event.target;
+      if (origin.closest?.("a,button,.callout-fold")) return;
+      const proof = origin.closest?.('.markdown-reading-view [data-an-type="proof"] > .callout-title')?.parentElement;
+      if (proof) {
+        event.preventDefault();
+        event.stopPropagation();
+        proof.classList.toggle("an-proof-reveal");
+      }
+    }, true);
+    let timer = 0, x = 0, y = 0, target = null;
+    const cancel = () => {
+      window.clearTimeout(timer);
+      target = null;
+    };
+    const start = (e) => {
+      if (!this.entries.length) return;
+      const el = e.target.closest?.('.markdown-reading-view .math,.markdown-source-view .math[contenteditable="false"]');
+      if (!el || el === target || el.closest(".math-block,.an-symbol-card")) return;
+      cancel();
+      target = el;
+      x = e.clientX;
+      y = e.clientY;
+      timer = window.setTimeout(() => {
+        if (el.isConnected) this.lookup(el, x, y);
+      }, e.pointerType === "mouse" ? 320 : 540);
+    };
+    p.registerDomEvent(document, "pointerover", (e) => {
+      if (e.pointerType === "mouse") start(e);
+    });
+    p.registerDomEvent(document, "pointerdown", (e) => {
+      if (!this.pop?.contains(e.target)) this.dismiss();
+      if (e.pointerType !== "mouse") start(e);
+    }, { passive: true });
+    p.registerDomEvent(document, "pointermove", (e) => {
+      if (target && e.pointerType !== "mouse" && Math.hypot(e.clientX - x, e.clientY - y) > 9) cancel();
+    }, { passive: true });
+    p.registerDomEvent(document, "pointerout", (e) => {
+      if (target && !target.contains(e.relatedTarget)) cancel();
+    });
+    for (const kind of ["pointerup", "pointercancel"]) p.registerDomEvent(document, kind, cancel, { passive: true });
+    p.registerDomEvent(document, "scroll", () => {
+      cancel();
+      this.dismiss();
+    }, { capture: true, passive: true });
+    p.registerDomEvent(document, "keydown", (e) => {
+      if (e.key === "Escape") this.dismiss();
+    });
+    p.register(() => {
+      cancel();
+      this.dismiss();
+      document.body.classList.toggle("an-review-proofs", false);
+      document.querySelectorAll?.(".an-proof-reveal").forEach((n) => n.classList.remove("an-proof-reveal"));
+      document.querySelectorAll?.(".an-proof-tools").forEach((n) => n.remove());
+    });
+  }
+  dismiss() {
+    this.pop?.remove();
+    this.pop = void 0;
+  }
+  lookup(el, x, y) {
+    const path = this.p.app.workspace.getLeavesOfType("markdown").find((l) => l.view.containerEl.contains(el))?.view.getState().file;
+    if (typeof path !== "string") return;
+    const tex = el.querySelector("mjx-math")?.getAttribute("data-latex") || el.querySelector("mjx-container")?.getAttribute("data-latex") || el.dataset.anTex;
+    if (!tex) return;
+    const matches = applicable(this.entries, path, this.books, tex);
+    if (!matches.length) return;
+    this.dismiss();
+    const card = this.pop = document.body.createDiv({ cls: "an-symbol-card", attr: { role: "dialog" } });
+    action(card, "\xD7", () => this.dismiss(), "an-card-close").ariaLabel = b("\u5173\u95ED", "Close");
+    for (const item of matches.slice(0, 6)) {
+      const target = this.p.graph?.notes.get(item.path)?.blocks.get(item.block);
+      const entry = target?.key === "def" ? target : null;
+      const r = card.createDiv({ cls: "an-knowledge-row" });
+      r.createEl("strong", { text: item.meaning });
+      if (entry) action(r, location(entry), () => {
+        this.dismiss();
+        void this.p.openRecord(entry);
+      });
+      else r.createSpan({ text: b("\u5B9A\u4E49\u5DF2\u5931\u6548", "Missing definition") });
+    }
+    card.style.left = Math.max(6, Math.min(x + 10, window.innerWidth - card.offsetWidth - 10)) + "px";
+    card.style.top = Math.max(6, y + card.offsetHeight + 20 < window.innerHeight ? y + 12 : y - card.offsetHeight - 10) + "px";
+  }
+  decorate(root, path) {
+    if (!this.p.graph || root.closest(".cm-editor,.phb-export-stage")) return;
+    const note = this.p.graph.notes.get(path);
+    if (!note) return;
+    const boxes = [...root.matches(".callout") ? [root] : [], ...root.querySelectorAll(".callout[data-an-line]")];
+    for (const box of boxes) {
+      const title = box.querySelector(":scope > .callout-title");
+      if (!title) continue;
+      title.querySelector(":scope > .an-proof-tools")?.remove();
+      const r = note.theorems.find((n) => n.line === Number(box.dataset.anLine));
+      if (!r || !(isStatement(r) || r.key === "proof") || !this.p.settings.proofTools) continue;
+      const owner = this.data.proves.get(r), proofCount = this.data.proofs.get(r)?.length || 0;
+      if (r.key === "proof" && !owner) continue;
+      const tools = title.createSpan({ cls: "an-proof-tools" });
+      if (owner) action(tools, b("\u21A9 \u539F\u547D\u9898", "\u21A9 Statement"), () => {
+        const proof = currentEntry(this.p.graph, r), current2 = proof && this.data.proves.get(proof);
+        if (current2) void this.p.openRecord(current2);
+      });
+      else {
+        const needs = this.data.needs.get(r)?.length ?? 0, cites = this.data.references.get(r) ?? 0;
+        const text = [this.pending.has(identity(r)) ? b("\u5F85\u8BC1", "Pending") : "", proofCount ? b("\u8BC1\u660E ", "Proofs ") + proofCount : "", needs ? b("\u4F9D\u8D56 ", "Uses ") + needs : "", cites ? b("\u88AB\u5F15 ", "Cited ") + cites : ""].filter(Boolean).join(" \xB7 ");
+        const button = action(tools, text || "\u22EF", () => new RelationsModal(this, r).open());
+        button.title = b("\u67E5\u770B\u8BC1\u660E\u4E0E\u4F9D\u8D56\u56FE", "View proofs and dependencies");
+        button.ariaLabel = button.title + " " + text;
+      }
+    }
+  }
+};
+var RelationsModal = class extends import_obsidian5.Modal {
+  constructor(k, current2) {
+    super(k.p.app);
+    this.k = k;
+    this.current = current2;
+  }
+  onOpen() {
+    this.draw();
+  }
+  draw() {
+    const { k, contentEl: c } = this, { data: d, p } = k;
+    if (this.current) this.current = currentEntry(p.graph, this.current);
+    c.empty();
+    this.titleEl.setText(b("\u5B9A\u7406\u4E0E\u8BC1\u660E", "Theorems and proofs"));
+    const filter = c.createEl("input", { type: "search", cls: "an-knowledge-search", placeholder: b("\u6309\u540D\u79F0\u3001\u7F16\u53F7\u3001\u6587\u4EF6\u3001\u6807\u7B7E\u7B5B\u9009", "Search title, number, file or label") });
+    const todo = c.createEl("label", { cls: "an-knowledge-row" });
+    const pending2 = todo.createEl("input", { type: "checkbox" });
+    todo.createSpan({ text: b("\u53EA\u770B\u6807\u8BB0\u4E3A\u5F85\u8BC1\u7684\u547D\u9898", "Show pending statements only") });
+    const results = c.createDiv({ cls: "an-knowledge-results" }), details = c.createDiv();
+    const entries = list(p);
+    const choose = (r) => {
+      this.current = r;
+      filter.value = "";
+      results.empty();
+      show(r);
+    };
+    const search = () => {
+      results.empty();
+      const term = filter.value.trim().toLowerCase();
+      for (const r of entries.filter((r2) => (!pending2.checked || k.pending.has(identity(r2))) && (label2(p, r2) + " " + r2.path + " " + r2.id).toLowerCase().includes(term)).slice(0, 80))
+        action(results, label2(p, r) + " \xB7 " + location(r), () => choose(r));
+      if (!results.childElementCount) results.createEl("p", { text: b("\u6CA1\u6709\u5339\u914D\u7684\u547D\u9898\u3002", "No matching statements.") });
+    };
+    const show = (current2) => {
+      details.empty();
+      const proofList = [...d.proofs.get(current2) ?? []].sort((a, b3) => Number(b3.path === current2.path) - Number(a.path === current2.path) || a.path.localeCompare(b3.path) || a.line - b3.line);
+      details.createEl("h3", { text: label2(p, current2) });
+      const controls = details.createDiv({ cls: "an-knowledge-row" });
+      action(controls, b("\u8DF3\u5230\u539F\u6587", "Open statement"), () => {
+        this.close();
+        void p.openRecord(current2);
+      });
+      action(controls, k.pending.has(identity(current2)) ? b("\u53D6\u6D88\u5F85\u8BC1", "Clear pending") : b("\u6807\u4E3A\u5F85\u8BC1", "Mark pending"), () => {
+        const key2 = identity(current2);
+        if (k.pending.has(key2)) k.pending.delete(key2);
+        else k.pending.add(key2);
+        p.settings.pendingProofs = JSON.stringify([...k.pending]);
+        void p.saveSettings();
+        show(current2);
+      });
+      if (current2.key === "def") action(controls, b("\u6CE8\u518C\u7B26\u53F7", "Register symbol"), () => {
+        if (!current2.id || p.graph?.notes.get(current2.path)?.blocks.get(current2.id) !== current2) {
+          new import_obsidian5.Notice(b("\u8BF7\u5148\u4E3A\u5F53\u524D\u5B9A\u4E49\u6DFB\u52A0\u552F\u4E00\u5757 ID\u3002", "Add a unique block ID to this definition first."));
+          return;
+        }
+        this.close();
+        new SymbolsModal(k, current2).open();
+      });
+      details.createEl("p", { text: b("\u5173\u8054\u8BC1\u660E ", "Proofs ") + proofList.length + " \xB7 " + b("\u5F15\u7528\u6B21\u6570 ", "Citations ") + (d.references.get(current2) ?? 0) });
+      for (const [i, proof] of proofList.entries()) action(details, b("\u8BC1\u660E ", "Proof ") + (i + 1) + " \xB7 " + location(proof), () => {
+        this.close();
+        void p.openRecord(proof);
+      }, "an-proof-entry");
+      details.createEl("h3", { text: b("\u8BC1\u660E\u4F9D\u8D56\u56FE", "Proof dependencies") });
+      details.createEl("p", { cls: "an-knowledge-hint", text: b("\u7BAD\u5934\u4ECE\u524D\u63D0\u6307\u5411\u7ED3\u8BBA\u3002\u663E\u793A\u4E24\u5C42\uFF0C\u6BCF\u5C42\u6700\u591A 24 \u9879\u3002\u70B9\u51FB\u8282\u70B9\u67E5\u770B\u5176\u8BC1\u660E\u3002", "Arrows lead from premises to conclusions. Two levels, up to 24 items each. Select a node to explore.") });
+      const diagram = details.createDiv({ cls: "an-proof-tree" });
+      const above = neighbours(current2, d.needs), below = neighbours(current2, d.uses);
+      for (const nodes of [...above.reverse(), [current2], ...below]) {
+        const row = diagram.createDiv({ cls: "an-proof-level" });
+        for (const node of nodes) {
+          const button = action(row, label2(p, node), () => choose(node), node === current2 ? "an-focus-node" : "");
+          button.title = location(node);
+          button.dataset.node = identity(node);
+        }
+      }
+      const svg = diagram.createSvg("svg", { cls: "an-proof-lines", attr: { "aria-hidden": "true" } });
+      const drawEdges = () => {
+        if (!diagram.isConnected) return;
+        svg.replaceChildren();
+        const rect = diagram.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+        svg.setAttribute("preserveAspectRatio", "none");
+        const buttons = [...diagram.querySelectorAll("button")];
+        const boxes = new Map(buttons.map((btn) => [btn.dataset.node, btn.getBoundingClientRect()]));
+        const lane = Math.max(5, Math.min(...[...boxes.values()].map((box) => box.left)) - rect.left - 24);
+        for (const [key2, s] of boxes) for (const target of d.uses.get(entriesByKey.get(key2)) ?? []) {
+          const end = boxes.get(identity(target));
+          if (!end) continue;
+          if (end.top < s.bottom) continue;
+          const x = s.left + s.width / 2 - rect.left, y = s.bottom - rect.top, u = end.left + end.width / 2 - rect.left, v = end.top - rect.top;
+          const route = v - y > 62 ? `M${x - 18} ${y} C${x - 18} ${y + 18} ${lane} ${y} ${lane} ${y + 22} V${v - 22} C${lane} ${v} ${u - 18} ${v - 18} ${u - 18} ${v}` : `M${x} ${y} C${x} ${(v + y) / 2} ${u} ${(v + y) / 2} ${u} ${v}`;
+          svg.createSvg("path", { attr: { d: route + " m-3 -5 l3 5 3 -5" } });
+        }
+      };
+      const entriesByKey = new Map([current2, ...above.flat(), ...below.flat()].map((r) => [identity(r), r]));
+      this.observer?.disconnect();
+      this.observer = new ResizeObserver(drawEdges);
+      this.observer.observe(diagram);
+      drawEdges();
+      const toggle = (to) => {
+        const set = strings(p.settings.excludedDependencies), key2 = edgeKey(current2, to);
+        if (set.has(key2)) set.delete(key2);
+        else set.add(key2);
+        p.settings.excludedDependencies = JSON.stringify([...set]);
+        k.rebuild();
+        void p.saveSettings();
+        this.draw();
+      };
+      for (const r of d.needs.get(current2) ?? []) action(details, b("\u6392\u9664\u6BD4\u8F83\u5F15\u7528 \xB7 ", "Exclude comparison \xB7 ") + label2(p, r), () => toggle(r), "an-proof-entry");
+      for (const r of d.ignored.get(current2) ?? []) action(details, b("\u6062\u590D\u4F9D\u8D56 \xB7 ", "Restore dependency \xB7 ") + label2(p, r), () => toggle(r), "an-proof-entry");
+    };
+    filter.oninput = search;
+    filter.onclick = search;
+    pending2.onchange = search;
+    if (this.current) show(this.current);
+    else search();
+  }
+  onClose() {
+    this.observer?.disconnect();
+    this.contentEl.empty();
+  }
+};
+var SymbolsModal = class extends import_obsidian5.Modal {
+  constructor(k, definition) {
+    super(k.p.app);
+    this.k = k;
+    this.definition = definition;
+  }
+  onOpen() {
+    const { k, contentEl: c } = this, p = k.p;
+    this.titleEl.setText(b("\u6570\u5B66\u7B26\u53F7\u8868", "Math symbols"));
+    c.empty();
+    const path = this.app.workspace.getActiveFile()?.path ?? "", books = bookScopes(p);
+    const options = (caption) => {
+      const l = c.createEl("label", { cls: "an-symbol-field" });
+      l.createSpan({ text: caption });
+      return l.createEl("select");
+    };
+    const defs = options(b("\u5B9A\u4E49\uFF08\u987B\u6709\u5757 ID\uFF09", "Definition with block ID"));
+    const choices = list(p).filter((r) => r.key === "def" && r.id && p.graph?.notes.get(r.path)?.blocks.get(r.id) === r);
+    for (const [i, r] of choices.entries()) {
+      const option = defs.createEl("option", { text: label2(p, r) + " \xB7 " + location(r), value: String(i) });
+      if (r === this.definition) option.selected = true;
+    }
+    if (!choices.length) c.createEl("p", { text: b("\u8BF7\u5148\u7ED9\u5B9A\u4E49\u6DFB\u52A0\u5757 ID\uFF0C\u4F8B\u5982 ^def-stable\u3002", "First give a definition a block ID, e.g. ^def-stable.") });
+    const tex = c.createEl("input", { type: "text", cls: "an-knowledge-search", placeholder: b("LaTeX \u7B26\u53F7\uFF0C\u4F8B\u5982 W^s(p)", "LaTeX symbol, e.g. W^s(p)") });
+    const meaning = c.createEl("input", { type: "text", cls: "an-knowledge-search", placeholder: b("\u542B\u4E49", "Meaning") });
+    const scope = options(b("\u53EF\u89C1\u8303\u56F4", "Scope"));
+    for (const [value, name] of [["note", b("\u5B9A\u4E49\u6240\u5728\u7B14\u8BB0", "Definition note")], ["folder", b("\u5B9A\u4E49\u6240\u5728\u6587\u4EF6\u5939\u53CA\u5B50\u76EE\u5F55", "Definition folder and descendants")], ["vault", b("\u5168\u5E93", "Vault")]]) scope.createEl("option", { text: name, value });
+    for (const book of books.keys()) scope.createEl("option", { text: b("\u5408\u8BA2\u672C \xB7 ", "Book \xB7 ") + book, value: "book:" + book });
+    const controls = c.createDiv({ cls: "an-knowledge-row" });
+    const save = action(controls, b("\u6CE8\u518C\u7B26\u53F7", "Register symbol"), () => {
+      const r = choices[Number(defs.value)], value = cleanTex(tex.value);
+      if (!r?.id || !value || !meaning.value.trim() || /[\n\r$]/.test(value) || value.length > 300 || meaning.value.length > 500) {
+        new import_obsidian5.Notice(b("\u8BF7\u9009\u62E9\u5B9A\u4E49\u5E76\u586B\u5199\u5355\u4E2A\u516C\u5F0F\u53CA\u542B\u4E49\u3002", "Choose a definition and enter a symbol and meaning."));
+        return;
+      }
+      const book = scope.value.startsWith("book:") ? scope.value.slice(5) : void 0;
+      if (book && !books.get(book)?.has(r.path)) {
+        new import_obsidian5.Notice(b("\u5B9A\u4E49\u4E0D\u5728\u8BE5\u5408\u8BA2\u672C\u5185\u3002", "This definition is outside the selected book."));
+        return;
+      }
+      const next = { tex: value, meaning: meaning.value.trim(), path: r.path, block: r.id, scope: book ? "book" : scope.value, book };
+      const all = k.entries.filter((i) => !(i.tex === next.tex && i.path === next.path && i.block === next.block && i.scope === next.scope && i.book === next.book));
+      all.push(next);
+      this.save(all);
+    }, "mod-cta");
+    save.disabled = !choices.length;
+    const local = c.createEl("label", { cls: "an-knowledge-row" });
+    const flag = local.createEl("input", { type: "checkbox" });
+    local.createSpan({ text: b("\u4EC5\u5217\u51FA\u5F53\u524D\u7B14\u8BB0\u53EF\u7528\u7684\u7B26\u53F7", "Show only symbols available here") });
+    const table = c.createDiv();
+    const visible2 = () => flag.checked ? applicable(k.entries, path, books) : k.entries;
+    const draw = () => {
+      table.empty();
+      for (const item of visible2()) {
+        const row = table.createDiv({ cls: "an-knowledge-row" });
+        try {
+          row.appendChild((0, import_obsidian5.renderMath)(item.tex, false));
+        } catch {
+          row.createSpan({ text: item.tex });
+        }
+        row.createSpan({ text: item.meaning });
+        const target = p.graph?.notes.get(item.path)?.blocks.get(item.block);
+        const rec = target?.key === "def" ? target : null;
+        const jump = action(row, rec ? location(rec) : b("\u5B9A\u4E49\u5931\u6548", "Missing definition"), () => {
+          if (rec) {
+            this.close();
+            void p.openRecord(rec);
+          }
+        });
+        jump.disabled = !rec;
+        action(row, b("\u79FB\u9664", "Remove"), () => this.save(k.entries.filter((x) => x !== item)));
+      }
+      void (0, import_obsidian5.finishRenderMath)();
+    };
+    action(controls, b("\u65B0\u5EFA\u7B26\u53F7\u8868\u7B14\u8BB0", "Create symbol note"), () => {
+      if (!visible2().length) return;
+      const body = symbolMarkdown(visible2(), [b("\u7B26\u53F7", "Symbol"), b("\u542B\u4E49", "Meaning"), b("\u5B9A\u4E49", "Definition")]);
+      void this.app.vault.create("Symbols-" + Date.now() + ".md", body).then((f) => {
+        this.close();
+        return this.app.workspace.getLeaf("tab").openFile(f);
+      }).catch((e) => p.fail(b("\u521B\u5EFA\u7B26\u53F7\u8868", "Create symbols"), e));
+    });
+    flag.onchange = draw;
+    draw();
+  }
+  save(items) {
+    this.k.p.settings.symbolBindings = JSON.stringify(items);
+    this.k.rebuild();
+    void this.k.p.saveSettings();
+    this.onOpen();
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+
+// src/export/publication.ts
+function printRules(opts, title, chapters) {
+  const quoted = (s) => '"' + Array.from(s.replace(/\s+/g, " ").trim()).slice(0, 76).map((c) => "\\" + c.codePointAt(0).toString(16) + " ").join("") + '"';
+  const top = (text) => "@top-center {content:" + quoted(text) + ";font:9pt sans-serif;color:#666;}";
+  const css2 = [];
+  if (opts.duplex) css2.push("@page:left{margin-left:14mm;margin-right:22mm}@page:right{margin-left:22mm;margin-right:14mm}");
+  if (opts.header === "title") css2.push("@page{" + top(title) + "}");
+  if (opts.header === "chapter") chapters.forEach((name, i) => {
+    const page = "anChapter" + (i + 1);
+    css2.push("#phb-document > #phb-c" + (i + 1) + "{page:" + page + "}@page " + page + "{" + top(name || title) + "}");
+  });
+  return css2.length ? "@media print{" + css2.join("\n") + "}" : "";
+}
+function reviewMarkers() {
+  const root = document.querySelector("#phb-document");
+  let id2 = 0;
+  function probe(node, end = false) {
+    if (getComputedStyle(node).position === "static") node.classList.add("an-probe-host");
+    const link2 = document.createElement("a");
+    const key2 = "review-" + ++id2;
+    link2.className = "phb-probe";
+    link2.href = "https://phb-anchor.invalid/" + key2;
+    link2.textContent = ".";
+    if (end) link2.classList.add("an-probe-end");
+    node.appendChild(link2);
+    return key2;
+  }
+  const result = [];
+  for (const [i, ch] of [...root.querySelectorAll(".phb-chapter")].entries()) {
+    for (const element of ch.children) {
+      if (result.length >= 1800) return result;
+      const el = element;
+      if (!el.matches("div,p,section,table,pre,h1,h2,h3,h4,h5,h6,blockquote") || !el.offsetHeight || el.matches("table,.phb-toc,.math-block")) continue;
+      const box = el.matches(".callout") ? el : el.querySelector(":scope > .callout");
+      const title = box?.querySelector(":scope > .callout-title");
+      const first = box?.querySelector(":scope > .callout-content > p > .an-kp-line:first-child");
+      const item = title || el;
+      const name = (item.textContent || "").trim().slice(0, 50);
+      const last = el.querySelector(":scope > .an-kp-line:last-child");
+      result.push({
+        name,
+        chapter: i,
+        forced: getComputedStyle(el).breakBefore === "page",
+        start: probe(item),
+        end: probe(last || el, true),
+        body: first ? probe(first) : void 0
+      });
+    }
+  }
+  return result;
+}
+function paginationRisks(markers, positions) {
+  const risks = [];
+  for (const [i, item] of markers.entries()) {
+    const start = positions[item.start], body = item.body ? positions[item.body] : null;
+    if (start && body && body.page > start.page) risks.push({ type: "title", page: start.page + 1, name: item.name });
+    const prev = markers[i - 1], end = prev && positions[prev.end];
+    if (start && end && prev.chapter === item.chapter && !item.forced && start.page > end.page && end.y > 270)
+      risks.push({ type: "gap", page: end.page + 1, name: item.name });
+  }
+  return risks;
+}
+
+// src/ui/pdf-review.ts
+var import_obsidian6 = require("obsidian");
+function reviewPdf(app, report, signal) {
+  const b3 = (z, e) => language() === "zh" ? z : e;
+  return new Promise((resolve) => {
+    const modal = new import_obsidian6.Modal(app);
+    const close = () => modal.close();
+    modal.titleEl.setText(b3("\u4FDD\u5B58\u524D\u68C0\u67E5", "Review before saving"));
+    const c = modal.contentEl;
+    c.createEl("p", { text: report.pages + b3(" \u9875 \xB7 ", " pages \xB7 ") + report.validInternalLinks + b3(" \u4E2A\u5185\u90E8\u94FE\u63A5", " internal links") });
+    const messages = [
+      ...report.warnings,
+      ...report.horizontalOverflow.map((o) => b3("\u53EF\u80FD\u8D85\u5BBD", "Potential overflow") + " \xB7 " + o.tag + " " + (o.text || "")),
+      ...report.paginationRisks.map((o) => (o.type === "gap" ? b3("\u9875\u5C3E\u7559\u767D\u8F83\u5927", "Large gap") : b3("\u6807\u9898\u53EF\u80FD\u5355\u72EC\u8DE8\u9875", "Possible orphan title")) + " \xB7 p. " + o.page + " \xB7 " + o.name)
+    ];
+    if (report.mediaPagination.oversized) messages.push(b3("\u8D85\u51FA\u5355\u9875\u9AD8\u5EA6\u7684\u56FE\u7EC4", "Oversized figures") + " \xB7 " + report.mediaPagination.oversized);
+    if (report.figureLayout.fallback) messages.push(b3("\u56FE\u7247\u8C03\u6574\u56DE\u9000", "Figure fallback") + " \xB7 " + report.figureLayout.fallback);
+    c.createEl("p", { text: messages.length ? b3("\u8BF7\u590D\u6838\u4EE5\u4E0B\u63D0\u793A\uFF0C\u4ECD\u53EF\u4FDD\u5B58\u3002", "Check these notices before saving.") : b3("\u672A\u53D1\u73B0\u660E\u663E\u7684\u6392\u7248\u95EE\u9898\u3002", "No obvious layout issues detected.") });
+    for (const msg of messages.slice(0, 80)) c.createEl("p", { text: msg });
+    if (messages.length > 80) c.createEl("p", { text: b3("\u4EC5\u663E\u793A\u524D 80 \u9879\u3002", "Showing the first 80 notices.") });
+    c.createEl("button", { text: b3("\u53D6\u6D88", "Cancel") }).onclick = close;
+    c.createEl("button", { text: b3("\u4FDD\u5B58 PDF", "Save PDF"), cls: "mod-cta" }).onclick = () => {
+      resolve(true);
+      close();
+    };
+    modal.onClose = () => {
+      signal.removeEventListener("abort", close);
+      resolve(false);
+    };
+    if (signal.aborted) {
+      resolve(false);
+      return;
+    }
+    signal.addEventListener("abort", close, { once: true });
+    modal.open();
+  });
+}
+
+// src/typography/preferences.ts
+var defaults = { latin: "", cjk: "", leading: 0, scale: 100, gap: 0.2, mixed: 0 };
+var font = (s) => typeof s === "string" && /^[\p{L}\p{N} ._-]{1,80}$/u.test(s) ? s.trim() : "";
+var number = (v, min, max, alt) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max ? v : alt;
+function typography(raw) {
+  try {
+    const data = JSON.parse(raw);
+    return {
+      latin: font(data.latin),
+      cjk: font(data.cjk),
+      leading: number(data.leading, 1.2, 2.6, 0),
+      scale: number(data.scale, 75, 130, 100),
+      gap: number(data.gap, 0, 0.6, 0.2),
+      mixed: number(data.mixed, 0, 0.5, 0)
+    };
+  } catch {
+    return { ...defaults };
+  }
+}
+function typographyValues(raw) {
+  const style = typography(raw), values = {};
+  const fonts = [style.latin, style.cjk].filter(Boolean);
+  if (fonts.length) values["--an-prose-font"] = [...fonts.map((f) => '"' + f + '"'), "var(--font-text, serif)"].join(", ");
+  if (style.leading) values["--an-prose-height"] = String(style.leading);
+  if (style.scale !== 100) values["--an-math-size"] = style.scale + "%";
+  if (style.gap !== 0.2) values["--an-math-gap"] = String(style.gap);
+  if (style.mixed) values["--an-mixed-gap"] = String(style.mixed);
+  return values;
+}
+function gapSettings(style) {
+  return { gap: number(parseFloat(style.getPropertyValue("--an-math-gap")), 0, 0.6, 0.2), mixed: number(parseFloat(style.getPropertyValue("--an-mixed-gap")), 0, 0.5, 0) };
+}
+
 // src/indexing/native-blocks.ts
 var copy = (loc) => ({ line: loc.line, col: loc.col, offset: loc.offset });
 var assign2 = (target, loc) => {
@@ -67255,7 +67968,7 @@ var assign2 = (target, loc) => {
   target.col = loc.col;
   target.offset = loc.offset;
 };
-var same = (a, b) => !!a && !!b && a.start.line === b.start.line && a.start.col === b.start.col && a.start.offset === b.start.offset && a.end.line === b.end.line && a.end.col === b.end.col && a.end.offset === b.end.offset;
+var same = (a, b3) => !!a && !!b3 && a.start.line === b3.start.line && a.start.col === b3.start.col && a.start.offset === b3.start.offset && a.end.line === b3.end.line && a.end.col === b3.end.col && a.end.offset === b3.end.offset;
 function nativeBlockSpan(note, record) {
   const line = record.line, endLine = record.endLine;
   return {
@@ -67362,8 +68075,8 @@ function prepareMathLinks(root, graph2, path) {
     if (!href.startsWith("an-eqref:")) continue;
     a.removeAttribute("xlink:href");
     a.setAttribute("href", href);
-    const label3 = engine_default.decodeLabel(href.slice(9));
-    const key2 = engine_default.labelTarget(label3), target = graph2.resolveLabel(label3, path);
+    const label4 = engine_default.decodeLabel(href.slice(9));
+    const key2 = engine_default.labelTarget(label4), target = graph2.resolveLabel(label4, path);
     if (target && key2) {
       a.dataset.phbLink = target.path + "#^" + key2.block;
       a.dataset.phbCanonical = "true";
@@ -67775,8 +68488,8 @@ function defaultRoleValue(settings, palette, key2, mode) {
 function paletteValues(settings, mode) {
   const palette = selectedPalette(settings, mode), overrides = paletteOverrides(settings)[palette] || {};
   const colors = PRESETS[basePalette(settings, palette)]?.colors || Object.fromEntries(Object.keys(themeMix).map((role2) => [role2, themeRoleValue(role2, mode)]));
-  const defaults = Object.fromEntries(Object.entries(colors).map(([role2, color]) => [`--phb-${role2}`, color]));
-  return { ...defaults, ...appearanceValues(JSON.stringify(overrides), mode === "dark", Object.keys(appearanceRoles(settings))) };
+  const defaults2 = Object.fromEntries(Object.entries(colors).map(([role2, color]) => [`--phb-${role2}`, color]));
+  return { ...defaults2, ...appearanceValues(JSON.stringify(overrides), mode === "dark", Object.keys(appearanceRoles(settings))) };
 }
 function defaultRoleColor(settings, palette, key2, mode = PRESETS[basePalette(settings, palette)]?.mode === "dark" ? "dark" : "light") {
   const value = defaultRoleValue(settings, palette, key2, mode);
@@ -67818,11 +68531,11 @@ function migratePaletteSettings(settings) {
 }
 
 // src/algorithms/render.ts
-var import_obsidian5 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 
 // src/diagrams/math.ts
-function mathSource(label3) {
-  const text = label3.trim();
+function mathSource(label4) {
+  const text = label4.trim();
   if (text.startsWith("$$") && text.endsWith("$$")) return text.slice(2, -2).trim();
   if (text.startsWith("$") && text.endsWith("$")) return text.slice(1, -1).trim();
   if (text.startsWith("\\(") && text.endsWith("\\)") || text.startsWith("\\[") && text.endsWith("\\]")) return text.slice(2, -2).trim();
@@ -67846,9 +68559,9 @@ function styleText(span, command) {
   if (name === "uppercase" || name === "lowercase") span.style.textTransform = name;
   for (const [key2, family] of Object.entries(families)) if (name.startsWith(key2)) span.style.fontFamily = family;
 }
-function renderAlgorithm(host, data, number = "", lineNumbers = false, captionHost, name = t("\u7B97\u6CD5")) {
+function renderAlgorithm(host, data, number2 = "", lineNumbers = false, captionHost, name = t("\u7B97\u6CD5")) {
   const doc = host.ownerDocument, formulas = [];
-  const signature = JSON.stringify([data, number, lineNumbers, !!captionHost?.isContentEditable, name]);
+  const signature = JSON.stringify([data, number2, lineNumbers, !!captionHost?.isContentEditable, name]);
   if (host.dataset.anAlgorithm === signature) return;
   host.dataset.anAlgorithm = signature;
   host.classList.add("an-algorithm");
@@ -67862,13 +68575,13 @@ function renderAlgorithm(host, data, number = "", lineNumbers = false, captionHo
   const body = doc.win.createDiv({ cls: "an-algorithm-body" });
   content.replaceChildren(...captionHost ? [body] : [caption, body]);
   const nativeTitle = !!captionHost?.isContentEditable;
-  if (nativeTitle) caption.dataset.anAlgorithmLabel = name + (number ? " " + number : "");
+  if (nativeTitle) caption.dataset.anAlgorithmLabel = name + (number2 ? " " + number2 : "");
   else {
     caption.removeAttribute("data-an-algorithm-label");
     caption.replaceChildren();
   }
   const decoratedCaption = nativeTitle ? doc.win.createDiv() : caption;
-  decoratedCaption.createSpan({ cls: "an-algorithm-label", text: name + (number ? " " + number : "") });
+  decoratedCaption.createSpan({ cls: "an-algorithm-label", text: name + (number2 ? " " + number2 : "") });
   const title = decoratedCaption.createSpan({ cls: "an-algorithm-title" });
   const inline = (parent, nodes) => {
     for (let index = 0; index < nodes.length; index++) {
@@ -67878,7 +68591,7 @@ function renderAlgorithm(host, data, number = "", lineNumbers = false, captionHo
         const span = parent.createSpan({ cls: "an-algorithm-math" });
         span.setAttribute("aria-label", value);
         try {
-          span.appendChild((0, import_obsidian5.renderMath)(value, false));
+          span.appendChild((0, import_obsidian7.renderMath)(value, false));
         } catch {
         }
         formulas.push({ span, source: value });
@@ -67993,7 +68706,7 @@ function renderAlgorithm(host, data, number = "", lineNumbers = false, captionHo
   const work = (async () => {
     let finished = true;
     try {
-      await (0, import_obsidian5.finishRenderMath)();
+      await (0, import_obsidian7.finishRenderMath)();
     } catch {
       finished = false;
     }
@@ -68046,7 +68759,7 @@ var algorithms_default = 'body.an-active .an-algorithm,\nbody.phb-export .an-alg
 // src/main.ts
 var import_state3 = require("@codemirror/state");
 var Obs2 = __toESM(require("obsidian"));
-var import_obsidian16 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 
 // src/export/document.ts
 var TYPES2 = { "def": ["Definition", "definition", "def"], "thm": ["Theorem", "theorem", "thm"], "lem": ["Lemma", "lemma", "lem"], "prop": ["Proposition", "proposition", "prop", "prp"], "cor": ["Corollary", "corollary", "cor"], "claim": ["Claim", "claim", "clm"], "example": ["Example", "example", "ex", "exa", "exm"], "proof": ["Proof", "proof", "pf"], "remark": ["Remark", "remark", "rem", "rmk"], "axiom": ["Axiom", "axiom", "axm"], "assumption": ["Assumption", "assumption", "asm"], "exercise": ["Exercise", "exercise", "exr"], "conjecture": ["Conjecture", "conjecture", "cnj"], "hypothesis": ["Hypothesis", "hypothesis", "hyp"], "solution": ["Solution", "solution", "sol"] };
@@ -68114,7 +68827,7 @@ function scanSource(source, numbered = true, chapter = "") {
   });
   return result;
 }
-function setTitle(box, number = "") {
+function setTitle(box, number2 = "") {
   const key2 = canon2(box.getAttribute("data-callout"));
   if (!key2)
     return;
@@ -68122,9 +68835,9 @@ function setTitle(box, number = "") {
   if (!title)
     return;
   if (title.dataset.phbDecorated) {
-    const label4 = title.querySelector(".phb-type-label");
-    if (label4)
-      label4.textContent = TYPES2[key2][0] + (number ? " " + number : "");
+    const label5 = title.querySelector(".phb-type-label");
+    if (label5)
+      label5.textContent = TYPES2[key2][0] + (number2 ? " " + number2 : "");
     return;
   }
   if (/^(Definition|Theorem|Lemma|Proposition|Corollary|Claim|Example)\s+\d/i.test(title.textContent?.trim() || ""))
@@ -68132,16 +68845,16 @@ function setTitle(box, number = "") {
   const original = title.ownerDocument.win.createSpan();
   original.className = "phb-title-name";
   const text = (title.textContent || "").trim().toLowerCase();
-  const defaults = [...TYPES2[key2].map((x) => x.toLowerCase()), ""];
-  if (!defaults.includes(text))
+  const defaults2 = [...TYPES2[key2].map((x) => x.toLowerCase()), ""];
+  if (!defaults2.includes(text))
     while (title.firstChild)
       original.appendChild(title.firstChild);
   else
     title.replaceChildren();
-  const label3 = title.ownerDocument.win.createSpan();
-  label3.className = "phb-type-label";
-  label3.textContent = TYPES2[key2][0] + (number ? " " + number : "");
-  title.replaceChildren(label3, original);
+  const label4 = title.ownerDocument.win.createSpan();
+  label4.className = "phb-type-label";
+  label4.textContent = TYPES2[key2][0] + (number2 ? " " + number2 : "");
+  title.replaceChildren(label4, original);
   title.dataset.phbDecorated = "true";
 }
 function decorateWhole(root, numbered = true, chapter = "") {
@@ -68375,8 +69088,34 @@ function prepare(root, options = {}) {
     const subentries = entries.filter((e) => e.id !== chapters[0].querySelector("h1").id);
     holders.forEach((n) => n.replaceWith(makeToc(doc, subentries, headingMap)));
   }
-  addProbes(root, entries);
-  return { version: 1, prepared: true, title: options.title || chapters[0].dataset.title || t("\u6570\u5B66\u7B14\u8BB0"), book, entries, warnings };
+  const mediaEntries = [];
+  if (options.mediaLists) {
+    const lists = doc.win.createDiv();
+    lists.className = "an-media-lists";
+    for (const [selector, zh, en] of [[".an-figure", "\u63D2\u56FE\u76EE\u5F55", "List of figures"], [".an-table", "\u8868\u683C\u76EE\u5F55", "List of tables"], [".an-algorithm", "\u7B97\u6CD5\u76EE\u5F55", "List of algorithms"]]) {
+      const group = [];
+      for (const ch of chapters) for (const box of ch.querySelectorAll(selector)) {
+        const caption = box.querySelector(":scope > .callout-title,:scope > .an-diagram-caption,:scope > .an-algorithm-caption");
+        if (!caption || caption.hidden) continue;
+        const title = [...caption.querySelectorAll(".an-caption-label,.an-caption-text")].map((n) => n.textContent?.trim()).filter(Boolean).join(" ") || caption.textContent?.trim();
+        if (!title) continue;
+        if (!caption.id) caption.id = "an-index-caption-" + (mediaEntries.length + 1);
+        caption.classList.add("an-index-caption");
+        const entry = { id: caption.id, title, level: 1, path: ch.dataset.path };
+        headingMap.set(caption.id, caption.querySelector(".callout-title-inner") ?? caption);
+        group.push(entry);
+        mediaEntries.push(entry);
+      }
+      if (group.length) lists.appendChild(makeToc(doc, group, headingMap, language() === "zh" ? zh : en));
+    }
+    if (mediaEntries.length) {
+      const front = root.querySelector(".phb-frontmatter");
+      if (front) front.append(lists);
+      else (root.querySelector(".phb-toc") || chapters[0].querySelector("h1"))?.after(lists);
+    }
+  }
+  addProbes(root, [...entries, ...mediaEntries]);
+  return { version: 1, prepared: true, title: options.title || chapters[0].dataset.title || t("\u6570\u5B66\u7B14\u8BB0"), book, entries, mediaEntries, warnings };
 }
 function updatePages(root, positions) {
   root.querySelectorAll("[data-phb-page]").forEach((el) => {
@@ -68393,6 +69132,17 @@ var DEFAULTS2 = {
   ...engine_default.DEFAULTS,
   tocDepth: 3,
   exportFolder: "_exports",
+  proofTools: true,
+  pendingProofs: "[]",
+  excludedDependencies: "[]",
+  symbolBindings: "[]",
+  typography: "{}",
+  pdfArtifacts: "pdf",
+  pdfHeader: "off",
+  pdfFooter: "total",
+  pdfDuplex: false,
+  pdfLists: false,
+  pdfReview: false,
   livePreview: true,
   referencePreview: true,
   referencePreviewRowOnly: true,
@@ -68546,7 +69296,7 @@ function solveParagraph(items, width, finalReserve = 0, emergencyStretch = 0, ma
   }
   const finalStates = states.at(-1).filter((state) => !!state);
   if (!finalStates.length) return null;
-  const winner = finalStates.reduce((a, b) => a.score <= b.score ? a : b);
+  const winner = finalStates.reduce((a, b3) => a.score <= b3.score ? a : b3);
   const lines = [];
   for (let node = winner; node?.line; node = node.previous) lines.push(node.line);
   lines.reverse();
@@ -68584,7 +69334,7 @@ function intercharacterGap(left, right) {
   if (left.kind === "space" || right.kind === "space") return false;
   return (left.kind === "cjk" || right.kind === "cjk" || left.kind === "punct" && CJK_PUNCTUATION.test(left.text) || right.kind === "punct" && CJK_PUNCTUATION.test(right.text) || left.kind === "punct" && /[,;]/.test(left.text) && right.kind === "inline") && legalBoundary(left, right);
 }
-function formulaSpace(left, right, em, natural2) {
+function formulaSpace(left, right, em, natural2, gap) {
   if (!left.math && !right.math) return;
   const other = left.math ? right : left;
   if (!legalBoundary(left, right)) {
@@ -68592,30 +69342,50 @@ function formulaSpace(left, right, em, natural2) {
     return { type: "glue", width: 0, stretch: 0, shrink: 0, mathSpace: true, breakCost: KP_FORBIDDEN };
   }
   let width;
-  if (other.kind === "cjk") width = em * 0.2;
+  if (other.kind === "cjk") width = em * gap;
   else if (other.kind === "punct" && CJK_PUNCTUATION.test(other.text)) {
     width = /^[、。，．！？：；]$/u.test(other.text) ? 0 : em * 0.1;
   } else if (other.kind === "word" || other.math) width = natural2;
   else return;
   return { type: "glue", width, stretch: 0, shrink: 0, mathSpace: true };
 }
-function textItem(part, width, em, previous, next) {
+function textItem(part, width, em, previous, next, gap = 0.2) {
   if (part.kind === "space") {
     if (previous && next && !part.text.includes("	")) {
-      const gap = formulaSpace(previous, next, em, width);
-      if (gap) return gap;
+      const space = formulaSpace(previous, next, em, width, gap);
+      if (space) return space;
     }
     if (legalBoundary(previous, next)) return { type: "glue", width, stretch: Math.max(width * 0.65, em * 0.12), shrink: width * 0.4 };
   }
   return { type: "box", width };
 }
-function characterGap(em, left, right) {
-  return formulaSpace(left, right, em, 0) ?? { type: "glue", width: 0, stretch: em * 0.12, shrink: 0 };
+function characterGap(em, left, right, gap = 0.2, mixed = 0) {
+  const word = left.kind === "cjk" ? right : left;
+  if (mixed && (left.kind === "cjk" || right.kind === "cjk") && word.kind === "word" && /\p{Script=Latin}/u.test(word.text))
+    return { type: "glue", width: em * mixed, stretch: 0, shrink: 0, mathSpace: true };
+  return formulaSpace(left, right, em, 0, gap) ?? { type: "glue", width: 0, stretch: em * 0.12, shrink: 0 };
 }
 function needsMathSpacing(item) {
   return item.type === "glue" && item.mathSpace;
 }
 function fitProse(items, widths, reserve, em, math) {
+  if (items.length > 900) {
+    if (items.length > 3600) return null;
+    const lines = [];
+    let from = 0, demerits = 0;
+    for (let pass = 0; pass < 12; pass++) {
+      const end = Math.min(items.length, from + 900), last = end === items.length;
+      const result2 = fitProse(items.slice(from, end), from && Array.isArray(widths) ? widths[1] ?? widths[0] : widths, last ? reserve : 0, em, math);
+      if (!result2) return null;
+      const count = result2.lines.length - (last ? 0 : 2);
+      if (count < 1) return null;
+      for (const line of result2.lines.slice(0, count)) lines.push({ ...line, from: from + line.from, to: from + line.to });
+      demerits += result2.demerits;
+      if (last) return { lines, demerits };
+      from += result2.lines[count].from;
+    }
+    return null;
+  }
   const result = solveParagraph(items, widths, reserve, 0, math ? em : 0);
   if (result || !(math || reserve > 0 || Array.isArray(widths))) return result;
   return solveParagraph(items, widths, reserve, em * 2, math ? em : 0);
@@ -69115,8 +69885,8 @@ var LayoutRecorder = class {
 // src/typography/dom.ts
 var saved = /* @__PURE__ */ new WeakMap();
 var MAX_PARAGRAPHS = 120;
-var MAX_CHARACTERS = 4e3;
-var MAX_ITEMS2 = 900;
+var MAX_CHARACTERS = 8e3;
+var MAX_ITEMS2 = 3600;
 var MAX_TOTAL_ITEMS = 12e3;
 var EDITOR = '.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]';
 var EXCLUDED = '.an-algorithm,.callout[data-callout="algorithm"],table,li,figcaption,.phb-toc,.phb-frontmatter,.an-diagram-block,.an-diagram-caption,.callout-title,.an-media';
@@ -69211,11 +69981,11 @@ function availableWidths(p, width) {
   if (!title) return width;
   const win = p.ownerDocument.defaultView, style = win.getComputedStyle(title);
   if (style.cssFloat === "none") return width;
-  const box = p.getBoundingClientRect(), label3 = title.getBoundingClientRect();
-  if (label3.bottom <= box.top + 0.5 || label3.top >= box.bottom) return width;
+  const box = p.getBoundingClientRect(), label4 = title.getBoundingClientRect();
+  if (label4.bottom <= box.top + 0.5 || label4.top >= box.bottom) return width;
   const lineHeight = parseFloat(win.getComputedStyle(p).lineHeight);
-  if (style.cssFloat !== "left" || !Number.isFinite(lineHeight) || label3.top > box.top + 1 || label3.bottom > box.top + lineHeight + 1) return null;
-  const first = width - Math.max(0, label3.right - box.left + (parseFloat(style.marginRight) || 0));
+  if (style.cssFloat !== "left" || !Number.isFinite(lineHeight) || label4.top > box.top + 1 || label4.bottom > box.top + lineHeight + 1) return null;
+  const first = width - Math.max(0, label4.right - box.left + (parseFloat(style.marginRight) || 0));
   return first > 40 ? [first, width] : null;
 }
 function endReserve(p) {
@@ -69232,13 +70002,14 @@ function endReserve(p) {
 function measure(p, units, cache) {
   const style = p.ownerDocument.defaultView.getComputedStyle(p), em = parseFloat(style.fontSize) || 16;
   const before = p.getAttribute("class");
+  const spacing = gapSettings(style);
   const range = p.ownerDocument.createRange(), tokens = [];
   p.classList.add("an-kp-measure");
   try {
     if (p.ownerDocument.defaultView.getComputedStyle(p).whiteSpace !== "nowrap") return null;
     for (let index = 0; index < units.length; index++) {
       const unit = units[index], previous = units[index - 1], next = units[index + 1];
-      if (previous && intercharacterGap(previous, unit)) tokens.push({ item: characterGap(em, previous, unit) });
+      if (previous && intercharacterGap(previous, unit)) tokens.push({ item: characterGap(em, previous, unit, spacing.gap, spacing.mixed) });
       if (unit.kind === "inline") {
         const element = unit.node;
         const pieces = unit.math && formulaPieces(element, cache);
@@ -69256,7 +70027,7 @@ function measure(p, units, cache) {
         range.setStart(unit.node, unit.start);
         range.setEnd(unit.node, unit.end);
         const width = range.getBoundingClientRect().width;
-        tokens.push({ item: textItem(unit, width, em, previous, next), unit });
+        tokens.push({ item: textItem(unit, width, em, previous, next, spacing.gap), unit });
       }
       if (tokens.length > MAX_ITEMS2) return null;
     }
@@ -69584,8 +70355,8 @@ function titleRecord(box, r, graph2) {
   const proofLink = r.key === "proof" ? r.title?.match(/^\[\[([^\]]+)\]\]$/) : null;
   const proofTarget = proofLink && graph2?.resolve(proofLink[1].split("|")[0], r.path);
   setClass(box, "an-proof-reference", !!proofTarget && proofTarget.kind === "theorem");
-  let label3 = inner.querySelector(":scope > .phb-type-label");
-  if (!label3) {
+  let label4 = inner.querySelector(":scope > .phb-type-label");
+  if (!label4) {
     const original = box.ownerDocument.win.createSpan();
     original.className = "phb-title-name";
     const defaultTitle = engine_default.typeNames(r.key, graph2?.settings).map((x) => x.toLowerCase()).includes(inner.textContent.trim().toLowerCase());
@@ -69594,13 +70365,13 @@ function titleRecord(box, r, graph2) {
         original.appendChild(inner.firstChild);
     else
       inner.replaceChildren();
-    label3 = box.ownerDocument.win.createSpan();
-    label3.className = "phb-type-label";
-    inner.replaceChildren(label3, original);
+    label4 = box.ownerDocument.win.createSpan();
+    label4.className = "phb-type-label";
+    inner.replaceChildren(label4, original);
   }
   const text = engine_default.labelName(r.key, graph2?.settings) + (box.classList.contains("an-proof-reference") ? " of" : "") + (r.number ? " " + r.number : "");
-  if (label3.textContent !== text)
-    label3.textContent = text;
+  if (label4.textContent !== text)
+    label4.textContent = text;
   if (proofTarget && proofTarget.kind === "theorem" && (!graph2?.settings.respectAliases || !proofLink[1].includes("|"))) {
     const link2 = inner.querySelector("a.internal-link,a[data-href]");
     const reference = engine_default.refText(proofTarget, graph2.settings);
@@ -69619,21 +70390,21 @@ function mediaRecord(box, r, settings = engine_default.DEFAULTS) {
   const inner = box.querySelector(":scope > :is(.callout-title,.an-diagram-caption) > .callout-title-inner");
   if (!inner)
     return;
-  let label3 = inner.querySelector(":scope > .an-caption-label");
-  if (!label3) {
+  let label4 = inner.querySelector(":scope > .an-caption-label");
+  if (!label4) {
     const original = box.ownerDocument.win.createSpan();
     original.className = "an-caption-text";
     const isDefault = !r.title?.trim();
     if (!isDefault)
       while (inner.firstChild)
         original.appendChild(inner.firstChild);
-    label3 = box.ownerDocument.win.createSpan();
-    label3.className = "an-caption-label";
-    inner.replaceChildren(label3, original);
+    label4 = box.ownerDocument.win.createSpan();
+    label4.className = "an-caption-label";
+    inner.replaceChildren(label4, original);
   }
   const text = r.kind === "subfigure" ? r.subletter ? "(" + r.subletter + ")" : r.number || "" : engine_default.labelName(r.kind, settings) + (r.number ? " " + r.number : "");
-  if (label3.textContent !== text)
-    label3.textContent = text;
+  if (label4.textContent !== text)
+    label4.textContent = text;
   if (r.kind === "figure") {
     const content = box.querySelector(":scope > .callout-content");
     if (!content)
@@ -69656,7 +70427,7 @@ function mathRecord(mjx, r, note, graph2) {
   if (!r || editableLiveNode(mjx))
     return false;
   const display = "kind" in r;
-  const tex = display ? engine_default.taggedTex(r, (label3) => graph2.resolveLabel(label3, note.path), true) : engine_default.referenceTex(r.tex, (label3) => graph2.resolveLabel(label3, note.path), true);
+  const tex = display ? engine_default.taggedTex(r, (label4) => graph2.resolveLabel(label4, note.path), true) : engine_default.referenceTex(r.tex, (label4) => graph2.resolveLabel(label4, note.path), true);
   if (!display && tex === r.tex && !mjx.dataset.anMath) return false;
   const signature = JSON.stringify([tex, display ? r.number : ""]);
   if (mjx.dataset.anMath === signature)
@@ -69671,10 +70442,10 @@ function mathRecord(mjx, r, note, graph2) {
   for (const a of mjx.querySelectorAll("a")) {
     const href = a.getAttribute("href") || a.getAttribute("xlink:href") || "";
     if (!href.startsWith("an-eqref:")) continue;
-    const label3 = engine_default.decodeLabel(href.slice("an-eqref:".length));
-    if (!label3)
+    const label4 = engine_default.decodeLabel(href.slice("an-eqref:".length));
+    if (!label4)
       continue;
-    a.dataset.anEqref = label3;
+    a.dataset.anEqref = label4;
     a.removeAttribute("href");
     a.removeAttribute("xlink:href");
     a.classList.add("an-eqref");
@@ -69744,7 +70515,11 @@ function renderFragment(el, note, graph2, infoFor) {
   for (const mjx of allNodes(el, 'mjx-container:not([display="true"])')) {
     if (mjx.closest(".an-algorithm,.an-diagram-block,.an-reference-preview,.an-kp-continuation")) continue;
     const r = pick(mjx, note.inlineMath || []);
-    if (r) mathChanged = mathRecord(mjx, r, note, graph2) || mathChanged;
+    if (r) {
+      mathChanged = mathRecord(mjx, r, note, graph2) || mathChanged;
+      const wrapper = mjx.closest(".math");
+      if (wrapper && !editableLiveNode(wrapper) && !mjx.querySelector("mjx-math[data-latex]")) setAttribute(wrapper, "data-an-tex", r.tex);
+    }
   }
   markMathContinuations(el, note, infoFor);
   if (mathChanged)
@@ -69779,12 +70554,12 @@ function createLiveExtension(plugin) {
   const refresh = import_state.StateEffect.define();
   plugin.refreshEffect = refresh;
   class LinkWidget extends import_view.WidgetType {
-    constructor(label3, raw, path, offset) {
+    constructor(label4, raw, path, offset) {
       super();
-      Object.assign(this, { label: label3, raw, path, offset });
+      Object.assign(this, { label: label4, raw, path, offset });
     }
-    eq(b) {
-      return this.label === b.label && this.raw === b.raw && this.path === b.path && this.offset === b.offset;
+    eq(b3) {
+      return this.label === b3.label && this.raw === b3.raw && this.path === b3.path && this.offset === b3.offset;
     }
     toDOM(view) {
       const a = view.dom.ownerDocument.win.createEl("a");
@@ -69917,7 +70692,7 @@ function createLiveExtension(plugin) {
         const eq = note.equations.find((r) => r.line <= line && r.endLine >= line);
         if (eq && !node.matches(".callout"))
           return { lineStart: eq.line, lineEnd: eq.endLine };
-        const box = note.callouts.filter((r) => r.line <= line && r.endLine >= line).sort((a, b) => b.depth - a.depth)[0];
+        const box = note.callouts.filter((r) => r.line <= line && r.endLine >= line).sort((a, b3) => b3.depth - a.depth)[0];
         return { lineStart: box?.line ?? line, lineEnd: box?.endLine ?? line };
       };
       this.observer.disconnect();
@@ -70001,7 +70776,7 @@ function createLiveExtension(plugin) {
 // src/typography/live.ts
 var import_state2 = require("@codemirror/state");
 var import_view2 = require("@codemirror/view");
-var import_obsidian6 = require("obsidian");
+var import_obsidian8 = require("obsidian");
 
 // src/typography/prose.ts
 function hasTablePipe(text) {
@@ -70018,7 +70793,7 @@ function hasTablePipe(text) {
 function proseLines(state) {
   const lines = [];
   if (state.doc.length > 3e5) return lines;
-  let frontmatter2 = state.doc.line(1).text.trim() === "---", fence = "", math = false, previousDepth = -1, previousProse = false, algorithmDepth = 0, list = false, htmlEnd = null;
+  let frontmatter2 = state.doc.line(1).text.trim() === "---", fence = "", math = false, previousDepth = -1, previousProse = false, algorithmDepth = 0, list2 = false, htmlEnd = null;
   for (let n = 1; n <= state.doc.lines; n++) {
     const line = state.doc.line(n), quote3 = line.text.match(/^(?: {0,3}> ?)+/), depth = quote3?.[0].match(/>/g)?.length || 0;
     const text = line.text.slice(quote3?.[0].length || 0);
@@ -70029,8 +70804,8 @@ function proseLines(state) {
       previousDepth = depth;
       continue;
     }
-    if (!text.trim() || depth !== previousDepth) list = false;
-    if (/^\s*(?:[-+*]\s|\d+[.)]\s)/.test(text)) list = true;
+    if (!text.trim() || depth !== previousDepth) list2 = false;
+    if (/^\s*(?:[-+*]\s|\d+[.)]\s)/.test(text)) list2 = true;
     if (frontmatter2) {
       if (n > 1 && /^(---|\.\.\.)\s*$/.test(text)) frontmatter2 = false;
       continue;
@@ -70068,7 +70843,7 @@ function proseLines(state) {
       continue;
     }
     if (/^\^[\w-]+\s*$/.test(text) && previousDepth === depth) continue;
-    if (list || !text.trim() || /^\s|^(?:#{1,6}\s|\[!|\^[\w-]+\s*$|[-+*]\s|\d+[.)]\s|[-=_*]{3,}\s*$|!\[)/.test(text) || hasTablePipe(text)) {
+    if (list2 || !text.trim() || /^\s|^(?:#{1,6}\s|\[!|\^[\w-]+\s*$|[-+*]\s|\d+[.)]\s|[-=_*]{3,}\s*$|!\[)/.test(text) || hasTablePipe(text)) {
       previousProse = false;
       previousDepth = depth;
       continue;
@@ -70122,20 +70897,28 @@ var mathTheme = import_view2.EditorView.baseTheme(Object.fromEntries(
     }
   ])
 ));
+function markup(text, math) {
+  const all = [...math];
+  for (const m of text.matchAll(/(?<!!)\[\[[^\]\n]{1,200}\]\]|\*\*[^*\n]{1,180}\*\*|\*[^*\n]{1,180}\*|__[^_\n]{1,180}__|\[[^\]\n]{1,140}\]\([^)\n]{1,450}\)/g)) {
+    const from = m.index, to = from + m[0].length;
+    if (!math.some((span) => span.from < to && span.to > from)) all.push({ from, to, rich: true });
+  }
+  return all.sort((a, b3) => a.from - b3.from);
+}
 function paragraphParts(text, math) {
   const parts = [];
   let start = 0;
   for (const span of math) {
-    if (!span.closed || span.display) return null;
+    if (!("rich" in span) && (!span.closed || span.display)) return null;
     parts.push(...textParts(text.slice(start, span.from), start));
-    parts.push({ kind: "inline", math: true, start: span.from, end: span.to, text: "" });
+    parts.push({ kind: "inline", math: !("rich" in span), start: span.from, end: span.to, text: "" });
     start = span.to;
   }
   parts.push(...textParts(text.slice(start), start));
   return parts;
 }
 function eligible(text, math) {
-  if (text.length > 3e3 || text.length < (math.length ? 3 : 80) || /^\s|^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)|\s{2}$/.test(text)) return false;
+  if (text.length > 8e3 || text.length < 3 || /^\s|^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)|\s{2}$/.test(text)) return false;
   let from = 0;
   const unsupported = /[#>*_`[\]$\\|<>&\u00a0\u202f\u2060\ufeff\t\p{Script=Arabic}\p{Script=Hebrew}\u202a-\u202e\u2066-\u2069]/u;
   for (const span of math) {
@@ -70151,7 +70934,7 @@ function standalone(state, from) {
 function active2(state, plan) {
   return state.selection.ranges.some((range) => range.from <= plan.to && range.to >= plan.from);
 }
-function planParagraph(text, offset, width, context, em, indent, letterSpacing, wordSpacing, math, elements, cache, key2) {
+function planParagraph(text, offset, width, context, em, indent, letterSpacing, wordSpacing, math, elements, cache, key2, view, spacing) {
   if (!Intl.Segmenter) return null;
   const parts = paragraphParts(text, math);
   if (!parts) return null;
@@ -70160,8 +70943,20 @@ function planParagraph(text, offset, width, context, em, indent, letterSpacing, 
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i], previous = parts[i - 1], next = parts[i + 1];
     const { start: from, end: to } = part;
-    if (previous && intercharacterGap(previous, part)) tokens.push({ from, to: from, item: characterGap(em, previous, part) });
+    if (previous && intercharacterGap(previous, part)) tokens.push({ from, to: from, item: characterGap(em, previous, part, spacing.gap, spacing.mixed) });
     if (part.kind === "inline") {
+      if (!part.math) {
+        const range = view.dom.ownerDocument.createRange();
+        const a = view.domAtPos(offset + from), z = view.domAtPos(offset + to);
+        range.setStart(a.node, a.offset);
+        range.setEnd(z.node, z.offset);
+        const rects = [...range.getClientRects()].filter((r) => r.width > 0);
+        if (!rects.length || rects.some((r) => r.top >= rects[0].bottom || r.bottom <= rects[0].top)) return null;
+        const size = range.getBoundingClientRect().width;
+        if (!(size > 0) || size > width) return null;
+        tokens.push({ from, to, item: { type: "box", width: size } });
+        continue;
+      }
       const element = elements[formula++];
       const pieces = formulaPieces(element, cache);
       if (pieces) {
@@ -70179,10 +70974,10 @@ function planParagraph(text, offset, width, context, em, indent, letterSpacing, 
       continue;
     }
     const natural2 = context.measureText(part.text).width + (!("letterSpacing" in context) ? [...new Intl.Segmenter(void 0, { granularity: "grapheme" }).segment(part.text)].length * letterSpacing : 0) + (!("wordSpacing" in context) && part.kind === "space" ? part.text.length * wordSpacing : 0);
-    tokens.push({ from, to, item: textItem(part, natural2, em, previous, next) });
+    tokens.push({ from, to, item: textItem(part, natural2, em, previous, next, spacing.gap) });
   }
-  if (tokens.length > 900) return null;
-  const solution = fitProse(tokens.map((token) => token.item), [width - indent - 1, width - 1], 0, em, math.length > 0);
+  if (tokens.length > 3600) return null;
+  const solution = fitProse(tokens.map((token) => token.item), [width - indent - 1, width - 1], 0, em, elements.length > 0);
   if (!solution || solution.lines.length < 2 && !tokens.some((token) => needsMathSpacing(token.item))) return null;
   const decorations = [];
   const splits = /* @__PURE__ */ new Map();
@@ -70217,8 +71012,8 @@ function planParagraph(text, offset, width, context, em, indent, letterSpacing, 
   return { from: offset, to: offset + text.length, key: key2, decorations };
 }
 function createLiveParagraphExtension(plugin) {
-  const enabled = (state) => plugin.settings.kpLivePreview && !plugin.previewPaused && !!state.field(import_obsidian6.editorLivePreviewField, false);
-  const needsProse = (state) => !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent) && !!state.field(import_obsidian6.editorLivePreviewField, false);
+  const enabled = (state) => plugin.settings.kpLivePreview && !plugin.previewPaused && !!state.field(import_obsidian8.editorLivePreviewField, false);
+  const needsProse = (state) => !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent || !!plugin.settings.typography && plugin.settings.typography !== "{}") && !!state.field(import_obsidian8.editorLivePreviewField, false);
   const inactive = { plans: [], decorations: import_view2.Decoration.none, prose: [], indent: false };
   const decorate = (state, prose, plans) => {
     const ranges = enabled(state) ? plans.filter((plan) => !active2(state, plan)).flatMap((plan) => plan.decorations) : [];
@@ -70342,7 +71137,7 @@ function createLiveParagraphExtension(plugin) {
         if (row.from > view.viewport.to) break;
         if (row.from < view.viewport.from) continue;
         const paragraph2 = state.doc.lineAt(row.from);
-        if (paragraph2.length > 3e3 || !standalone(state, row.from)) continue;
+        if (paragraph2.length > 8e3 || !standalone(state, row.from)) continue;
         const dom = view.domAtPos(row.from + 1).node;
         const element = (dom.nodeType === 1 ? dom : dom.parentElement)?.closest(".cm-line");
         if (!element || element.closest(".callout,.cm-codeblock") || !view.visibleRanges.some((r) => r.from <= paragraph2.to && r.to >= row.from)) continue;
@@ -70352,7 +71147,8 @@ function createLiveParagraphExtension(plugin) {
         }
         const text = paragraph2.text;
         const math = text.includes("$") ? scanMath(text, true) : [];
-        if (!eligible(text, math)) {
+        const spans = markup(text, math);
+        if (!eligible(text, spans)) {
           setParagraphStatus(element, "unsupported-content");
           continue;
         }
@@ -70373,10 +71169,13 @@ function createLiveParagraphExtension(plugin) {
           setParagraphStatus(element, "narrow");
           continue;
         }
+        const spacing = gapSettings(style);
         const key2 = JSON.stringify([
           text,
           width,
           indent,
+          spacing,
+          style.getPropertyValue("--an-math-size"),
           style.font,
           style.fontFamily,
           style.fontSize,
@@ -70413,10 +71212,12 @@ function createLiveParagraphExtension(plugin) {
           indent,
           letterSpacing,
           wordSpacing,
-          math,
+          spans,
           elements,
           this.formulas,
-          key2
+          key2,
+          view,
+          spacing
         );
         if (plan) plans.push(plan);
         else this.skipped.set(element, key2);
@@ -70437,11 +71238,11 @@ function createLiveParagraphExtension(plugin) {
       this.view.dom.ownerDocument.fonts?.removeEventListener("loadingdone", this.fonts);
     }
   });
-  return [field, worker, mathTheme, import_view2.EditorView.editorAttributes.of((view) => ({ class: [enabled(view.state) ? "an-kp-native-justify" : "", !plugin.previewPaused && plugin.settings.paragraphIndent && view.state.field(import_obsidian6.editorLivePreviewField, false) ? "an-prose-indent-enabled" : ""].filter(Boolean).join(" ") }))];
+  return [field, worker, mathTheme, import_view2.EditorView.editorAttributes.of((view) => ({ class: [enabled(view.state) ? "an-kp-native-justify" : "", !plugin.previewPaused && plugin.settings.paragraphIndent && view.state.field(import_obsidian8.editorLivePreviewField, false) ? "an-prose-indent-enabled" : ""].filter(Boolean).join(" ") }))];
 }
 
 // src/ui/book.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian10 = require("obsidian");
 
 // src/workspace/audit.ts
 function anchorLines(note) {
@@ -70472,34 +71273,34 @@ function auditReferences(graph2, options = {}) {
     for (const ref of note.refs) {
       if (/^[a-z][a-z0-9+.-]*:/i.test(ref.file)) continue;
       const targetPath = !ref.file ? path : options.resolve?.(ref.file, path) || engine_default.resolvePath(ref.file, path, paths);
-      const add = (code) => issues.push({ code, path, line: ref.line, detail: ref.raw });
+      const add2 = (code) => issues.push({ code, path, line: ref.line, detail: ref.raw });
       if (!targetPath) {
         const name = ref.file.replace(/\.md$/i, "");
         const matching = [...paths].filter((p) => p.replace(/\.md$/i, "").split("/").pop() === name);
-        add(matching.length > 1 ? "ambiguous-file" : "missing-file");
+        add2(matching.length > 1 ? "ambiguous-file" : "missing-file");
         continue;
       }
       const target = graph2.notes.get(targetPath);
       if (!target) {
-        add("excluded-file");
+        add2("excluded-file");
         continue;
       }
       const hits = anchors.get(targetPath)?.get(ref.block);
       if ((hits?.length || 0) > 1 || target.blocks.has(ref.block) && target.blocks.get(ref.block) === null) {
-        add("ambiguous-block");
+        add2("ambiguous-block");
         continue;
       }
       const exists = hits?.length || target.blocks.get(ref.block) || options.externalBlock?.(targetPath, ref.block);
       if (!exists) {
-        add("missing-block");
+        add2("missing-block");
         continue;
       }
       const record = target.blocks.get(ref.block);
-      if (record?.kind === "equation" && !engine_default.referenceNumber(record, ref.block)) add("unnumbered-target");
-      if (options.book && !selected.has(targetPath)) add("outside-book");
+      if (record?.kind === "equation" && !engine_default.referenceNumber(record, ref.block)) add2("unnumbered-target");
+      if (options.book && !selected.has(targetPath)) add2("outside-book");
     }
   }
-  return issues.sort((a, b) => a.path.localeCompare(b.path) || a.line - b.line || a.code.localeCompare(b.code));
+  return issues.sort((a, b3) => a.path.localeCompare(b3.path) || a.line - b3.line || a.code.localeCompare(b3.code));
 }
 function auditLabel(code) {
   switch (code) {
@@ -70525,7 +71326,7 @@ function auditLabel(code) {
 }
 
 // src/ui/workspace-tools.ts
-var import_obsidian7 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 
 // src/workspace/catalog.ts
 var CATALOG_START = "<!-- academic-notes:index:start";
@@ -70565,11 +71366,11 @@ function readCatalog(source) {
   if (data?.version !== 1 || !["note", "folder", "vault", "book"].includes(data.scope) || typeof data.source !== "string" || data.source.length > 2e3 || !["type", "file"].includes(data.group) || typeof data.unnumbered !== "boolean" || !Array.isArray(data.types) || data.types.length > 100 || data.types.some((key2) => typeof key2 !== "string" || !/^[a-z][a-z0-9-]{0,39}$/.test(key2)) || data.folder !== void 0 && (typeof data.folder !== "string" || data.folder.length > 2e3) || data.generatedAt !== void 0 && (typeof data.generatedAt !== "string" || !Number.isFinite(Date.parse(data.generatedAt)))) throw new Error(t("\u7D22\u5F15\u914D\u7F6E\u65E0\u6548\u3002"));
   return data;
 }
-var label2 = (text) => text.replace(/[\r\n|[\]<>]/g, " ").trim();
+var label3 = (text) => text.replace(/[\r\n|[\]<>]/g, " ").trim();
 function link(path, fragment, text) {
   const target = path.replace(/\.md$/i, "") + fragment;
-  if (/[[\]|#]/.test(path)) return `[${label2(text)}](<${encodeURI(path).replace(/#/g, "%23").replace(/\[/g, "%5B").replace(/\]/g, "%5D")}${fragment ? "#" + encodeURIComponent(fragment.slice(1)) : ""}>)`;
-  return `[[${target.replace(/\]/g, "")}|${label2(text)}]]`;
+  if (/[[\]|#]/.test(path)) return `[${label3(text)}](<${encodeURI(path).replace(/#/g, "%23").replace(/\[/g, "%5B").replace(/\]/g, "%5D")}${fragment ? "#" + encodeURIComponent(fragment.slice(1)) : ""}>)`;
+  return `[[${target.replace(/\]/g, "")}|${label3(text)}]]`;
 }
 function catalogBody(graph2, options, paths, destination) {
   const groups = /* @__PURE__ */ new Map();
@@ -70583,9 +71384,9 @@ function catalogBody(graph2, options, paths, destination) {
       const id2 = record.ids.find((id3) => note.blocks.get(id3) === record && note.anchors?.get(id3)?.length === 1);
       const heading = [...note.headings].reverse().find((h) => h.line < record.line);
       const name = `${engine_default.labelName(record.key, graph2.settings)}${record.number ? " " + record.number : ""}`;
-      const title = record.title ? " \u2014 " + label2(engine_default.plain(record.title)) : "";
+      const title = record.title ? " \u2014 " + label3(engine_default.plain(record.title)) : "";
       const target = link(path, id2 ? "#^" + id2 : heading ? "#" + heading.title.replace(/[|[\]]/g, "") : "", name);
-      const context = options.group === "type" ? ` \xB7 ${label2(path.replace(/\.md$/i, ""))}` : "";
+      const context = options.group === "type" ? ` \xB7 ${label3(path.replace(/\.md$/i, ""))}` : "";
       const hint = id2 ? "" : " \xB7 " + t("\u65E0\u5757\u6807\u7B7E\uFF0C\u8DF3\u8F6C\u81F3\u7AE0\u8282\u6216\u7B14\u8BB0");
       const key2 = options.group === "type" ? engine_default.labelName(record.key, graph2.settings) : path.replace(/\.md$/i, "");
       if (!groups.has(key2)) groups.set(key2, []);
@@ -70595,7 +71396,7 @@ function catalogBody(graph2, options, paths, destination) {
     }
   }
   const summary = t("\u5171 {0} \u9879\uFF1B\u5176\u4E2D {1} \u9879\u6CA1\u6709\u552F\u4E00\u5757\u6807\u7B7E\uFF0C\u4F7F\u7528\u7AE0\u8282\u6216\u7B14\u8BB0\u94FE\u63A5\u3002", count, approximate);
-  const content = [...groups].map(([name, lines]) => `## ${label2(name)}
+  const content = [...groups].map(([name, lines]) => `## ${label3(name)}
 
 ${lines.join("\n")}`).join("\n\n");
   return `${summary}
@@ -70651,7 +71452,7 @@ function exportProfile(settings) {
   const copy2 = { ...settings };
   engine_default.migrateReferenceFormats(copy2);
   migratePaletteSettings(copy2);
-  return JSON.stringify({ kind: "academic-notes-style", version: 1, settings: shared(copy2) }, null, 2);
+  return JSON.stringify({ kind: "academic-notes-style", version: 1, settings: shared(copy2), ...copy2.typography !== "{}" ? { typography: typography(copy2.typography) } : {} }, null, 2);
 }
 function parseProfile(raw) {
   if (raw.length > 7e5) throw new Error(t("\u65B9\u6848\u6587\u4EF6\u8FC7\u5927\uFF0C\u6700\u591A\u5141\u8BB8 700 KB \u6587\u672C\u3002"));
@@ -70661,7 +71462,9 @@ function parseProfile(raw) {
   } catch {
     throw new Error(t("\u65B9\u6848\u4E0D\u662F\u6709\u6548\u7684 JSON\u3002"));
   }
-  if (!object2(data) || data.kind !== "academic-notes-style" || data.version !== 1 || !object2(data.settings) || Object.keys(data).some((key2) => !["kind", "version", "settings"].includes(key2))) throw new Error(t("\u65B9\u6848\u683C\u5F0F\u6216\u7248\u672C\u4E0D\u53D7\u652F\u6301\u3002"));
+  if (!object2(data) || data.kind !== "academic-notes-style" || data.version !== 1 || !object2(data.settings) || Object.keys(data).some((key2) => !["kind", "version", "settings", "typography"].includes(key2))) throw new Error(t("\u65B9\u6848\u683C\u5F0F\u6216\u7248\u672C\u4E0D\u53D7\u652F\u6301\u3002"));
+  const type = data.typography === void 0 ? void 0 : typography(JSON.stringify(data.typography));
+  if (type && stable(type) !== stable(data.typography)) throw new Error(t("\u65B9\u6848\u8BBE\u7F6E\u503C\u65E0\u6548\uFF1A{0}", "typography"));
   const input = data.settings, allowed = [...JSON_FIELDS, ...VALUE_FIELDS];
   if (Object.keys(input).length !== allowed.length || Object.keys(input).some((key2) => !allowed.includes(key2))) throw new Error(t("\u65B9\u6848\u542B\u6709\u7F3A\u5931\u6216\u4E0D\u5141\u8BB8\u7684\u8BBE\u7F6E\u9879\u3002"));
   const candidate = { ...DEFAULTS2 };
@@ -70677,7 +71480,7 @@ function parseProfile(raw) {
   const canonical = shared(candidate);
   if (stable(input) !== stable(canonical) || selectedPalette(candidate, "light") !== candidate.lightPalette || selectedPalette(candidate, "dark") !== candidate.darkPalette)
     throw new Error(t("\u65B9\u6848\u5305\u542B\u65E0\u6548\u7684\u73AF\u5883\u3001\u989C\u8272\u3001\u56FE\u6807\u6216\u914D\u8272\u5F15\u7528\u3002"));
-  return { kind: "academic-notes-style", version: 1, settings: canonical };
+  return { kind: "academic-notes-style", version: 1, settings: canonical, ...type ? { typography: type } : {} };
 }
 function mergeMap(local, incoming, replace) {
   return replace ? { ...local, ...incoming } : { ...incoming, ...local };
@@ -70694,6 +71497,7 @@ function mergeProfile(settings, profile, replace, activate) {
     } else result[key2] = JSON.stringify(mergeMap(local[key2], input[key2], replace));
   }
   if (activate) for (const key2 of VALUE_FIELDS) Object.assign(result, { [key2]: input[key2] });
+  if (activate && profile.typography) result.typography = JSON.stringify(profile.typography);
   parseProfile(JSON.stringify({ kind: "academic-notes-style", version: 1, settings: {
     ...Object.fromEntries(VALUE_FIELDS.map((key2) => [key2, result[key2]])),
     ...Object.fromEntries(JSON_FIELDS.map((key2) => [key2, JSON.parse(result[key2])]))
@@ -70705,6 +71509,7 @@ function profileSummary(profile, settings) {
   const environmentSettings = { customEnvironments: JSON.stringify(incoming.customEnvironments), referenceOverrides: JSON.stringify(incoming.referenceOverrides) };
   const palettes = customPalettes(JSON.stringify(incoming.customPalettes));
   const entries = [];
+  if (profile.typography) entries.push({ name: t("\u6B63\u6587\u4E0E\u6570\u5B66\u6392\u7248"), conflict: stable(profile.typography) !== stable(typography(settings.typography)) });
   for (const key2 of JSON_FIELDS) {
     for (const [name, value] of Object.entries(incoming[key2])) {
       if (key2 === "paletteAppearance") {
@@ -70720,7 +71525,7 @@ function scopeOptions() {
   return { note: t("\u5F53\u524D\u7B14\u8BB0"), folder: t("\u5F53\u524D\u6587\u4EF6\u5939\u53CA\u5B50\u6587\u4EF6\u5939"), vault: t("\u6574\u4E2A\u5E93"), book: t("\u5F53\u524D phb-book \u6E05\u5355") };
 }
 async function scopedPaths(plugin, scope, source, savedFolder) {
-  const paths = [...plugin.graph.notes.keys()].sort((a, b) => a.localeCompare(b));
+  const paths = [...plugin.graph.notes.keys()].sort((a, b3) => a.localeCompare(b3));
   if (scope === "vault") return new Set(paths);
   if (scope === "folder") {
     const folder = savedFolder === void 0 ? source.slice(0, source.lastIndexOf("/") + 1) : savedFolder ? savedFolder + "/" : "";
@@ -70728,7 +71533,7 @@ async function scopedPaths(plugin, scope, source, savedFolder) {
   }
   if (scope === "book") {
     const file = plugin.app.vault.getAbstractFileByPath(source);
-    if (!(file instanceof import_obsidian7.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
+    if (!(file instanceof import_obsidian9.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
     const selection = await plugin.resolveSelection(true, file);
     return new Set(selection.files.map((entry) => entry.file.path));
   }
@@ -70737,10 +71542,10 @@ async function scopedPaths(plugin, scope, source, savedFolder) {
 }
 async function openLine(plugin, issue) {
   const file = plugin.app.vault.getAbstractFileByPath(issue.path);
-  if (!(file instanceof import_obsidian7.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
+  if (!(file instanceof import_obsidian9.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
   const leaf = plugin.app.workspace.getLeaf(false);
   await leaf.openFile(file, { active: true, eState: { line: issue.line } });
-  if (leaf.view instanceof import_obsidian7.MarkdownView) {
+  if (leaf.view instanceof import_obsidian9.MarkdownView) {
     leaf.view.setEphemeralState({ line: issue.line });
     if (leaf.view.getMode() === "source") {
       const from = { line: issue.line, ch: 0 };
@@ -70749,7 +71554,7 @@ async function openLine(plugin, issue) {
     }
   }
 }
-var ReferenceAuditModal = class extends import_obsidian7.Modal {
+var ReferenceAuditModal = class extends import_obsidian9.Modal {
   constructor(plugin) {
     super(plugin.app);
     this.plugin = plugin;
@@ -70762,10 +71567,10 @@ var ReferenceAuditModal = class extends import_obsidian7.Modal {
   onOpen() {
     this.titleEl.setText(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528"));
     this.contentEl.createEl("p", { text: t("\u68C0\u67E5\u5757\u5F15\u7528\u3001\u91CD\u590D\u6807\u7B7E\u3001\u624B\u52A8\u7F16\u53F7\u51B2\u7A81\u548C\u5408\u8BA2\u672C\u8303\u56F4\uFF1B\u4E0D\u4F1A\u4FEE\u6539\u7B14\u8BB0\u3002") });
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u68C0\u67E5\u8303\u56F4")).addDropdown((d) => d.addOptions(scopeOptions()).setValue(this.selectionScope).onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u68C0\u67E5\u8303\u56F4")).addDropdown((d) => d.addOptions(scopeOptions()).setValue(this.selectionScope).onChange((value) => {
       this.selectionScope = value;
-    })).addButton((b) => b.setButtonText(t("\u5F00\u59CB\u68C0\u67E5")).setCta().onClick(async () => {
-      b.setDisabled(true);
+    })).addButton((b3) => b3.setButtonText(t("\u5F00\u59CB\u68C0\u67E5")).setCta().onClick(async () => {
+      b3.setDisabled(true);
       try {
         await this.plugin.rebuild();
         const paths = await scopedPaths(this.plugin, this.selectionScope, this.source);
@@ -70775,17 +71580,17 @@ var ReferenceAuditModal = class extends import_obsidian7.Modal {
           resolve: (name, here) => this.plugin.resolver(name, here),
           externalBlock: (path, id2) => {
             const file = this.app.vault.getAbstractFileByPath(path);
-            return file instanceof import_obsidian7.TFile && !!this.app.metadataCache.getFileCache(file)?.blocks?.[id2];
+            return file instanceof import_obsidian9.TFile && !!this.app.metadataCache.getFileCache(file)?.blocks?.[id2];
           }
         });
         this.showResults();
       } catch (error) {
         this.plugin.fail(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528"), error);
       } finally {
-        b.setDisabled(false);
+        b3.setDisabled(false);
       }
     }));
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u7B5B\u9009\u7ED3\u679C")).addText((input) => input.onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u7B5B\u9009\u7ED3\u679C")).addText((input) => input.onChange((value) => {
       this.filter = value.toLocaleLowerCase();
       this.showResults();
     }));
@@ -70797,12 +71602,12 @@ var ReferenceAuditModal = class extends import_obsidian7.Modal {
     const visible2 = this.issues.filter((issue) => [issue.path, issue.detail, auditLabel(issue.code)].join(" ").toLocaleLowerCase().includes(this.filter));
     this.results.createEl("p", { text: this.issues.length ? t("\u53D1\u73B0 {0} \u9879\uFF0C\u5F53\u524D\u663E\u793A {1} \u9879\u3002", this.issues.length, Math.min(visible2.length, 200)) : t("\u672A\u53D1\u73B0\u5757\u5F15\u7528\u6216\u7F16\u53F7\u51B2\u7A81\u3002") });
     for (const issue of visible2.slice(0, 200)) {
-      const row = new import_obsidian7.Setting(this.results).setName(auditLabel(issue.code)).setDesc(`${issue.path}:${issue.line + 1} \xB7 ${issue.detail}`);
-      row.addButton((b) => b.setButtonText(t("\u5B9A\u4F4D")).onClick(() => {
+      const row = new import_obsidian9.Setting(this.results).setName(auditLabel(issue.code)).setDesc(`${issue.path}:${issue.line + 1} \xB7 ${issue.detail}`);
+      row.addButton((b3) => b3.setButtonText(t("\u5B9A\u4F4D")).onClick(() => {
         this.close();
         void openLine(this.plugin, issue).catch((e) => this.plugin.fail(t("\u6253\u5F00\u5757\u5F15\u7528"), e));
       }));
-      if (issue.related) row.addButton((b) => b.setButtonText(t("\u53E6\u4E00\u5904")).onClick(() => {
+      if (issue.related) row.addButton((b3) => b3.setButtonText(t("\u53E6\u4E00\u5904")).onClick(() => {
         this.close();
         void openLine(this.plugin, issue.related).catch((e) => this.plugin.fail(t("\u6253\u5F00\u5757\u5F15\u7528"), e));
       }));
@@ -70817,7 +71622,7 @@ function notePath(raw) {
   return /\.md$/i.test(path) ? path : path + ".md";
 }
 function indexEditor(plugin, file) {
-  return plugin.app.workspace.getLeavesOfType?.("markdown").map((leaf) => leaf.view).find((view) => view instanceof import_obsidian7.MarkdownView && view.file?.path === file.path && view.getMode() === "source")?.editor;
+  return plugin.app.workspace.getLeavesOfType?.("markdown").map((leaf) => leaf.view).find((view) => view instanceof import_obsidian9.MarkdownView && view.file?.path === file.path && view.getMode() === "source")?.editor;
 }
 async function writeIndex(plugin, file, options, body, checkConfig = false) {
   const update = (current2) => {
@@ -70831,7 +71636,7 @@ async function writeIndex(plugin, file, options, body, checkConfig = false) {
     editor.replaceRange(next.slice(start, nextEnd), editor.offsetToPos(start), editor.offsetToPos(end));
   } else await plugin.app.vault.process(file, update);
 }
-var CatalogModal = class extends import_obsidian7.Modal {
+var CatalogModal = class extends import_obsidian9.Modal {
   constructor(plugin) {
     super(plugin.app);
     this.plugin = plugin;
@@ -70849,28 +71654,28 @@ var CatalogModal = class extends import_obsidian7.Modal {
   onOpen() {
     this.titleEl.setText(t("\u751F\u6210\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0"));
     this.contentEl.createEl("p", { text: t("\u751F\u6210\u666E\u901A Markdown \u94FE\u63A5\uFF0C\u53EF\u76F4\u63A5\u5728\u5E93\u5185\u4F7F\u7528\u3002\u53EA\u66F4\u65B0\u751F\u6210\u533A\u57DF\uFF0C\u533A\u57DF\u5916\u7684\u624B\u5199\u5185\u5BB9\u4FDD\u7559\u3002\u65E0\u5757\u6807\u7B7E\u65F6\u94FE\u63A5\u5230\u6240\u5728\u7AE0\u8282\u3002") });
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u7D22\u5F15\u8303\u56F4")).addDropdown((d) => d.addOptions(scopeOptions()).setValue(this.options.scope).onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u7D22\u5F15\u8303\u56F4")).addDropdown((d) => d.addOptions(scopeOptions()).setValue(this.options.scope).onChange((value) => {
       this.options.scope = value;
     }));
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u7D22\u5F15\u7B14\u8BB0\u8DEF\u5F84")).addText((input) => input.setValue(this.destination).onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u7D22\u5F15\u7B14\u8BB0\u8DEF\u5F84")).addText((input) => input.setValue(this.destination).onChange((value) => {
       this.destination = value;
     }));
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u5206\u7EC4\u65B9\u5F0F")).addDropdown((d) => d.addOptions({ type: t("\u6309\u73AF\u5883\u7C7B\u578B"), file: t("\u6309\u6765\u6E90\u7B14\u8BB0") }).setValue(this.options.group).onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u5206\u7EC4\u65B9\u5F0F")).addDropdown((d) => d.addOptions({ type: t("\u6309\u73AF\u5883\u7C7B\u578B"), file: t("\u6309\u6765\u6E90\u7B14\u8BB0") }).setValue(this.options.group).onChange((value) => {
       this.options.group = value;
     }));
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u5305\u542B\u672A\u7F16\u53F7\u7684\u73AF\u5883")).addToggle((toggle) => toggle.setValue(true).onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u5305\u542B\u672A\u7F16\u53F7\u7684\u73AF\u5883")).addToggle((toggle) => toggle.setValue(true).onChange((value) => {
       this.options.unnumbered = value;
     }));
     const details = this.contentEl.createEl("details", { cls: "an-settings-details" });
     details.createEl("summary", { text: t("\u9009\u62E9\u73AF\u5883\u7C7B\u578B") });
     for (const key2 of [...Object.keys(engine_default.TYPES), ...Object.keys(engine_default.MEDIA), "equation", ...Object.keys(engine_default.environments(this.plugin.settings))]) {
-      new import_obsidian7.Setting(details).setName(engine_default.labelName(key2, this.plugin.settings)).addToggle((toggle) => toggle.setValue(this.options.types.includes(key2)).onChange((value) => {
+      new import_obsidian9.Setting(details).setName(engine_default.labelName(key2, this.plugin.settings)).addToggle((toggle) => toggle.setValue(this.options.types.includes(key2)).onChange((value) => {
         this.options.types = value ? [...this.options.types, key2] : this.options.types.filter((type) => type !== key2);
       }));
     }
-    new import_obsidian7.Setting(this.contentEl).addButton((b) => b.setButtonText(t("\u9884\u89C8\u7D22\u5F15")).onClick(async () => {
+    new import_obsidian9.Setting(this.contentEl).addButton((b3) => b3.setButtonText(t("\u9884\u89C8\u7D22\u5F15")).onClick(async () => {
       const generation = ++this.generation;
-      b.setDisabled(true);
+      b3.setDisabled(true);
       try {
         const { body } = await this.prepare();
         if (generation === this.generation) {
@@ -70880,15 +71685,15 @@ var CatalogModal = class extends import_obsidian7.Modal {
       } catch (error) {
         this.plugin.fail(t("\u751F\u6210\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0"), error);
       } finally {
-        b.setDisabled(false);
+        b3.setDisabled(false);
       }
-    })).addButton((b) => b.setButtonText(t("\u751F\u6210\u6216\u66F4\u65B0")).setCta().onClick(async () => {
-      b.setDisabled(true);
+    })).addButton((b3) => b3.setButtonText(t("\u751F\u6210\u6216\u66F4\u65B0")).setCta().onClick(async () => {
+      b3.setDisabled(true);
       try {
         const { destination, options, body } = await this.prepare();
         const existing = this.app.vault.getAbstractFileByPath(destination);
-        if (existing && !(existing instanceof import_obsidian7.TFile)) throw new Error(t("\u8BE5\u8DEF\u5F84\u5DF2\u5B58\u5728\uFF0C\u8BF7\u9009\u62E9\u65B0\u7684\u7B14\u8BB0\u8DEF\u5F84\u3002"));
-        if (existing instanceof import_obsidian7.TFile) {
+        if (existing && !(existing instanceof import_obsidian9.TFile)) throw new Error(t("\u8BE5\u8DEF\u5F84\u5DF2\u5B58\u5728\uFF0C\u8BF7\u9009\u62E9\u65B0\u7684\u7B14\u8BB0\u8DEF\u5F84\u3002"));
+        if (existing instanceof import_obsidian9.TFile) {
           await writeIndex(this.plugin, existing, options, body);
           await this.app.workspace.getLeaf("tab").openFile(existing);
         } else {
@@ -70898,11 +71703,11 @@ var CatalogModal = class extends import_obsidian7.Modal {
           await this.app.workspace.getLeaf("tab").openFile(file);
         }
         this.close();
-        new import_obsidian7.Notice(t("\u5B66\u672F\u7D22\u5F15\u5DF2\u4FDD\u5B58\u3002"));
+        new import_obsidian9.Notice(t("\u5B66\u672F\u7D22\u5F15\u5DF2\u4FDD\u5B58\u3002"));
       } catch (error) {
         this.plugin.fail(t("\u751F\u6210\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0"), error);
       } finally {
-        b.setDisabled(false);
+        b3.setDisabled(false);
       }
     }));
     this.preview = this.contentEl.createDiv();
@@ -70916,7 +71721,7 @@ var CatalogModal = class extends import_obsidian7.Modal {
 };
 async function refreshCatalog(plugin, selectedFile) {
   const file = selectedFile || plugin.app.workspace.getActiveFile();
-  if (!(file instanceof import_obsidian7.TFile)) throw new Error(t("\u8BF7\u5148\u6253\u5F00\u4E00\u7BC7 Markdown \u7B14\u8BB0\u3002"));
+  if (!(file instanceof import_obsidian9.TFile)) throw new Error(t("\u8BF7\u5148\u6253\u5F00\u4E00\u7BC7 Markdown \u7B14\u8BB0\u3002"));
   const source = indexEditor(plugin, file)?.getValue() ?? await plugin.app.vault.read(file), options = readCatalog(source);
   if (!options) throw new Error(t("\u5F53\u524D\u7B14\u8BB0\u4E0D\u662F Academic Notes \u751F\u6210\u7684\u7D22\u5F15\u3002"));
   await plugin.catalogRenameQueue;
@@ -70927,7 +71732,7 @@ async function refreshCatalog(plugin, selectedFile) {
   Object.assign(options, currentOptions);
   const body = catalogBody(plugin.graph, options, await scopedPaths(plugin, options.scope, options.source, options.folder), file.path);
   await writeIndex(plugin, file, options, body, true);
-  new import_obsidian7.Notice(t("\u5B66\u672F\u7D22\u5F15\u5DF2\u66F4\u65B0\uFF1B\u624B\u5199\u5185\u5BB9\u4FDD\u7559\u3002"));
+  new import_obsidian9.Notice(t("\u5B66\u672F\u7D22\u5F15\u5DF2\u66F4\u65B0\uFF1B\u624B\u5199\u5185\u5BB9\u4FDD\u7559\u3002"));
 }
 async function renameCatalogSources(plugin, oldPath, newPath) {
   for (const file of plugin.app.vault.getMarkdownFiles()) {
@@ -70967,14 +71772,14 @@ async function showCatalogStatus(plugin, el, ctx) {
   button.addEventListener("click", () => {
     button.disabled = true;
     const file = plugin.app.vault.getAbstractFileByPath(ctx.sourcePath);
-    if (!(file instanceof import_obsidian7.TFile)) return;
+    if (!(file instanceof import_obsidian9.TFile)) return;
     void refreshCatalog(plugin, file).catch((e) => plugin.fail(t("\u66F4\u65B0\u5F53\u524D\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0"), e)).finally(() => {
       button.disabled = false;
     });
   });
   el.prepend(banner);
 }
-var ProfileModal = class extends import_obsidian7.Modal {
+var ProfileModal = class extends import_obsidian9.Modal {
   constructor(plugin, onApplied = () => {
   }) {
     super(plugin.app);
@@ -70987,7 +71792,7 @@ var ProfileModal = class extends import_obsidian7.Modal {
   }
   onOpen() {
     this.titleEl.setText(t("\u5206\u4EAB\u914D\u8272\u4E0E\u73AF\u5883\u65B9\u6848"));
-    this.contentEl.createEl("p", { text: t("\u65B9\u6848\u4EC5\u5305\u542B\u914D\u8272\u3001\u56FE\u6807\u3001\u73AF\u5883\u540D\u79F0\u548C\u5F15\u7528\u683C\u5F0F\u3002\u5BFC\u51FA\u4E0D\u5305\u542B\u7B14\u8BB0\u3001\u76EE\u5F55\u8DEF\u5F84\u3001\u8BCA\u65AD\u6216\u5BFC\u51FA\u8BBE\u7F6E\u3002") });
+    this.contentEl.createEl("p", { text: t("\u65B9\u6848\u5305\u542B\u5916\u89C2\u3001\u73AF\u5883\u3001\u5F15\u7528\u53CA\u81EA\u5B9A\u4E49\u6392\u7248\u3002\u4E0D\u4F1A\u5206\u4EAB\u7B14\u8BB0\u3001\u8DEF\u5F84\u3001\u7B26\u53F7\u8868\u6216\u5BFC\u51FA\u8BBE\u7F6E\u3002") });
     this.input = this.contentEl.createEl("textarea", { cls: "an-profile-input", attr: { rows: "9", spellcheck: "false", "aria-label": t("\u65B9\u6848 JSON") } });
     this.input.addEventListener("input", () => {
       this.reviewed = "";
@@ -71004,63 +71809,63 @@ var ProfileModal = class extends import_obsidian7.Modal {
         this.preview.empty();
       })().catch((error) => this.plugin.fail(t("\u5BFC\u5165\u65B9\u6848"), error));
     });
-    new import_obsidian7.Setting(this.contentEl).addButton((b) => b.setButtonText(t("\u8F7D\u5165 JSON \u6587\u4EF6")).onClick(() => fileInput.click())).addButton((b) => b.setButtonText(t("\u586B\u5165\u5F53\u524D\u65B9\u6848")).onClick(() => {
+    new import_obsidian9.Setting(this.contentEl).addButton((b3) => b3.setButtonText(t("\u8F7D\u5165 JSON \u6587\u4EF6")).onClick(() => fileInput.click())).addButton((b3) => b3.setButtonText(t("\u586B\u5165\u5F53\u524D\u65B9\u6848")).onClick(() => {
       this.input.value = exportProfile(this.plugin.settings);
       this.reviewed = "";
       this.preview.empty();
-    })).addButton((b) => b.setButtonText(t("\u4FDD\u5B58\u5F53\u524D\u65B9\u6848\u5230\u5E93\u5185")).onClick(async () => {
+    })).addButton((b3) => b3.setButtonText(t("\u4FDD\u5B58\u5F53\u524D\u65B9\u6848\u5230\u5E93\u5185")).onClick(async () => {
       try {
         const folder = this.plugin.settings.exportFolder;
         await this.plugin.mkdir(folder);
         const path = folder.replace(/\/$/, "") + "/academic-style-" + Date.now() + ".json";
         await this.app.vault.adapter.write(path, exportProfile(this.plugin.settings));
-        new import_obsidian7.Notice(t("\u5DF2\u4FDD\u5B58 ") + path, 12e3);
+        new import_obsidian9.Notice(t("\u5DF2\u4FDD\u5B58 ") + path, 12e3);
       } catch (error) {
         this.plugin.fail(t("\u5BFC\u51FA\u65B9\u6848"), error);
       }
     }));
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u540C\u540D\u9879\u76EE\u5904\u7406")).addDropdown((d) => d.addOptions({ keep: t("\u4FDD\u7559\u672C\u5730\u9879\u76EE"), replace: t("\u4F7F\u7528\u5BFC\u5165\u9879\u76EE") }).onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u540C\u540D\u9879\u76EE\u5904\u7406")).addDropdown((d) => d.addOptions({ keep: t("\u4FDD\u7559\u672C\u5730\u9879\u76EE"), replace: t("\u4F7F\u7528\u5BFC\u5165\u9879\u76EE") }).onChange((value) => {
       this.replace = value === "replace";
       this.reviewed = "";
     }));
-    new import_obsidian7.Setting(this.contentEl).setName(t("\u540C\u65F6\u91C7\u7528\u65B9\u6848\u7684\u9ED8\u8BA4\u914D\u8272\u548C\u5F15\u7528\u9009\u9879")).setDesc(t("\u5173\u95ED\u65F6\u53EA\u5408\u5E76\u73AF\u5883\u548C\u914D\u8272\u5B9A\u4E49\uFF0C\u4FDD\u7559\u5F53\u524D\u9009\u4E2D\u7684\u6D45\u8272\u4E0E\u6DF1\u8272\u65B9\u6848\u3002")).addToggle((toggle) => toggle.setValue(false).onChange((value) => {
+    new import_obsidian9.Setting(this.contentEl).setName(t("\u540C\u65F6\u91C7\u7528\u65B9\u6848\u7684\u914D\u8272\u3001\u5F15\u7528\u4E0E\u6392\u7248\u9009\u9879")).setDesc(t("\u5173\u95ED\u65F6\u53EA\u5408\u5E76\u73AF\u5883\u548C\u914D\u8272\u5B9A\u4E49\uFF0C\u4FDD\u7559\u5F53\u524D\u9009\u4E2D\u7684\u6D45\u8272\u4E0E\u6DF1\u8272\u65B9\u6848\u3002")).addToggle((toggle) => toggle.setValue(false).onChange((value) => {
       this.activate = value;
       this.reviewed = "";
     }));
-    new import_obsidian7.Setting(this.contentEl).addButton((b) => b.setButtonText(t("\u9884\u89C8\u5BFC\u5165")).onClick(() => {
+    new import_obsidian9.Setting(this.contentEl).addButton((b3) => b3.setButtonText(t("\u9884\u89C8\u5BFC\u5165")).onClick(() => {
       try {
         const profile = parseProfile(this.input.value), next = mergeProfile(this.plugin.settings, profile, this.replace, this.activate);
         const entries = profileSummary(profile, this.plugin.settings);
         this.preview.empty();
         this.preview.createEl("p", { text: t("\u5BFC\u5165\u540E\u7684\u9ED8\u8BA4\u914D\u8272\uFF1A\u6D45\u8272 {0}\uFF1B\u6DF1\u8272 {1}\u3002", paletteOptions(next, "light")[next.lightPalette], paletteOptions(next, "dark")[next.darkPalette]) });
         this.preview.createEl("p", { text: t("\u65B9\u6848\u542B {0} \u4E2A\u9879\u76EE\uFF0C\u5176\u4E2D {1} \u4E2A\u4E0E\u672C\u5730\u540C\u540D\u3002", entries.length, entries.filter((entry) => entry.conflict).length) });
-        const list = this.preview.createEl("ul");
-        for (const entry of entries.slice(0, 100)) list.createEl("li", { text: entry.name + (entry.conflict ? " \xB7 " + t(this.replace ? "\u4F7F\u7528\u5BFC\u5165\u9879\u76EE" : "\u4FDD\u7559\u672C\u5730\u9879\u76EE") : "") });
+        const list2 = this.preview.createEl("ul");
+        for (const entry of entries.slice(0, 100)) list2.createEl("li", { text: entry.name + (entry.conflict ? " \xB7 " + t(this.replace ? "\u4F7F\u7528\u5BFC\u5165\u9879\u76EE" : "\u4FDD\u7559\u672C\u5730\u9879\u76EE") : "") });
         this.reviewed = this.input.value;
         this.reviewedSettings = exportProfile(this.plugin.settings);
       } catch (error) {
         this.reviewed = "";
         this.plugin.fail(t("\u5BFC\u5165\u65B9\u6848"), error);
       }
-    })).addButton((b) => b.setButtonText(t("\u5E94\u7528\u5BFC\u5165")).setCta().onClick(async () => {
+    })).addButton((b3) => b3.setButtonText(t("\u5E94\u7528\u5BFC\u5165")).setCta().onClick(async () => {
       if (!this.reviewed || this.reviewed !== this.input.value || this.reviewedSettings !== exportProfile(this.plugin.settings)) {
-        new import_obsidian7.Notice(t("\u8BF7\u5148\u9884\u89C8\u6B64\u65B9\u6848\u53CA\u540C\u540D\u9879\u76EE\u7684\u5904\u7406\u65B9\u5F0F\u3002"));
+        new import_obsidian9.Notice(t("\u8BF7\u5148\u9884\u89C8\u6B64\u65B9\u6848\u53CA\u540C\u540D\u9879\u76EE\u7684\u5904\u7406\u65B9\u5F0F\u3002"));
         return;
       }
       const previous = this.plugin.settings;
-      b.setDisabled(true);
+      b3.setDisabled(true);
       try {
         this.plugin.settings = mergeProfile(previous, parseProfile(this.input.value), this.replace, this.activate);
         await this.plugin.saveSettings();
         this.onApplied();
         this.close();
-        new import_obsidian7.Notice(t("\u65B9\u6848\u5DF2\u5BFC\u5165\u3002"));
+        new import_obsidian9.Notice(t("\u65B9\u6848\u5DF2\u5BFC\u5165\u3002"));
       } catch (error) {
         this.plugin.settings = previous;
         this.plugin.applyAppearance();
         this.plugin.fail(t("\u5BFC\u5165\u65B9\u6848"), error);
       } finally {
-        b.setDisabled(false);
+        b3.setDisabled(false);
       }
     }));
     this.preview = this.contentEl.createDiv({ cls: "an-tool-results" });
@@ -71068,7 +71873,7 @@ var ProfileModal = class extends import_obsidian7.Modal {
 };
 
 // src/ui/book.ts
-var BookPicker = class extends import_obsidian8.Modal {
+var BookPicker = class extends import_obsidian10.Modal {
   constructor(plugin) {
     super(plugin.app);
     this.plugin = plugin;
@@ -71101,28 +71906,28 @@ var BookPicker = class extends import_obsidian8.Modal {
   }
   draw() {
     this.form.empty();
-    new import_obsidian8.Setting(this.form).setName(t("\u5408\u8BA2\u672C\u6807\u9898")).addText((c) => c.setValue(this.title).onChange((v) => this.title = v));
-    new import_obsidian8.Setting(this.form).setName(t("\u526F\u6807\u9898")).addText((c) => c.setValue(this.subtitle).onChange((v) => this.subtitle = v));
-    new import_obsidian8.Setting(this.form).setName(t("\u76EE\u5F55\u6DF1\u5EA6")).addDropdown((c) => c.addOptions(Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [n, String(n)]))).setValue(String(this.depth)).onChange((v) => this.depth = Number(v)));
-    new import_obsidian8.Setting(this.form).setName(t("\u6E05\u5355\u7B14\u8BB0\u8DEF\u5F84")).addText((c) => c.setValue(this.destination).onChange((v) => this.destination = v));
-    new import_obsidian8.Setting(this.form).addButton((b) => b.setButtonText(t("\u8F7D\u5165\u5408\u8BA2\u672C\u6E05\u5355")).onClick(async () => {
+    new import_obsidian10.Setting(this.form).setName(t("\u5408\u8BA2\u672C\u6807\u9898")).addText((c) => c.setValue(this.title).onChange((v) => this.title = v));
+    new import_obsidian10.Setting(this.form).setName(t("\u526F\u6807\u9898")).addText((c) => c.setValue(this.subtitle).onChange((v) => this.subtitle = v));
+    new import_obsidian10.Setting(this.form).setName(t("\u76EE\u5F55\u6DF1\u5EA6")).addDropdown((c) => c.addOptions(Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [n, String(n)]))).setValue(String(this.depth)).onChange((v) => this.depth = Number(v)));
+    new import_obsidian10.Setting(this.form).setName(t("\u6E05\u5355\u7B14\u8BB0\u8DEF\u5F84")).addText((c) => c.setValue(this.destination).onChange((v) => this.destination = v));
+    new import_obsidian10.Setting(this.form).addButton((b3) => b3.setButtonText(t("\u8F7D\u5165\u5408\u8BA2\u672C\u6E05\u5355")).onClick(async () => {
       try {
         const file = this.app.vault.getAbstractFileByPath(notePath(this.destination));
-        if (!(file instanceof import_obsidian8.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
+        if (!(file instanceof import_obsidian10.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
         await this.load(file);
       } catch (e) {
         this.plugin.fail(t("\u8F7D\u5165\u5408\u8BA2\u672C\u6E05\u5355"), e);
       }
-    })).addButton((b) => b.setButtonText(t("\u4FDD\u5B58\u6E05\u5355")).onClick(async () => {
+    })).addButton((b3) => b3.setButtonText(t("\u4FDD\u5B58\u6E05\u5355")).onClick(async () => {
       if (this.saving) return;
       this.saving = true;
-      b.setDisabled(true);
+      b3.setDisabled(true);
       try {
         const selection = this.selection(), destination = notePath(this.destination);
         if (selection.files.some((x) => x.file.path === destination)) throw new Error(t("\u6E05\u5355\u4E0D\u80FD\u5305\u542B\u81EA\u8EAB\u4F5C\u4E3A\u7AE0\u8282\u3002"));
         const book = { title: selection.options.title, subtitle: this.subtitle, tocDepth: this.depth, files: selection.files.map((x) => ({ path: x.file.path, title: x.title })) };
         const file = this.app.vault.getAbstractFileByPath(destination);
-        if (file instanceof import_obsidian8.TFile) {
+        if (file instanceof import_obsidian10.TFile) {
           await editNote(this.plugin, file, (text) => saveBookSource(text, book, true));
           this.manifest = file;
         } else {
@@ -71131,27 +71936,27 @@ var BookPicker = class extends import_obsidian8.Modal {
           if (folder) await this.plugin.mkdir(folder);
           this.manifest = await this.app.vault.create(destination, saveBookSource("", book));
         }
-        new import_obsidian8.Notice(t("\u5408\u8BA2\u672C\u6E05\u5355\u5DF2\u4FDD\u5B58\u3002"));
+        new import_obsidian10.Notice(t("\u5408\u8BA2\u672C\u6E05\u5355\u5DF2\u4FDD\u5B58\u3002"));
       } catch (e) {
         this.plugin.fail(t("\u4FDD\u5B58\u6E05\u5355"), e);
       } finally {
         this.saving = false;
-        b.setDisabled(false);
+        b3.setDisabled(false);
       }
     }));
-    new import_obsidian8.Setting(this.form).setName(t("\u7B5B\u9009\u7AE0\u8282")).addText((c) => c.setValue(this.filter).onChange((v) => {
+    new import_obsidian10.Setting(this.form).setName(t("\u7B5B\u9009\u7AE0\u8282")).addText((c) => c.setValue(this.filter).onChange((v) => {
       this.filter = v;
       this.renderFiles();
     }));
     this.fileList = this.form.createDiv({ cls: "an-book-files" });
     this.orderList = this.form.createDiv({ cls: "an-book-order" });
-    const actions = new import_obsidian8.Setting(this.form).addButton((b) => b.setButtonText(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528")).onClick(() => {
+    const actions = new import_obsidian10.Setting(this.form).addButton((b3) => b3.setButtonText(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528")).onClick(() => {
       void this.check().catch((e) => this.plugin.fail(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528"), e));
     }));
-    actions.addButton((b) => b.setButtonText(t("\u751F\u6210 HTML \u5FEB\u7167")).onClick(() => {
+    actions.addButton((b3) => b3.setButtonText(t("\u751F\u6210 HTML \u5FEB\u7167")).onClick(() => {
       void this.check(false).catch((e) => this.plugin.fail(t("\u5BFC\u51FA"), e));
     }));
-    if (import_obsidian8.Platform.isDesktopApp) actions.addButton((b) => b.setButtonText(t("\u5BFC\u51FA PDF")).setCta().onClick(() => {
+    if (import_obsidian10.Platform.isDesktopApp) actions.addButton((b3) => b3.setButtonText(t("\u5BFC\u51FA PDF")).setCta().onClick(() => {
       void this.check(true).catch((e) => this.plugin.fail(t("\u5BFC\u51FA"), e));
     }));
     this.renderFiles();
@@ -71171,11 +71976,11 @@ var BookPicker = class extends import_obsidian8.Modal {
   }
   renderFiles() {
     this.fileList.empty();
-    const files = this.app.vault.getMarkdownFiles().filter((f) => f.path !== this.manifest?.path && f.path.toLowerCase().includes(this.filter.toLowerCase())).sort((a, b) => a.path.localeCompare(b.path));
+    const files = this.app.vault.getMarkdownFiles().filter((f) => f.path !== this.manifest?.path && f.path.toLowerCase().includes(this.filter.toLowerCase())).sort((a, b3) => a.path.localeCompare(b3.path));
     for (const file of files.slice(0, 250)) {
-      const label3 = this.fileList.createEl("label", { cls: "an-file-choice" }), input = label3.createEl("input", { type: "checkbox" });
+      const label4 = this.fileList.createEl("label", { cls: "an-file-choice" }), input = label4.createEl("input", { type: "checkbox" });
       input.checked = this.selected.some((f) => f.path === file.path);
-      label3.createSpan({ text: file.path });
+      label4.createSpan({ text: file.path });
       input.addEventListener("change", () => {
         if (input.checked) this.selected.push(file);
         else this.selected = this.selected.filter((f) => f.path !== file.path);
@@ -71188,12 +71993,12 @@ var BookPicker = class extends import_obsidian8.Modal {
     this.orderList.empty();
     this.orderList.createEl("h4", { text: t("\u7AE0\u8282\u987A\u5E8F \xB7 {0} \u7BC7", this.selected.length) });
     this.selected.forEach((file, i) => {
-      const row = new import_obsidian8.Setting(this.orderList).setName(`${i + 1}. ${file.path}`).addText((c) => c.setValue(this.titles.get(file.path) || file.basename).onChange((v) => this.titles.set(file.path, v)));
-      for (const [label3, delta] of [[t("\u4E0A\u79FB"), -1], [t("\u4E0B\u79FB"), 1]]) row.addButton((b) => b.setButtonText(label3).setDisabled(i + delta < 0 || i + delta >= this.selected.length).onClick(() => {
+      const row = new import_obsidian10.Setting(this.orderList).setName(`${i + 1}. ${file.path}`).addText((c) => c.setValue(this.titles.get(file.path) || file.basename).onChange((v) => this.titles.set(file.path, v)));
+      for (const [label4, delta] of [[t("\u4E0A\u79FB"), -1], [t("\u4E0B\u79FB"), 1]]) row.addButton((b3) => b3.setButtonText(label4).setDisabled(i + delta < 0 || i + delta >= this.selected.length).onClick(() => {
         [this.selected[i], this.selected[i + delta]] = [this.selected[i + delta], this.selected[i]];
         this.renderOrder();
       }));
-      row.addButton((b) => b.setButtonText(t("\u79FB\u9664")).onClick(() => {
+      row.addButton((b3) => b3.setButtonText(t("\u79FB\u9664")).onClick(() => {
         this.selected.splice(i, 1);
         this.renderFiles();
         this.renderOrder();
@@ -71207,13 +72012,13 @@ async function reviewBookReferences(plugin, selection, forExport = true) {
   for (const { file } of selection.files) if (!plugin.graph.notes.has(file.path)) issues.push({ code: "excluded-file", path: file.path, line: 0, detail: file.path });
   if (forExport && !issues.length) return true;
   return new Promise((resolve) => {
-    const modal = new import_obsidian8.Modal(plugin.app);
+    const modal = new import_obsidian10.Modal(plugin.app);
     let accepted = false;
     modal.titleEl.setText(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528"));
     modal.contentEl.createEl("p", { text: issues.length ? t("\u53D1\u73B0 {0} \u9879\uFF0C\u8BF7\u68C0\u67E5\u540E\u518D\u5BFC\u51FA\u3002", issues.length) : t("\u672A\u53D1\u73B0\u5757\u5F15\u7528\u6216\u7F16\u53F7\u51B2\u7A81\u3002") });
     for (const issue of issues.slice(0, 150)) modal.contentEl.createEl("p", { text: `${auditLabel(issue.code)} \xB7 ${issue.path}:${issue.line + 1} \xB7 ${issue.detail}` });
     modal.onClose = () => resolve(accepted);
-    if (forExport) new import_obsidian8.Setting(modal.contentEl).addButton((b) => b.setButtonText(t("\u53D6\u6D88")).onClick(() => modal.close())).addButton((b) => b.setButtonText(t("\u4ECD\u7136\u5BFC\u51FA")).onClick(() => {
+    if (forExport) new import_obsidian10.Setting(modal.contentEl).addButton((b3) => b3.setButtonText(t("\u53D6\u6D88")).onClick(() => modal.close())).addButton((b3) => b3.setButtonText(t("\u4ECD\u7136\u5BFC\u51FA")).onClick(() => {
       accepted = true;
       modal.close();
     }));
@@ -71222,7 +72027,7 @@ async function reviewBookReferences(plugin, selection, forExport = true) {
 }
 
 // src/ui/reference-suggest.ts
-var import_obsidian9 = require("obsidian");
+var import_obsidian11 = require("obsidian");
 function inMath(editor, cursor) {
   const before = editor.getRange({ line: 0, ch: 0 }, cursor);
   return engine_default.mathSpans(before, true).some((span) => !span.closed && span.contentFrom <= before.length);
@@ -71230,8 +72035,8 @@ function inMath(editor, cursor) {
 var parentPath = (path) => path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
 var baseName = (path) => path.slice(path.lastIndexOf("/") + 1);
 var isManual = (r) => r.rows ? !!(r.id && r.rowTags?.[r.id]) : !!r.manual;
-var natural = (a, b) => a.localeCompare(b, void 0, { numeric: true, sensitivity: "base" });
-var navOrder = (a, b) => a.type === b.type ? natural(a.path, b.path) : a.type === "folder" ? -1 : 1;
+var natural = (a, b3) => a.localeCompare(b3, void 0, { numeric: true, sensitivity: "base" });
+var navOrder = (a, b3) => a.type === b3.type ? natural(a.path, b3.path) : a.type === "folder" ? -1 : 1;
 function referenceTree(records) {
   const files = /* @__PURE__ */ new Map(), folders = /* @__PURE__ */ new Map();
   for (const r of records) {
@@ -71263,7 +72068,7 @@ function referenceSuggestions(plugin, kind, sourcePath, query, scope = { type: "
     const id2 = r.id?.toLowerCase() || "";
     return id2 === q || id2.endsWith(":" + q) || id2.endsWith("-" + q) ? 0 : id2.includes(q) ? 1 : 2;
   };
-  matches.sort((a, b) => quality(a) - quality(b) || (plugin.settings.referenceManualFirst ? Number(isManual(b)) - Number(isManual(a)) : 0) || natural(a.path, b.path) || a.line - b.line);
+  matches.sort((a, b3) => quality(a) - quality(b3) || (plugin.settings.referenceManualFirst ? Number(isManual(b3)) - Number(isManual(a)) : 0) || natural(a.path, b3.path) || a.line - b3.line);
   const shown = nav.slice(0, 6);
   return [...shown, ...matches.slice(0, Math.max(0, limit - shown.length)).map((record) => ({ type: "record", record }))];
 }
@@ -71279,24 +72084,24 @@ function renderReference(item, el, plugin) {
   } else {
     el.addClass("an-suggest-nav");
     if (item.current) el.addClass("an-suggest-current");
-    (0, import_obsidian9.setIcon)(title.createSpan({ cls: "an-suggest-icon" }), item.type === "folder" ? "folder" : "file-text");
+    (0, import_obsidian11.setIcon)(title.createSpan({ cls: "an-suggest-icon" }), item.type === "folder" ? "folder" : "file-text");
     title.createSpan({ text: item.current ? t("\u672C\u6587\u4EF6") : baseName(item.path) + (item.type === "folder" ? "/" : "") });
     el.createDiv({ cls: "an-suggest-detail", text: [item.path, t("{0} \u4E2A\u5F15\u7528", item.count), item.manual ? t("{0} \u4E2A\u624B\u52A8\u7F16\u53F7", item.manual) : ""].filter(Boolean).join(" \xB7 ") });
   }
 }
 function insert(plugin, ctx, item, math, query) {
   const typed = engine_default.labelTarget(query)?.block || "";
-  const label3 = item.ids.includes(typed) ? typed : void 0;
-  return plugin.insertReference(ctx.editor, ctx.file, item, ctx.start, ctx.end, math ? item.kind === "equation" ? "eqref" : "ref" : void 0, label3);
+  const label4 = item.ids.includes(typed) ? typed : void 0;
+  return plugin.insertReference(ctx.editor, ctx.file, item, ctx.start, ctx.end, math ? item.kind === "equation" ? "eqref" : "ref" : void 0, label4);
 }
-var ReferenceBrowser = class extends import_obsidian9.SuggestModal {
-  constructor(plugin, origin, kind, math, location) {
+var ReferenceBrowser = class extends import_obsidian11.SuggestModal {
+  constructor(plugin, origin, kind, math, location2) {
     super(plugin.app);
     this.plugin = plugin;
     this.origin = origin;
     this.kind = kind;
     this.math = math;
-    this.location = location;
+    this.location = location2;
     this.committing = false;
     this.original = origin.editor.getValue();
     this.limit = 100;
@@ -71314,10 +72119,10 @@ var ReferenceBrowser = class extends import_obsidian9.SuggestModal {
     this.locationEl = navigation.createSpan({ attr: { "aria-live": "polite" } });
     this.navigate(this.location);
   }
-  navigate(location) {
-    this.location = location;
-    if (this.locationEl) this.locationEl.textContent = location.path || t("\u5168\u90E8\u7B14\u8BB0");
-    if (this.backButton) this.backButton.disabled = !location.path;
+  navigate(location2) {
+    this.location = location2;
+    if (this.locationEl) this.locationEl.textContent = location2.path || t("\u5168\u90E8\u7B14\u8BB0");
+    if (this.backButton) this.backButton.disabled = !location2.path;
     this.inputEl.value = "";
     this.inputEl.dispatchEvent(new this.inputEl.ownerDocument.defaultView.Event("input", { bubbles: true }));
     this.inputEl.focus();
@@ -71348,7 +72153,7 @@ var ReferenceBrowser = class extends import_obsidian9.SuggestModal {
     }
   }
 };
-var ReferenceSuggest = class extends import_obsidian9.EditorSuggest {
+var ReferenceSuggest = class extends import_obsidian11.EditorSuggest {
   constructor(plugin) {
     super(plugin.app);
     this.plugin = plugin;
@@ -71432,8 +72237,8 @@ ${children}
 }
 
 // src/ui/modals.ts
-var import_obsidian10 = require("obsidian");
-var ProgressModal = class extends import_obsidian10.Modal {
+var import_obsidian12 = require("obsidian");
+var ProgressModal = class extends import_obsidian12.Modal {
   constructor(app, title, cancel) {
     super(app);
     this.cancel = cancel;
@@ -71464,7 +72269,7 @@ var ProgressModal = class extends import_obsidian10.Modal {
       this.titleEl.setText(this.caption + t(" \xB7 \u7ED3\u675F"));
   }
 };
-var ReferencePicker = class extends import_obsidian10.FuzzySuggestModal {
+var ReferencePicker = class extends import_obsidian12.FuzzySuggestModal {
   constructor(plugin, editor, file) {
     super(plugin.app);
     this.plugin = plugin;
@@ -71484,7 +72289,7 @@ var ReferencePicker = class extends import_obsidian10.FuzzySuggestModal {
     void this.plugin.insertReference(this.editor, this.file, r, this.editor.getCursor("from"), this.editor.getCursor("to"), inMath(this.editor, this.editor.getCursor()) ? r.kind === "equation" ? "eqref" : "ref" : void 0, r.id || void 0).catch((e) => this.plugin.fail(t("\u63D2\u5165\u5F15\u7528"), e));
   }
 };
-var EnvironmentModal = class extends import_obsidian10.Modal {
+var EnvironmentModal = class extends import_obsidian12.Modal {
   constructor(app, editor, customEnvironments = {}) {
     super(app);
     this.editor = editor;
@@ -71495,7 +72300,7 @@ var EnvironmentModal = class extends import_obsidian10.Modal {
     this.contentEl.createEl("p", { text: t("\u5728\u5F53\u524D\u884C\u524D\u63D2\u5165\u5B8C\u6574\u73AF\u5883\uFF0C\u4FDD\u7559\u539F\u6587\uFF1B\u63D2\u5165\u540E\u76F4\u63A5\u586B\u5199\u9009\u4E2D\u7684\u6807\u9898\u3002") });
     let kind = "subfigures", count = 2, columns = "auto", height = "";
     let group;
-    new import_obsidian10.Setting(this.contentEl).setName(t("\u73AF\u5883\u7C7B\u578B")).addDropdown((d) => d.addOptions({
+    new import_obsidian12.Setting(this.contentEl).setName(t("\u73AF\u5883\u7C7B\u578B")).addDropdown((d) => d.addOptions({
       thm: t("\u5B9A\u7406"),
       def: t("\u5B9A\u4E49"),
       proof: t("\u8BC1\u660E"),
@@ -71512,18 +72317,18 @@ var EnvironmentModal = class extends import_obsidian10.Modal {
       group.hidden = kind !== "subfigures";
     }));
     group = this.contentEl.createDiv();
-    new import_obsidian10.Setting(group).setName(t("\u5B50\u56FE\u6570\u91CF")).addDropdown((d) => d.addOptions(Object.fromEntries(Array.from({ length: 11 }, (_, i) => [String(i + 2), String(i + 2)]))).setValue("2").onChange((v) => {
+    new import_obsidian12.Setting(group).setName(t("\u5B50\u56FE\u6570\u91CF")).addDropdown((d) => d.addOptions(Object.fromEntries(Array.from({ length: 11 }, (_, i) => [String(i + 2), String(i + 2)]))).setValue("2").onChange((v) => {
       count = Number(v);
     }));
-    new import_obsidian10.Setting(group).setName(t("\u6700\u5927\u5217\u6570")).setDesc(t("\u81EA\u52A8\uFF1A\u56DB\u5E45\u6700\u591A\u56DB\u5217\uFF0C\u5176\u4F59\u6700\u591A\u4E09\u5217\uFF1B\u7A84\u7A97\u683C\u4F1A\u51CF\u5C11\u5217\u6570\uFF0C\u56DB\u5217\u76F4\u63A5\u53D8\u4E24\u5217\u3002")).addDropdown((d) => d.addOptions({ auto: t("\u81EA\u52A8"), "1": "1", "2": "2", "3": "3", "4": "4" }).setValue("auto").onChange((v) => {
+    new import_obsidian12.Setting(group).setName(t("\u6700\u5927\u5217\u6570")).setDesc(t("\u81EA\u52A8\uFF1A\u56DB\u5E45\u6700\u591A\u56DB\u5217\uFF0C\u5176\u4F59\u6700\u591A\u4E09\u5217\uFF1B\u7A84\u7A97\u683C\u4F1A\u51CF\u5C11\u5217\u6570\uFF0C\u56DB\u5217\u76F4\u63A5\u53D8\u4E24\u5217\u3002")).addDropdown((d) => d.addOptions({ auto: t("\u81EA\u52A8"), "1": "1", "2": "2", "3": "3", "4": "4" }).setValue("auto").onChange((v) => {
       columns = v === "auto" ? v : Number(v);
     }));
-    new import_obsidian10.Setting(group).setName(t("\u7EDF\u4E00\u56FE\u7247\u9AD8\u5EA6\uFF08\u50CF\u7D20\uFF09")).setDesc(t("\u7559\u7A7A\u4FDD\u7559\u5404\u56FE\u7247\u5BBD\u5EA6\uFF1B\u8BBE\u7F6E\u540E\u6574\u7EC4\u7B49\u9AD8\uFF0C\u4E0D\u62C9\u4F38\u3001\u4E0D\u88C1\u526A\uFF0C\u7A7A\u95F4\u4E0D\u8DB3\u65F6\u6574\u7EC4\u7EDF\u4E00\u7F29\u5C0F\u3002")).addText((c) => c.setPlaceholder("180").onChange((v) => {
+    new import_obsidian12.Setting(group).setName(t("\u7EDF\u4E00\u56FE\u7247\u9AD8\u5EA6\uFF08\u50CF\u7D20\uFF09")).setDesc(t("\u7559\u7A7A\u4FDD\u7559\u5404\u56FE\u7247\u5BBD\u5EA6\uFF1B\u8BBE\u7F6E\u540E\u6574\u7EC4\u7B49\u9AD8\uFF0C\u4E0D\u62C9\u4F38\u3001\u4E0D\u88C1\u526A\uFF0C\u7A7A\u95F4\u4E0D\u8DB3\u65F6\u6574\u7EC4\u7EDF\u4E00\u7F29\u5C0F\u3002")).addText((c) => c.setPlaceholder("180").onChange((v) => {
       height = v.trim();
     }));
-    new import_obsidian10.Setting(this.contentEl).addButton((b) => b.setButtonText(t("\u53D6\u6D88")).onClick(() => this.close())).addButton((b) => b.setButtonText(t("\u63D2\u5165")).setCta().onClick(() => {
+    new import_obsidian12.Setting(this.contentEl).addButton((b3) => b3.setButtonText(t("\u53D6\u6D88")).onClick(() => this.close())).addButton((b3) => b3.setButtonText(t("\u63D2\u5165")).setCta().onClick(() => {
       if (kind === "subfigures" && height && (!/^\d+$/.test(height) || Number(height) < 16 || Number(height) > 1200)) {
-        new import_obsidian10.Notice(t("\u9AD8\u5EA6\u987B\u4E3A 16\u20131200 \u7684\u6574\u6570\uFF0C\u6216\u7559\u7A7A\u3002"));
+        new import_obsidian12.Notice(t("\u9AD8\u5EA6\u987B\u4E3A 16\u20131200 \u7684\u6574\u6570\uFF0C\u6216\u7559\u7A7A\u3002"));
         return;
       }
       const result = environmentTemplate(kind, this.editor.getValue(), count, columns, height ? Number(height) : void 0);
@@ -71540,7 +72345,7 @@ var EnvironmentModal = class extends import_obsidian10.Modal {
 };
 
 // src/ui/environment-settings.ts
-var import_obsidian11 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 function renderEnvironmentSettings(container, plugin, editor = {}) {
   const syntaxExamples = { name: "Observation", key: "observation" };
   const root = container.createDiv({ cls: "an-environment-settings" });
@@ -71563,7 +72368,7 @@ function renderEnvironmentSettings(container, plugin, editor = {}) {
     const entry = { ...custom || { name: "", abbr: "", style: "thm", numbered: true } };
     let key2 = selected;
     const options = Object.fromEntries([...Object.keys(engine_default.TYPES), ...Object.keys(engine_default.MEDIA), "equation", ...Object.keys(definitions)].map((key3) => [key3, engine_default.typeNames(key3, plugin.settings)[0] + ` [${key3}]`]));
-    new import_obsidian11.Setting(form).setName(t("\u9009\u62E9\u73AF\u5883")).addDropdown((d) => {
+    new import_obsidian13.Setting(form).setName(t("\u9009\u62E9\u73AF\u5883")).addDropdown((d) => {
       d.selectEl.dataset.anControl = "environment";
       return d.addOptions({ ...options, "": t("\u65B0\u5EFA\u73AF\u5883") }).setValue(selected).onChange((value) => {
         d.selectEl.blur();
@@ -71571,29 +72376,29 @@ function renderEnvironmentSettings(container, plugin, editor = {}) {
         draw();
       });
     });
-    new import_obsidian11.Setting(form).setName(t("\u540D\u79F0\u4E0E\u5F15\u7528")).setHeading();
-    if (isNew || custom) new import_obsidian11.Setting(form).setName(t("\u73AF\u5883\u6807\u8BC6")).setDesc(t("\u5982 observation\uFF0C\u5BF9\u5E94 [!observation]\uFF1B\u4F7F\u7528\u5C0F\u5199\u82F1\u6587\u5B57\u6BCD\u3001\u6570\u5B57\u548C\u8FDE\u5B57\u7B26\uFF0C\u4EE5\u5B57\u6BCD\u5F00\u5934\uFF0C\u4E0D\u80FD\u5360\u7528\u5DF2\u6709\u7C7B\u578B\u3002\u4FDD\u5B58\u540E\u4E0D\u53EF\u6539\u540D\u3002")).addText((c) => c.setValue(key2).setDisabled(!!selected).setPlaceholder(syntaxExamples.key).onChange((value) => {
+    new import_obsidian13.Setting(form).setName(t("\u540D\u79F0\u4E0E\u5F15\u7528")).setHeading();
+    if (isNew || custom) new import_obsidian13.Setting(form).setName(t("\u73AF\u5883\u6807\u8BC6")).setDesc(t("\u5982 observation\uFF0C\u5BF9\u5E94 [!observation]\uFF1B\u4F7F\u7528\u5C0F\u5199\u82F1\u6587\u5B57\u6BCD\u3001\u6570\u5B57\u548C\u8FDE\u5B57\u7B26\uFF0C\u4EE5\u5B57\u6BCD\u5F00\u5934\uFF0C\u4E0D\u80FD\u5360\u7528\u5DF2\u6709\u7C7B\u578B\u3002\u4FDD\u5B58\u540E\u4E0D\u53EF\u6539\u540D\u3002")).addText((c) => c.setValue(key2).setDisabled(!!selected).setPlaceholder(syntaxExamples.key).onChange((value) => {
       key2 = value.trim();
     }));
-    new import_obsidian11.Setting(form).setName(t("\u663E\u793A\u540D\u79F0")).setDesc(t("\u7528\u4E8E\u73AF\u5883\u6807\u9898\u53CA\u5F15\u7528\u7684\u5168\u79F0\uFF1B\u53EF\u586B\u5199\u4EFB\u610F\u8BED\u8A00\u3002")).addText((c) => c.setValue(isNew ? entry.name : reference.name || custom?.name || "").setPlaceholder(isNew ? syntaxExamples.name : engine_default.labelName(selected)).onChange((value) => {
+    new import_obsidian13.Setting(form).setName(t("\u663E\u793A\u540D\u79F0")).setDesc(t("\u7528\u4E8E\u73AF\u5883\u6807\u9898\u53CA\u5F15\u7528\u7684\u5168\u79F0\uFF1B\u53EF\u586B\u5199\u4EFB\u610F\u8BED\u8A00\u3002")).addText((c) => c.setValue(isNew ? entry.name : reference.name || custom?.name || "").setPlaceholder(isNew ? syntaxExamples.name : engine_default.labelName(selected)).onChange((value) => {
       reference.name = value;
       entry.name = value;
     }));
-    new import_obsidian11.Setting(form).setName(t("\u5F15\u7528\u7F29\u5199")).addText((c) => c.setValue(isNew ? entry.abbr : reference.abbr || custom?.abbr || "").setPlaceholder(isNew ? "obs" : engine_default.ABBR[selected] || selected).onChange((value) => {
+    new import_obsidian13.Setting(form).setName(t("\u5F15\u7528\u7F29\u5199")).addText((c) => c.setValue(isNew ? entry.abbr : reference.abbr || custom?.abbr || "").setPlaceholder(isNew ? "obs" : engine_default.ABBR[selected] || selected).onChange((value) => {
       reference.abbr = value;
       entry.abbr = value;
     }));
-    new import_obsidian11.Setting(form).setName(t("\u6B64\u73AF\u5883\u7684\u5F15\u7528\u683C\u5F0F")).setDesc(t("\u8FD9\u662F\u5F53\u524D\u73AF\u5883\u552F\u4E00\u7684\u683C\u5F0F\u7F16\u8F91\u5904\u3002\u7559\u7A7A\u6CBF\u7528\u4E0B\u65B9\u663E\u793A\u7684\u9ED8\u8BA4\u503C\uFF1B\u586B\u5199\u540E\u53EA\u8986\u76D6\u6B64\u73AF\u5883\u3002")).addText((c) => c.setValue(reference.format || "").setPlaceholder(isNew ? "{abbr} {number}" : inheritedFormat).onChange((value) => {
+    new import_obsidian13.Setting(form).setName(t("\u6B64\u73AF\u5883\u7684\u5F15\u7528\u683C\u5F0F")).setDesc(t("\u8FD9\u662F\u5F53\u524D\u73AF\u5883\u552F\u4E00\u7684\u683C\u5F0F\u7F16\u8F91\u5904\u3002\u7559\u7A7A\u6CBF\u7528\u4E0B\u65B9\u663E\u793A\u7684\u9ED8\u8BA4\u503C\uFF1B\u586B\u5199\u540E\u53EA\u8986\u76D6\u6B64\u73AF\u5883\u3002")).addText((c) => c.setValue(reference.format || "").setPlaceholder(isNew ? "{abbr} {number}" : inheritedFormat).onChange((value) => {
       reference.format = value;
     }));
     if (isNew || custom) {
-      new import_obsidian11.Setting(form).setName(t("\u57FA\u7840\u5916\u89C2")).addDropdown((d) => d.addOptions(Object.fromEntries(ENVIRONMENT_STYLES.map((style) => [style, engine_default.TYPES[style][0]]))).setValue(entry.style).onChange((value) => {
+      new import_obsidian13.Setting(form).setName(t("\u57FA\u7840\u5916\u89C2")).addDropdown((d) => d.addOptions(Object.fromEntries(ENVIRONMENT_STYLES.map((style) => [style, engine_default.TYPES[style][0]]))).setValue(entry.style).onChange((value) => {
         entry.style = value;
       }));
-      new import_obsidian11.Setting(form).setName(t("\u81EA\u52A8\u7F16\u53F7")).addToggle((c) => c.setValue(entry.numbered).onChange((value) => {
+      new import_obsidian13.Setting(form).setName(t("\u81EA\u52A8\u7F16\u53F7")).addToggle((c) => c.setValue(entry.numbered).onChange((value) => {
         entry.numbered = value;
       }));
-      new import_obsidian11.Setting(form).setName(t("\u505C\u7528\u65B0\u5EFA\u5165\u53E3")).setDesc(t("\u4FDD\u7559\u5DF2\u6709\u73AF\u5883\u7684\u7F16\u53F7\u3001\u6837\u5F0F\u548C\u5F15\u7528\uFF0C\u53EA\u4ECE\u63D2\u5165\u73AF\u5883\u83DC\u5355\u9690\u85CF\u3002")).addToggle((c) => c.setValue(!!entry.retired).onChange((value) => {
+      new import_obsidian13.Setting(form).setName(t("\u505C\u7528\u65B0\u5EFA\u5165\u53E3")).setDesc(t("\u4FDD\u7559\u5DF2\u6709\u73AF\u5883\u7684\u7F16\u53F7\u3001\u6837\u5F0F\u548C\u5F15\u7528\uFF0C\u53EA\u4ECE\u63D2\u5165\u73AF\u5883\u83DC\u5355\u9690\u85CF\u3002")).addToggle((c) => c.setValue(!!entry.retired).onChange((value) => {
         entry.retired = value;
       }));
       form.createEl("p", { text: t("\u4FDD\u5B58\u65B0\u73AF\u5883\u540E\uFF0C\u53EF\u5728\u672C\u9875\u8C03\u6574\u989C\u8272\u548C\u56FE\u6807\uFF1B\u7F16\u53F7\u89C4\u5219\u5728\u72EC\u7ACB\u7684\u7F16\u53F7\u8BBE\u7F6E\u4E2D\u3002") });
@@ -71602,11 +72407,11 @@ function renderEnvironmentSettings(container, plugin, editor = {}) {
 
 ^${selected}-example` });
     }
-    const actions = new import_obsidian11.Setting(form).addButton((b) => b.setButtonText(t("\u4FDD\u5B58")).setCta().onClick(async () => {
+    const actions = new import_obsidian13.Setting(form).addButton((b3) => b3.setButtonText(t("\u4FDD\u5B58")).setCta().onClick(async () => {
       if (isNew || custom) {
         const current2 = engine_default.environments(plugin.settings);
         if (!engine_default.validCustomKey(key2) || !entry.name.trim() || isNew && (Object.hasOwn(current2, key2) || Object.keys(current2).length >= 64)) {
-          new import_obsidian11.Notice(t("\u8BF7\u68C0\u67E5\u6807\u8BC6\u548C\u540D\u79F0\uFF1B\u6807\u8BC6\u4E0D\u80FD\u91CD\u590D\u6216\u5360\u7528\u5185\u7F6E\u73AF\u5883\u3002"));
+          new import_obsidian13.Notice(t("\u8BF7\u68C0\u67E5\u6807\u8BC6\u548C\u540D\u79F0\uFF1B\u6807\u8BC6\u4E0D\u80FD\u91CD\u590D\u6216\u5360\u7528\u5185\u7F6E\u73AF\u5883\u3002"));
           return;
         }
         current2[key2] = entry;
@@ -71616,11 +72421,11 @@ function renderEnvironmentSettings(container, plugin, editor = {}) {
       all[key2] = reference;
       plugin.settings.referenceOverrides = JSON.stringify(engine_default.referenceOverrides({ ...plugin.settings, referenceOverrides: JSON.stringify(all) }));
       await plugin.saveSettings();
-      new import_obsidian11.Notice(t("\u5DF2\u4FDD\u5B58\u3002"));
+      new import_obsidian13.Notice(t("\u5DF2\u4FDD\u5B58\u3002"));
       selected = key2;
       draw();
     }));
-    if (!isNew) actions.addButton((b) => b.setButtonText(t("\u6062\u590D\u9ED8\u8BA4")).onClick(async () => {
+    if (!isNew) actions.addButton((b3) => b3.setButtonText(t("\u6062\u590D\u9ED8\u8BA4")).onClick(async () => {
       const all = engine_default.referenceOverrides(plugin.settings);
       delete all[selected];
       plugin.settings.referenceOverrides = JSON.stringify(all);
@@ -71647,17 +72452,17 @@ function renderEnvironmentSettings(container, plugin, editor = {}) {
         const records = [...plugin.graph.notes.values()].flatMap((note) => note.records.filter((r) => r.key === selected));
         const paths = [...new Set(records.map((r) => r.path))];
         const key3 = selected, definition = JSON.stringify(engine_default.environments(plugin.settings)[key3]);
-        const modal = new import_obsidian11.Modal(plugin.app);
+        const modal = new import_obsidian13.Modal(plugin.app);
         modal.titleEl.setText(t("\u73AF\u5883\u4F7F\u7528\u60C5\u51B5"));
         modal.contentEl.createEl("p", { text: t("\u6B64\u73AF\u5883\u7528\u4E8E {0} \u7BC7\u5DF2\u7D22\u5F15\u7B14\u8BB0\uFF0C\u5171 {1} \u4E2A\u5757\u3002", paths.length, records.length) });
         modal.contentEl.createEl("p", { text: t("\u6392\u9664\u7D22\u5F15\u7684\u7B14\u8BB0\u4E0D\u5728\u7EDF\u8BA1\u5185\u3002\u5220\u9664\u5B9A\u4E49\u4F1A\u79FB\u9664\u7F16\u53F7\u548C\u6837\u5F0F\uFF0C\u4F46\u4FDD\u7559 Markdown \u539F\u6587\uFF1B\u4E5F\u53EF\u505C\u7528\u65B0\u5EFA\u5165\u53E3\u3002") });
-        for (const path of paths) new import_obsidian11.Setting(modal.contentEl).setName(path).addButton((b) => b.setButtonText(t("\u5B9A\u4F4D")).onClick(() => {
+        for (const path of paths) new import_obsidian13.Setting(modal.contentEl).setName(path).addButton((b3) => b3.setButtonText(t("\u5B9A\u4F4D")).onClick(() => {
           modal.close();
           void plugin.app.workspace.openLinkText(path, "").catch((e) => plugin.fail(t("\u5B9A\u4F4D"), e));
         }));
-        if (deleting) new import_obsidian11.Setting(modal.contentEl).addButton((b) => b.setButtonText(t("\u5220\u9664\u5B9A\u4E49\uFF0C\u4FDD\u7559\u7B14\u8BB0")).onClick(async () => {
+        if (deleting) new import_obsidian13.Setting(modal.contentEl).addButton((b3) => b3.setButtonText(t("\u5220\u9664\u5B9A\u4E49\uFF0C\u4FDD\u7559\u7B14\u8BB0")).onClick(async () => {
           if (selected !== key3 || JSON.stringify(engine_default.environments(plugin.settings)[key3]) !== definition) {
-            new import_obsidian11.Notice(t("\u8BBE\u7F6E\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u67E5\u770B\u4F7F\u7528\u60C5\u51B5\u3002"));
+            new import_obsidian13.Notice(t("\u8BBE\u7F6E\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u67E5\u770B\u4F7F\u7528\u60C5\u51B5\u3002"));
             return;
           }
           try {
@@ -71669,10 +72474,10 @@ function renderEnvironmentSettings(container, plugin, editor = {}) {
         }));
         modal.open();
       };
-      actions.addButton((b) => b.setButtonText(t("\u67E5\u770B\u4F7F\u7528\u4F4D\u7F6E")).onClick(() => {
+      actions.addButton((b3) => b3.setButtonText(t("\u67E5\u770B\u4F7F\u7528\u4F4D\u7F6E")).onClick(() => {
         void inspect(false).catch((e) => plugin.fail(t("\u73AF\u5883\u4F7F\u7528\u60C5\u51B5"), e));
       }));
-      actions.addButton((b) => b.setButtonText(t("\u5220\u9664\u73AF\u5883")).onClick(() => {
+      actions.addButton((b3) => b3.setButtonText(t("\u5220\u9664\u73AF\u5883")).onClick(() => {
         void inspect(true).catch((e) => plugin.fail(t("\u73AF\u5883\u4F7F\u7528\u60C5\u51B5"), e));
       }));
     }
@@ -71682,9 +72487,83 @@ function renderEnvironmentSettings(container, plugin, editor = {}) {
   draw();
 }
 
+// src/ui/typography.ts
+var import_obsidian14 = require("obsidian");
+var b2 = (zh, en) => language() === "zh" ? zh : en;
+var TypographyModal = class extends import_obsidian14.Modal {
+  constructor(p) {
+    super(p.app);
+    this.p = p;
+  }
+  onOpen() {
+    this.display(this.p.settings.typography);
+  }
+  display(raw) {
+    const c = this.contentEl;
+    c.empty();
+    this.titleEl.setText(b2("\u6B63\u6587\u4E0E\u6570\u5B66\u6392\u7248", "Text and math typography"));
+    const data = typography(raw);
+    const preview = c.createDiv({ cls: "an-type-sample" });
+    const before = preview.createSpan({ text: "\u8BBE" }), math = preview.createSpan();
+    math.appendChild((0, import_obsidian14.renderMath)("f(x)=x^2+1", false));
+    preview.createSpan({ text: "\uFF0C\u5219\u51FD\u6570" });
+    const word = preview.createSpan({ text: "Taylor" });
+    preview.createSpan({ text: "\u5C55\u5F00\u7684\u4F59\u9879\u4E3A\u96F6\u3002" });
+    preview.createEl("br");
+    preview.createSpan({ text: "The same spacing applies to inline math throughout a proof." });
+    void (0, import_obsidian14.finishRenderMath)();
+    const draw = () => {
+      const values = typographyValues(JSON.stringify(data));
+      preview.style.fontFamily = values["--an-prose-font"] || "var(--font-text)";
+      preview.style.lineHeight = String(data.leading || "var(--line-height-normal)");
+      math.style.fontSize = data.scale + "%";
+      before.style.marginInlineEnd = data.gap + "em";
+      word.style.marginInline = data.mixed + "em";
+    };
+    for (const [key2, name] of [["latin", b2("\u82F1\u6587\u5B57\u4F53", "Latin font")], ["cjk", b2("\u4E2D\u6587\u5B57\u4F53", "CJK font")]])
+      new import_obsidian14.Setting(c).setName(name).addText((input) => input.setPlaceholder(b2("\u7559\u7A7A\u8DDF\u968F\u5916\u89C2", "Use app font")).setValue(data[key2]).onChange((v) => {
+        data[key2] = v.trim();
+        draw();
+      }));
+    new import_obsidian14.Setting(c).setName(b2("\u6B63\u6587\u884C\u9AD8", "Line height")).addDropdown((d) => {
+      d.addOption("0", b2("\u8DDF\u968F\u4E3B\u9898", "Use theme"));
+      for (let i = 24; i <= 52; i++) d.addOption(String(i / 20), (i / 20).toFixed(2) + " \xD7");
+      d.setValue(String(data.leading)).onChange((value) => {
+        data.leading = Number(value);
+        draw();
+      });
+    });
+    for (const [key2, name, min, max, step] of [
+      ["scale", b2("\u884C\u5185\u516C\u5F0F\u7F29\u653E (%)", "Inline math scale (%)"), 75, 130, 1],
+      ["gap", b2("\u4E2D\u6587\u4E0E\u516C\u5F0F\u95F4\u8DDD (em)", "CJK to math (em)"), 0, 0.6, 0.01],
+      ["mixed", b2("\u4E2D\u82F1\u6587\u95F4\u8DDD (em)", "CJK to Latin (em)"), 0, 0.5, 0.01]
+    ]) {
+      const row = new import_obsidian14.Setting(c).setName(name);
+      row.addSlider((slider) => slider.setLimits(min, max, step).setValue(data[key2]).onChange((v) => {
+        data[key2] = v;
+        draw();
+      }));
+    }
+    draw();
+    new import_obsidian14.Setting(c).addButton((btn) => btn.setButtonText(b2("\u6062\u590D\u9ED8\u8BA4", "Reset")).onClick(() => this.display(JSON.stringify(defaults)))).addButton((btn) => btn.setCta().setButtonText(b2("\u5E94\u7528", "Apply")).onClick(async () => {
+      const next = JSON.stringify(data), clean = typography(next);
+      if (clean.latin !== data.latin || clean.cjk !== data.cjk) {
+        new import_obsidian14.Notice(b2("\u8BF7\u586B\u5199\u5355\u4E2A\u5B57\u4F53\u540D\u79F0", "Use one font name per field"));
+        return;
+      }
+      this.p.settings.typography = next;
+      await this.p.saveSettings();
+      this.close();
+    }));
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+
 // src/ui/settings-tab.ts
-var import_obsidian12 = require("obsidian");
-var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
+var import_obsidian15 = require("obsidian");
+var AcademicSettings = class extends import_obsidian15.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.appearanceType = "thm";
@@ -71726,12 +72605,12 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     const definitions = this.buildSettingRows();
     const render = (parent, group) => {
       for (const definition of definitions.filter((definition2) => definition2.group === group)) {
-        const setting = new import_obsidian12.Setting(parent).setName(definition.name).setDesc(definition.desc || "");
+        const setting = new import_obsidian15.Setting(parent).setName(definition.name).setDesc(definition.desc || "");
         definition.render(setting);
       }
     };
     if (this.section === "environment") {
-      new import_obsidian12.Setting(panel).setName(t("\u5206\u4EAB\u914D\u8272\u4E0E\u73AF\u5883\u65B9\u6848")).addButton((button) => button.setButtonText(t("\u5BFC\u5165\u6216\u5BFC\u51FA")).onClick(() => new ProfileModal(this.plugin, () => this.refreshSettings()).open()));
+      new import_obsidian15.Setting(panel).setName(t("\u5206\u4EAB\u914D\u8272\u4E0E\u73AF\u5883\u65B9\u6848")).addButton((button) => button.setButtonText(t("\u5BFC\u5165\u6216\u5BFC\u51FA")).onClick(() => new ProfileModal(this.plugin, () => this.refreshSettings()).open()));
       renderEnvironmentSettings(panel, this.plugin, {
         selected: this.appearanceType,
         onSelect: (key2) => {
@@ -71747,12 +72626,12 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
       details.createEl("summary", { text: t("\u901A\u7528\u5916\u89C2\u9009\u9879") });
       render(details, "appearance");
     } else if (this.section === "numbering") {
-      new import_obsidian12.Setting(panel).setName(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528")).addButton((button) => button.setButtonText(t("\u6253\u5F00\u68C0\u67E5")).onClick(() => new ReferenceAuditModal(this.plugin).open()));
+      new import_obsidian15.Setting(panel).setName(t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528")).addButton((button) => button.setButtonText(t("\u6253\u5F00\u68C0\u67E5")).onClick(() => new ReferenceAuditModal(this.plugin).open()));
       render(panel, "numbering");
-      new import_obsidian12.Setting(panel).setName(t("\u5F15\u7528\u9ED8\u8BA4\u683C\u5F0F\u4E0E\u7D22\u5F15")).setHeading();
+      new import_obsidian15.Setting(panel).setName(t("\u5F15\u7528\u9ED8\u8BA4\u683C\u5F0F\u4E0E\u7D22\u5F15")).setHeading();
       render(panel, "references");
     } else {
-      if (this.section === "export") new import_obsidian12.Setting(panel).setName(t("\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0")).setDesc(t("\u751F\u6210\u53EF\u5728 Obsidian \u5185\u70B9\u51FB\u8DF3\u8F6C\u7684 Markdown \u7D22\u5F15\u3002")).addButton((button) => button.setButtonText(t("\u751F\u6210\u7D22\u5F15")).onClick(() => new CatalogModal(this.plugin).open()));
+      if (this.section === "export") new import_obsidian15.Setting(panel).setName(t("\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0")).setDesc(t("\u751F\u6210\u53EF\u5728 Obsidian \u5185\u70B9\u51FB\u8DF3\u8F6C\u7684 Markdown \u7D22\u5F15\u3002")).addButton((button) => button.setButtonText(t("\u751F\u6210\u7D22\u5F15")).onClick(() => new CatalogModal(this.plugin).open()));
       render(panel, this.section);
     }
   }
@@ -71797,11 +72676,11 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
   }
   renderPalette(container) {
     const root = container.createDiv({ cls: "an-palette-settings" }), settings = this.plugin.settings;
-    new import_obsidian12.Setting(root).setName(t("\u6574\u4F53\u914D\u8272")).setHeading();
+    new import_obsidian15.Setting(root).setName(t("\u6574\u4F53\u914D\u8272")).setHeading();
     root.createEl("p", { cls: "an-settings-intro", text: t("\u5148\u9009\u6574\u5957\u914D\u8272\uFF0C\u518D\u5728\u73AF\u5883\u4E2D\u8C03\u6574\u5F15\u7528\u3001\u989C\u8272\u548C\u56FE\u6807\u3002\u6D45\u8272\u548C\u6DF1\u8272\u5404\u4FDD\u5B58\u4E00\u5957\uFF0C\u968F Obsidian \u660E\u6697\u6A21\u5F0F\u5207\u6362\u3002") });
     for (const mode of ["light", "dark"]) {
       const field = mode === "light" ? "lightPalette" : "darkPalette";
-      new import_obsidian12.Setting(root).setName(t(mode === "light" ? "\u6D45\u8272\u914D\u8272" : "\u6DF1\u8272\u914D\u8272")).addDropdown((d) => {
+      new import_obsidian15.Setting(root).setName(t(mode === "light" ? "\u6D45\u8272\u914D\u8272" : "\u6DF1\u8272\u914D\u8272")).addDropdown((d) => {
         d.selectEl.dataset.anControl = field;
         d.addOptions(this.paletteLabels(mode)).setValue(selectedPalette(settings, mode)).onChange(async (value) => {
           d.selectEl.blur();
@@ -71821,7 +72700,7 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
         });
       });
     }
-    new import_obsidian12.Setting(root).setName(t("\u5F53\u524D\u7F16\u8F91\u7684\u8272\u677F")).addDropdown((d) => {
+    new import_obsidian15.Setting(root).setName(t("\u5F53\u524D\u7F16\u8F91\u7684\u8272\u677F")).addDropdown((d) => {
       d.selectEl.dataset.anControl = "mode";
       d.addOptions({ light: t("\u6D45\u8272"), dark: t("\u6DF1\u8272") }).setValue(this.appearanceMode).onChange((value) => {
         d.selectEl.blur();
@@ -71841,12 +72720,12 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     const management = root.createEl("details", { cls: "an-settings-details an-palette-management" });
     management.createEl("summary", { text: t("\u81EA\u5B9A\u4E49\u8272\u677F\u4E0E\u6062\u590D\u9ED8\u8BA4") });
     let name = "";
-    new import_obsidian12.Setting(management).setName(t("\u590D\u5236\u4E3A\u81EA\u5B9A\u4E49\u8272\u677F")).setDesc(t("\u590D\u5236\u5F53\u524D\u8272\u677F\u53CA\u5176\u73AF\u5883\u8986\u76D6\uFF1B\u65B0\u8272\u677F\u53EF\u72EC\u7ACB\u7F16\u8F91\u548C\u6062\u590D\u9ED8\u8BA4\u3002")).addText((c) => c.setPlaceholder(t("\u8272\u677F\u540D\u79F0")).onChange((value) => {
+    new import_obsidian15.Setting(management).setName(t("\u590D\u5236\u4E3A\u81EA\u5B9A\u4E49\u8272\u677F")).setDesc(t("\u590D\u5236\u5F53\u524D\u8272\u677F\u53CA\u5176\u73AF\u5883\u8986\u76D6\uFF1B\u65B0\u8272\u677F\u53EF\u72EC\u7ACB\u7F16\u8F91\u548C\u6062\u590D\u9ED8\u8BA4\u3002")).addText((c) => c.setPlaceholder(t("\u8272\u677F\u540D\u79F0")).onChange((value) => {
       name = value.trim();
-    })).addButton((b) => b.setButtonText(t("\u521B\u5EFA\u8272\u677F")).onClick(async () => {
+    })).addButton((b3) => b3.setButtonText(t("\u521B\u5EFA\u8272\u677F")).onClick(async () => {
       const all = customPalettes(settings.customPalettes);
       if (!name || Object.keys(all).length >= 32) {
-        new import_obsidian12.Notice(t("\u8BF7\u586B\u5199\u8272\u677F\u540D\u79F0\uFF1B\u6700\u591A 32 \u4E2A\u81EA\u5B9A\u4E49\u8272\u677F\u3002"));
+        new import_obsidian15.Notice(t("\u8BF7\u586B\u5199\u8272\u677F\u540D\u79F0\uFF1B\u6700\u591A 32 \u4E2A\u81EA\u5B9A\u4E49\u8272\u677F\u3002"));
         return;
       }
       let key2 = "custom-" + Date.now().toString(36);
@@ -71860,9 +72739,9 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
       await this.plugin.saveSettings();
       this.refreshPalette();
     }));
-    new import_obsidian12.Setting(management).setName(t("\u6062\u590D\u6574\u5957\u8272\u677F\u9ED8\u8BA4\u503C")).setDesc(t("\u53EA\u6E05\u9664\u5F53\u524D\u8272\u677F\u7684\u6240\u6709\u73AF\u5883\u8986\u76D6\uFF0C\u5176\u4ED6\u8272\u677F\u4E0D\u53D8\u3002")).addButton((b) => {
-      b.buttonEl.dataset.anControl = "resetPalette";
-      b.setButtonText(t("\u6062\u590D\u9ED8\u8BA4")).onClick(async () => {
+    new import_obsidian15.Setting(management).setName(t("\u6062\u590D\u6574\u5957\u8272\u677F\u9ED8\u8BA4\u503C")).setDesc(t("\u53EA\u6E05\u9664\u5F53\u524D\u8272\u677F\u7684\u6240\u6709\u73AF\u5883\u8986\u76D6\uFF0C\u5176\u4ED6\u8272\u677F\u4E0D\u53D8\u3002")).addButton((b3) => {
+      b3.buttonEl.dataset.anControl = "resetPalette";
+      b3.setButtonText(t("\u6062\u590D\u9ED8\u8BA4")).onClick(async () => {
         const all = paletteOverrides(settings);
         delete all[palette];
         settings.paletteAppearance = JSON.stringify(all);
@@ -71871,7 +72750,7 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
       });
     });
     const custom = customPalettes(settings.customPalettes)[palette];
-    if (custom) new import_obsidian12.Setting(management).setName(t("\u5220\u9664\u5F53\u524D\u81EA\u5B9A\u4E49\u8272\u677F")).addButton((b) => b.setButtonText(t("\u5220\u9664\u8272\u677F")).onClick(async () => {
+    if (custom) new import_obsidian15.Setting(management).setName(t("\u5220\u9664\u5F53\u524D\u81EA\u5B9A\u4E49\u8272\u677F")).addButton((b3) => b3.setButtonText(t("\u5220\u9664\u8272\u677F")).onClick(async () => {
       const all = customPalettes(settings.customPalettes), overrides = paletteOverrides(settings);
       delete all[palette];
       delete overrides[palette];
@@ -71891,7 +72770,7 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
       root.createEl("p", { text: t("\u6B64\u73AF\u5883\u4FDD\u6301\u56FE\u8868\u6216\u516C\u5F0F\u7684\u539F\u751F\u6392\u7248\uFF1B\u5F15\u7528\u540D\u79F0\u548C\u683C\u5F0F\u53EF\u5728\u4E0A\u65B9\u8C03\u6574\u3002") });
       return;
     }
-    new import_obsidian12.Setting(root).setName(t("\u989C\u8272\u4E0E\u56FE\u6807")).setHeading();
+    new import_obsidian15.Setting(root).setName(t("\u989C\u8272\u4E0E\u56FE\u6807")).setHeading();
     root.createEl("p", { cls: "an-settings-intro", text: t("\u989C\u8272\u53EF\u76F4\u63A5\u4FEE\u6539\uFF0C\u81EA\u52A8\u4FDD\u5B58\u5230\u5F53\u524D\u8272\u677F\u3002\u540D\u79F0\u4E0E\u5F15\u7528\u4FEE\u6539\u540E\u70B9\u51FB\u4FDD\u5B58\u3002") });
     const palette = selectedPalette(settings, this.appearanceMode), profiles = paletteOverrides(settings);
     const updateOverview = () => {
@@ -71905,7 +72784,7 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     const colors = [[field, t("\u73AF\u5883\u4E3B\u8272"), fallback]];
     if (!plain2) colors.push([motifField, t("\u89D2\u6807\u989C\u8272"), entry[field] || fallback]);
     for (const [colorField, name, defaultColor] of colors) {
-      const row = new import_obsidian12.Setting(root).setName(name).setDesc(entry[colorField] || t("\u8DDF\u968F\u5F53\u524D\u8272\u677F\u9ED8\u8BA4\u503C"));
+      const row = new import_obsidian15.Setting(root).setName(name).setDesc(entry[colorField] || t("\u8DDF\u968F\u5F53\u524D\u8272\u677F\u9ED8\u8BA4\u503C"));
       row.addColorPicker((c) => c.setValue(entry[colorField] || defaultColor).onChange(async (value) => {
         await this.changeAppearance(colorField, value);
         row.setDesc(value);
@@ -71913,9 +72792,9 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
         updateOverview();
       }));
       row.settingEl.querySelector("input[type=color]").dataset.anControl = colorField;
-      row.addButton((b) => {
-        b.buttonEl.dataset.anControl = "reset-" + colorField;
-        b.setButtonText(t("\u9ED8\u8BA4")).onClick(async () => {
+      row.addButton((b3) => {
+        b3.buttonEl.dataset.anControl = "reset-" + colorField;
+        b3.setButtonText(t("\u9ED8\u8BA4")).onClick(async () => {
           await this.changeAppearance(colorField, "");
           redraw();
           updateOverview();
@@ -71924,7 +72803,7 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     }
     const names = { laurel: t("\u6708\u6842"), compass: t("\u7F57\u76D8"), rosette: t("\u82B1\u7AE0"), orbit: t("\u8F68\u9053"), lattice: t("\u6676\u683C"), knot: t("\u7F16\u7ED3"), arch: t("\u62F1\u5ECA"), quill: t("\u7FBD\u7B14"), folio: t("\u4E66\u9875") };
     if (!plain2) {
-      new import_obsidian12.Setting(root).setName(t("\u89D2\u6807\u56FE\u6848")).addDropdown((d) => {
+      new import_obsidian15.Setting(root).setName(t("\u89D2\u6807\u56FE\u6848")).addDropdown((d) => {
         d.selectEl.dataset.anControl = "motif";
         d.addOptions({ default: t("\u539F\u6709\u56FE\u6848"), none: t("\u65E0\u89D2\u6807"), ...names }).setValue(entry.motif || "default").onChange(async (value) => {
           await this.changeAppearance("motif", value === "default" ? "" : value);
@@ -71971,9 +72850,9 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     updatePreview();
     box.createDiv({ cls: "callout-title" }).createDiv({ cls: "callout-title-inner", text: engine_default.typeNames(this.appearanceType, settings)[0] });
     box.createDiv({ cls: "callout-content" }).createEl("p", { text: t("\u8FD9\u662F\u6240\u9009\u8272\u677F\u7684\u5916\u89C2\u9884\u89C8\u3002") });
-    new import_obsidian12.Setting(root).setName(t("\u6062\u590D\u6B64\u73AF\u5883\u9ED8\u8BA4\u5916\u89C2")).addButton((b) => {
-      b.buttonEl.dataset.anControl = "reset";
-      b.setButtonText(t("\u6062\u590D\u9ED8\u8BA4")).onClick(async () => {
+    new import_obsidian15.Setting(root).setName(t("\u6062\u590D\u6B64\u73AF\u5883\u9ED8\u8BA4\u5916\u89C2")).addButton((b3) => {
+      b3.buttonEl.dataset.anControl = "reset";
+      b3.setButtonText(t("\u6062\u590D\u9ED8\u8BA4")).onClick(async () => {
         const all = paletteOverrides(settings), profile = all[palette] || {};
         delete profile[this.appearanceType];
         all[palette] = profile;
@@ -72013,13 +72892,19 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     const description = (desc) => definitions.push({ group, name: "", desc, render: () => {
     } });
     heading(t("\u6BB5\u843D\u6392\u7248"));
+    definitions.push({ group, name: t("\u6B63\u6587\u4E0E\u6570\u5B66\u6392\u7248"), desc: t("\u8BBE\u7F6E\u4E2D\u82F1\u6587\u5B57\u4F53\u3001\u884C\u9AD8\u3001\u884C\u5185\u516C\u5F0F\u6BD4\u4F8B\u548C\u6DF7\u6392\u95F4\u8DDD\u3002"), render: (row) => {
+      row.addButton((btn) => btn.setButtonText(t("\u9884\u89C8\u4E0E\u8C03\u6574")).onClick(() => {
+        new TypographyModal(p).open();
+      }));
+    } });
     toggle("paragraphIndent", t("\u6B63\u6587\u9996\u884C\u7F29\u8FDB\u4E24\u4E2A\u6C49\u5B57"), t("\u9605\u8BFB\u3001\u5B9E\u65F6\u9884\u89C8\u53CA\u5BFC\u51FA\u4E2D\u7684\u6587\u5B57\u6BB5\u843D\u9996\u884C\u7F29\u8FDB 2em\uFF1B\u4E0D\u5199\u5165\u7A7A\u683C\uFF0C\u9ED8\u8BA4\u5173\u95ED\u3002\u6807\u9898\u3001\u5217\u8868\u3001\u4EE3\u7801\u3001\u56FE\u6CE8\u548C\u8868\u683C\u4E0D\u7F29\u8FDB\u3002"));
     heading(t("Knuth\u2013Plass \u65AD\u884C\uFF08Beta\uFF09"));
     toggle("kpReading", t("\u9605\u8BFB\u89C6\u56FE\u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u6574\u6BB5\u4F18\u5316\u6B63\u6587\u53CA\u6570\u5B66\u73AF\u5883\u7684\u65AD\u884C\u548C\u95F4\u8DDD\uFF1B\u7A97\u53E3\u5BBD\u5EA6\u53D8\u5316\u540E\u91CD\u65B0\u6392\u7248\u3002\u9ED8\u8BA4\u5173\u95ED\uFF0C\u5B9E\u65F6\u9884\u89C8\u4E0E\u6E90\u7801\u4E0D\u53D7\u5F71\u54CD\u3002"));
     toggle("kpLivePreview", t("\u5B9E\u65F6\u9884\u89C8\u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u4F18\u5316\u672A\u7F16\u8F91\u7684\u5355\u884C\u6B63\u6587\u53CA\u5176\u4E2D\u7684\u884C\u5185\u516C\u5F0F\uFF0C\u4E5F\u9002\u7528\u4E8E\u53EA\u8BFB\u6570\u5B66\u73AF\u5883\u3002\u5149\u6807\u6216\u9009\u533A\u8FDB\u5165\u6BB5\u843D\u65F6\u6062\u590D\u539F\u751F\u65AD\u884C\uFF0C\u89E6\u6478\u6EDA\u52A8\u505C\u6B62\u540E\u518D\u6392\u7248\u3002\u9ED8\u8BA4\u5173\u95ED\u3002"));
-    if (import_obsidian12.Platform.isDesktopApp) toggle("kpPdf", t("PDF \u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u5728\u6700\u7EC8\u6253\u5370\u5BBD\u5EA6\u4E0B\u91CD\u65B0\u6392\u7248\u6B63\u6587\u53CA\u6570\u5B66\u73AF\u5883\uFF1BHTML \u5FEB\u7167\u4FDD\u7559\u6D4F\u89C8\u5668\u6392\u7248\u3002"));
+    if (import_obsidian15.Platform.isDesktopApp) toggle("kpPdf", t("PDF \u4F7F\u7528 Knuth\u2013Plass \u65AD\u884C"), t("\u5728\u6700\u7EC8\u6253\u5370\u5BBD\u5EA6\u4E0B\u91CD\u65B0\u6392\u7248\u6B63\u6587\u53CA\u6570\u5B66\u73AF\u5883\uFF1BHTML \u5FEB\u7167\u4FDD\u7559\u6D4F\u89C8\u5668\u6392\u7248\u3002"));
     description(t("\u957F\u884C\u5185\u516C\u5F0F\u53EF\u5728 MathJax \u63D0\u4F9B\u7684\u5173\u7CFB\u7B26\u6216\u8FD0\u7B97\u7B26\u5904\u6362\u884C\u3002\u5206\u5F0F\u3001\u4E0A\u4E0B\u6807\u548C\u77ED\u516C\u5F0F\u4FDD\u6301\u5B8C\u6574\u3002\u4E24\u79CD\u89C6\u56FE\u540C\u65F6\u5F00\u542F\u65F6\uFF0C\u76F8\u90BB\u6B63\u6587\u6BB5\u843D\u4E4B\u95F4\u7559\u4E00\u884C\u3002\u5217\u8868\u3001\u56FE\u7247\u3001\u663E\u5F0F\u6362\u884C\u548C\u8FC7\u957F\u7684\u6BB5\u843D\u7531\u6D4F\u89C8\u5668\u6392\u7248\u3002"));
     group = "numbering";
+    toggle("proofTools", t("\u5B9A\u7406\u4E0E\u8BC1\u660E\u5BFC\u822A"), t("\u5728\u9605\u8BFB\u89C6\u56FE\u663E\u793A\u5173\u8054\u8BC1\u660E\u3001\u4F9D\u8D56\u56FE\u548C\u5F15\u7528\u6B21\u6570\u3002"));
     toggle("numbered", t("\u5B9A\u7406\u7C7B\u73AF\u5883\u81EA\u52A8\u7F16\u53F7"), t("Proof\u3001Remark\u3001Solution \u9ED8\u8BA4\u4E0D\u8BA1\u6570\u3002"));
     select("equationMode", t("\u516C\u5F0F\u81EA\u52A8\u7F16\u53F7"), { referenced: t("\u4EC5\u88AB\u5F15\u7528\u7684\u516C\u5F0F\uFF08\u5168\u5E93\u5224\u65AD\uFF09"), all: t("\u6240\u6709\u72EC\u7ACB\u516C\u5F0F\u5757"), none: t("\u5173\u95ED\u81EA\u52A8\u7F16\u53F7") }, t("\u4FDD\u7559\u663E\u5F0F \\tag\uFF1B\u53EA\u6709\u8FDB\u5165\u81EA\u52A8\u7F16\u53F7\u7684\u516C\u5F0F\u624D\u589E\u52A0\u8BA1\u6570\u5668\u3002"));
     select("numbering", t("\u7B14\u8BB0\u5185\u7F16\u53F7\u8303\u56F4"), { section: t("\u6309 H2 \u5206\u8282\u91CD\u7F6E"), file: t("\u6574\u7BC7\u8FDE\u7EED\u7F16\u53F7") });
@@ -72045,22 +72930,28 @@ var AcademicSettings = class extends import_obsidian12.PluginSettingTab {
     toggle("neutralBody", t("\u6846\u5185\u6B63\u6587\u4F7F\u7528\u666E\u901A\u6B63\u6587\u8272"), t("\u5F00\u542F\uFF1A\u6B63\u6587\u4E0E\u7B14\u8BB0\u666E\u901A\u6587\u5B57\u540C\u8272\uFF1B\u5173\u95ED\uFF1A\u6B63\u6587\u6DF7\u5165 36% \u7684\u5F53\u524D\u6846\u8272\u3002\u53EA\u6539\u53D8\u6B63\u6587\uFF0C\u4E0D\u6539\u53D8\u6807\u9898\u3001\u8FB9\u6846\u548C\u5E95\u8272\u3002"));
     toggle("hideMotif", t("\u9690\u85CF\u53F3\u4E0B\u89D2\u5C0F\u56FE\u6848"));
     group = "export";
-    description(import_obsidian12.Platform.isDesktopApp ? t("PDF \u4F7F\u7528 Obsidian \u81EA\u5E26\u7684 Electron \u5F15\u64CE\uFF0C\u65E0\u9700\u5B89\u88C5 Python \u6216\u5916\u90E8\u6D4F\u89C8\u5668\u3002") : t("\u79FB\u52A8\u7AEF\u53EF\u4F7F\u7528\u7F16\u53F7\u3001\u5F15\u7528\u3001\u6837\u5F0F\u548C HTML \u5FEB\u7167\uFF1BPDF \u5BFC\u51FA\u4EC5\u5728\u684C\u9762\u7248\u53EF\u7528\u3002"));
+    description(import_obsidian15.Platform.isDesktopApp ? t("PDF \u4F7F\u7528 Obsidian \u81EA\u5E26\u7684 Electron \u5F15\u64CE\uFF0C\u65E0\u9700\u5B89\u88C5 Python \u6216\u5916\u90E8\u6D4F\u89C8\u5668\u3002") : t("\u79FB\u52A8\u7AEF\u53EF\u4F7F\u7528\u7F16\u53F7\u3001\u5F15\u7528\u3001\u6837\u5F0F\u548C HTML \u5FEB\u7167\uFF1BPDF \u5BFC\u51FA\u4EC5\u5728\u684C\u9762\u7248\u53EF\u7528\u3002"));
     select("tocDepth", t("\u76EE\u5F55\u5C42\u7EA7"), { "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6" });
     select("exportNumbering", t("\u5408\u8BA2\u672C\u7F16\u53F7"), { "chapter-section": t("\u7AE0.\u8282.\u5E8F\u53F7\uFF08\u5982 2.3.1\uFF09"), chapter: t("\u7AE0.\u5E8F\u53F7\uFF08\u5982 2.1\uFF0C\u7AE0\u5185\u8FDE\u7EED\uFF09"), note: t("\u4FDD\u7559\u5E93\u5185\u663E\u793A\u7F16\u53F7\uFF08\u53EF\u80FD\u8DE8\u7AE0\u91CD\u53F7\uFF09") }, t("\u524D\u4E24\u79CD\u6309\u5165\u9009\u7AE0\u8282\u91CD\u65B0\u7F16\u53F7\u548C\u89E3\u6790\u5F15\u7528\uFF1B\u4FDD\u7559\u6A21\u5F0F\u6CBF\u7528\u5168\u5E93\u7F16\u53F7\u3002\u539F\u7B14\u8BB0\u4E0D\u6539\u5199\u3002"));
     text("exportFolder", t("\u5BFC\u51FA\u76EE\u5F55"), t("\u5E93\u5185\u76F8\u5BF9\u8DEF\u5F84\uFF0C\u9ED8\u8BA4 _exports\u3002"));
     toggle("captureTheme", t("PDF \u6355\u83B7\u5F53\u524D\u4E3B\u9898\u4E0E\u7247\u6BB5\u6837\u5F0F"), t("\u5173\u95ED\u65F6\u4F7F\u7528\u63D2\u4EF6\u81EA\u5DF1\u7684\u6570\u5B66\u6846\u4E0E\u57FA\u7840\u6392\u7248\u3002"));
-    if (import_obsidian12.Platform.isDesktopApp) {
+    if (import_obsidian15.Platform.isDesktopApp) {
+      select("pdfArtifacts", t("PDF \u8F93\u51FA\u6587\u4EF6"), { pdf: t("\u4EC5 PDF"), html: "PDF + HTML", report: t("PDF \u4E0E\u6253\u5370\u62A5\u544A"), all: t("\u5168\u90E8\u56DB\u4E2A\u6587\u4EF6") }, t("\u5168\u90E8\u5305\u62EC PDF\u3001HTML \u5FEB\u7167\u3001\u5FEB\u7167\u62A5\u544A\u4E0E\u6253\u5370\u62A5\u544A\u3002"));
+      select("pdfHeader", t("\u9875\u7709"), { off: t("\u65E0\u9875\u7709"), title: t("\u6587\u6863\u6807\u9898"), chapter: t("\u5F53\u524D\u7AE0\u8282") });
+      select("pdfFooter", t("\u9875\u811A"), { off: t("\u65E0\u9875\u811A"), number: t("\u4EC5\u9875\u7801"), total: t("\u9875\u7801\u4E0E\u603B\u9875\u6570") });
+      toggle("pdfLists", t("\u751F\u6210\u63D2\u56FE\u3001\u8868\u683C\u548C\u7B97\u6CD5\u76EE\u5F55"));
+      toggle("pdfDuplex", t("\u53CC\u9762\u6253\u5370\u955C\u50CF\u9875\u8FB9\u8DDD"), t("\u5185\u4FA7 22 mm\uFF0C\u5916\u4FA7 14 mm\u3002"));
+      toggle("pdfReview", t("\u4FDD\u5B58 PDF \u524D\u9884\u68C0"), t("\u68C0\u67E5\u8FC7\u5BBD\u5185\u5BB9\u3001\u8F83\u5927\u9875\u5C3E\u7559\u767D\u3001\u8DE8\u9875\u98CE\u9669\u4E0E\u94FE\u63A5\u3002"));
       select("pdfFloatMode", t("\u56FE\u7247\u6392\u7248\u4F18\u5148\u7EA7\uFF08\u5B9E\u9A8C\uFF09"), { off: t("\u76F4\u63A5\u7559\u767D\uFF08\u5173\u95ED\uFF09"), "shrink-move": t("\u7F29\u81F3 80% \u2192 \u6D6E\u52A8 \u2192 \u7559\u767D"), "move-shrink": t("\u6D6E\u52A8 \u2192 \u7F29\u81F3 80% \u2192 \u7559\u767D"), shrink: t("\u4EC5\u7F29\u81F3 80%\uFF0C\u5426\u5219\u7559\u767D"), move: t("\u4EC5\u6D6E\u52A8\uFF0C\u5426\u5219\u7559\u767D") }, t("\u53EA\u8C03\u6574 PDF \u526F\u672C\u4E2D\u7684\u72EC\u7ACB figure\u3002\u6D6E\u52A8\u6700\u591A\u63D0\u524D\u4E09\u6BB5\u666E\u901A\u6B63\u6587\uFF0C\u4E0D\u8DE8\u6807\u9898\u3001\u5217\u8868\u6216\u6570\u5B66\u73AF\u5883\uFF0C\u4E0D\u628A\u56FE\u7247\u79FB\u5165\u73AF\u5883\u3002\u8C03\u6574\u540E\u4EE5\u5B9E\u9645 PDF \u9A8C\u8BC1\uFF1B\u65E0\u6CD5\u5B89\u5168\u6392\u7248\u5219\u7559\u767D\u3002"));
       select("pdfFloatMaxRounds", t("\u6700\u5927\u56FE\u7247\u8C03\u6574\u6B21\u6570"), { "1": "1", "3": "3", "6": "6", "10": "10" }, t("\u6574\u6B21\u5BFC\u51FA\u6700\u591A\u5C1D\u8BD5\u8FD9\u4E9B\u6B21\u6570\uFF1B\u9700\u8981\u66F4\u591A\u5C1D\u8BD5\u65F6\u64A4\u9500\u5168\u90E8\u5B9E\u9A8C\u8C03\u6574\u5E76\u4FDD\u7559\u7559\u767D\u3002\u76EE\u5F55\u6821\u51C6\u6B21\u6570\u5355\u72EC\u8BA1\u7B97\u3002"));
     }
-    if (import_obsidian12.Platform.isDesktopApp) toggle("openPdf", t("\u751F\u6210\u540E\u5728 Obsidian \u6253\u5F00 PDF"));
+    if (import_obsidian15.Platform.isDesktopApp) toggle("openPdf", t("\u751F\u6210\u540E\u5728 Obsidian \u6253\u5F00 PDF"));
     return definitions;
   }
 };
 
 // src/export/pdf.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 
 // src/export/pagination.ts
 function prepareMediaForPrint() {
@@ -72241,7 +73132,7 @@ function createFloatLayout(options) {
 }
 
 // academic-typography:client
-var client_default = `var AcademicParagraphLayout=(()=>{var Y=Object.defineProperty;var Ne=Object.getOwnPropertyDescriptor;var Re=Object.getOwnPropertyNames;var Ae=Object.prototype.hasOwnProperty;var He=(e,t)=>{for(var r in t)Y(e,r,{get:t[r],enumerable:!0})},Pe=(e,t,r,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of Re(t))!Ae.call(e,n)&&n!==r&&Y(e,n,{get:()=>t[n],enumerable:!(i=Ne(t,n))||i.enumerable});return e};var De=e=>Pe(Y({},"__esModule",{value:!0}),e);var it={};He(it,{createParagraphLayoutController:()=>rt,hasParagraphSelection:()=>J,layoutParagraphs:()=>tt,layoutReadOnlyCallout:()=>nt,restoreParagraphs:()=>Ue});function Z(e,t,r=0,i=0,n=0){if(!Array.isArray(e)||!e.length||e.length>1200)return null;let o=typeof t=="number"?[t,t]:t;if(!Array.isArray(o)||o.length<1||o.length>2||[...o].some(d=>!Number.isFinite(d)||d<=0))return null;let l=o[0],s=o[1]??l,p=Math.max(l,s);if(!Number.isFinite(r)||r<0||r>=p||!Number.isFinite(i)||i<0||!Number.isFinite(n)||n<0)return null;let u=[0],c=[0],g=[0],m=[0],f=[0],h=[0],v=-1;for(let d=0;d<e.length;d++){let a=e[d];if(!a||!Number.isFinite(a.width)||a.width<0)return null;if(a.type==="box"){if(a.width>p+1e-7)return null;v=d}else if(a.type==="glue"){if(a.breakCost!==void 0&&(!Number.isFinite(a.breakCost)||a.breakCost<0)||!Number.isFinite(a.stretch)||!Number.isFinite(a.shrink)||a.stretch<0||a.shrink<0||a.shrink>a.width)return null}else if(a.type==="penalty"){if(!Number.isFinite(a.cost)||a.flagged!==void 0&&typeof a.flagged!="boolean")return null}else return null;if(u.push(u[d]+(a.type==="penalty"?0:a.width)),c.push(c[d]+(a.type==="glue"?a.stretch:0)),g.push(g[d]+(a.type==="glue"?a.shrink:0)),m.push(m[d]+(a.type==="box"?1:0)),n&&h.push(h[d]+(a.type==="box"&&a.math?a.width:0)),f.push(v+1),![u[d+1],c[d+1],g[d+1]].every(Number.isFinite))return null}if(v<0)return null;let b=d=>{for(;d<e.length&&e[d].type==="glue";)d++;return d},E=b(0),y=[{to:E,next:E,naturalEnd:E,cost:0,extraWidth:0,flagged:!1,forced:!1,final:!1}];for(let d=E;d<e.length;d++){let a=e[d];if(a.type==="glue"&&(a.breakCost??0)<1e4&&d<v&&e[d-1]?.type==="box")y.push({to:d,next:b(d+1),naturalEnd:f[d],cost:a.breakCost??0,extraWidth:0,flagged:!!a.breakCost,forced:!1,final:!1});else if(a.type==="penalty"&&a.cost<1e4&&(d<v||a.cost<=-1e4)){let k=d>v;if(y.push({to:d+1,next:b(d+1),naturalEnd:f[d],cost:a.cost,extraWidth:a.width,flagged:a.flagged===!0,forced:a.cost<=-1e4,final:k}),k)break}if(y.length>650)return null}if(y.at(-1).final||y.push({to:e.length,next:e.length,naturalEnd:v+1,cost:0,extraWidth:0,flagged:!1,forced:!0,final:!0}),y.length>650)return null;let S=[[void 0,{score:0,fitness:1,flagged:!1,lineCount:0},void 0,void 0]],w=0,x=0;for(let d=1;d<y.length;d++){let a=y[d],k=new Array(4);for(let T=d-1;T>=w;T--){if(++x>2e5)return null;let C=y[T].next,L=a.naturalEnd;if(C>=L||m[L]===m[C])continue;let D=u[L]-u[C]+a.extraWidth,Q=g[L]-g[C];if(D-Q>p+1e-7)break;let I=c[L]-c[C],Te=I+i;for(let R of S[T]){if(!R)continue;if(++x>2e5)return null;let B=(R.lineCount===0?l:s)-(a.final?r:0);if(B<=0)continue;let H=B-D,M=0,q=0;if(H<-1e-7){if(Q<=0)continue;M=H/Q}else if(!a.final&&H>1e-7){let se=n>0?h[L]-h[C]:0,Ce=R.flagged||a.flagged||se>B/2||se>0&&I<=1e-7&&D>=B*.7;if(n>0&&Ce&&H>I*1.6)M=I>0?1.6:0,q=H-M*I;else{if(I<=0)continue;M=H/Te}}if(!Number.isFinite(M)||M<-1-1e-7||M>2.5+1e-7)continue;M=Math.max(-1,Math.min(2.5,M)),!a.final&&H>1e-7&&i&&!q&&(M=H/I);let V=M<-.5?0:M<=.5?1:M<=1?2:3,F=(10+100*Math.abs(M)**3)**2;q&&(F+=2e5+1e5*(q/n)**2),a.cost>=0?F+=a.cost**2:a.forced||(F-=a.cost**2),R.lineCount&&Math.abs(R.fitness-V)>1&&(F+=1e4),R.flagged&&a.flagged&&(F+=1e4),a.final&&R.lineCount&&D<B*.18&&(F+=1800*(1-D/(B*.18)));let $=R.score+F;Number.isFinite($)&&(!k[V]||$<k[V].score)&&(k[V]={score:$,fitness:V,flagged:a.flagged,lineCount:R.lineCount+1,line:{from:C,to:a.to,ratio:M,final:a.final,...q?{slack:q}:{}},previous:R})}}if(S.push(k),a.forced){if(!k.some(Boolean))return null;w=d}}let P=S.at(-1).filter(d=>!!d);if(!P.length)return null;let N=P.reduce((d,a)=>d.score<=a.score?d:a),O=[];for(let d=N;d?.line;d=d.previous)O.push(d.line);return O.reverse(),{lines:O,demerits:N.score}}var Fe=/^[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u,ce=/^[([{\uFF08\uFF3B\uFF5B\u3008\u300A\u300C\u300E\u3010\u3014\u3016\u3018\u301A\u2018\u201C]$/u,ue=/^[)\\]}\uFF09\uFF3D\uFF5D\u3009\u300B\u300D\u300F\u3011\u3015\u3017\u3019\u301B\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B,.!?:;\u2019\u201D\u2026\u3041\u3043\u3045\u3047\u3049\u3063\u3083\u3085\u3087\u308E\u30A1\u30A3\u30A5\u30A7\u30A9\u30C3\u30E3\u30E5\u30E7\u30EE\u30F5\u30F6]$/u,ae=/[\\u00a0\\u202f\\u2060\\ufeff]/u,ee=/^[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF08\uFF09\uFF3B\uFF3D\uFF5B\uFF5D\u3008\u3009\u300A\u300B\u300C\u300D\u300E\u300F\u3010\u3011\u3014\u3015\u3016\u3017\u3018\u3019\u301A\u301B]$/u,le;function de(e,t=0){le??=new Intl.Segmenter(void 0,{granularity:"grapheme"});let r=[];for(let i of le.segment(e)){let n=i.segment,o=/^[\\t\\r\\n ]+$/u.test(n)?"space":Fe.test(n)?"cjk":ce.test(n)||ue.test(n)?"punct":"word",l=r.at(-1),s=t+i.index;l&&(o==="word"||o==="space")&&l.kind===o?(l.text+=n,l.end=s+n.length):r.push({start:s,end:s+n.length,text:n,kind:o})}return r}function te(e,t){if(!e||!t)return!0;let r=e.math?"":e.text.slice(-1),i=t.math?"":t.text[0]||"";return!ce.test(r)&&!ue.test(i)&&!ae.test(r)&&!ae.test(i)}function ne(e,t){return e.kind==="space"||t.kind==="space"?!1:(e.kind==="cjk"||t.kind==="cjk"||e.kind==="punct"&&ee.test(e.text)||t.kind==="punct"&&ee.test(t.text)||e.kind==="punct"&&/[,;]/.test(e.text)&&t.kind==="inline")&&te(e,t)}function pe(e,t,r,i){if(!e.math&&!t.math)return;let n=e.math?t:e;if(!te(e,t))return n.kind!=="punct"?void 0:{type:"glue",width:0,stretch:0,shrink:0,mathSpace:!0,breakCost:1e4};let o;if(n.kind==="cjk")o=r*.2;else if(n.kind==="punct"&&ee.test(n.text))o=/^[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B]$/u.test(n.text)?0:r*.1;else if(n.kind==="word"||n.math)o=i;else return;return{type:"glue",width:o,stretch:0,shrink:0,mathSpace:!0}}function fe(e,t,r,i,n){if(e.kind==="space"){if(i&&n&&!e.text.includes("	")){let o=pe(i,n,r,t);if(o)return o}if(te(i,n))return{type:"glue",width:t,stretch:Math.max(t*.65,r*.12),shrink:t*.4}}return{type:"box",width:t}}function he(e,t,r){return pe(t,r,e,0)??{type:"glue",width:0,stretch:e*.12,shrink:0}}function me(e){return e.type==="glue"&&e.mathSpace}function ge(e,t,r,i,n){let o=Z(e,t,r,0,n?i:0);return o||!(n||r>0||Array.isArray(t))?o:Z(e,t,r,i*2,n?i:0)}var Oe=48,Be=/^[=\u2260\u2261\u2248\u2243\u2245\u223C<>\u2264\u2265\u226A\u226B\u2208\u2209\u220B\u2282\u2283\u2286\u2287\u228A\u228B\u22A5\u2225\u2192\u2190\u2194\u21D2\u21D0\u21D4\u21A6\u221D\u2254]$/u,qe=/^[+\u2212\\-\xB1\u2213\xD7\xF7\u22C5\xB7\u222A\u2229\u2295\u2297\u2227\u2228]$/u,W=e=>parseFloat(e)||0;function be(e,t){let r=e.matches("mjx-container")?e:e.querySelector(":scope > mjx-container");if(!r||r.matches('[display="true"]'))return null;let i=r.querySelector(":scope > mjx-math");if(!i||i.children.length<3||i.children.length>256||!i.querySelector(":scope > mjx-break")||i.querySelector("a,mjx-merror,br")||r.children.length!==1||e!==r&&e.children.length!==1)return null;let n=e.ownerDocument.defaultView,o=n.getComputedStyle(i),l=n.getComputedStyle(e),s=i.getAttribute("data-latex"),p=s&&s.length<1024?JSON.stringify([s,i.childElementCount,i.className,o.font,o.fontSize,o.fontFamily,o.letterSpacing,o.wordSpacing,l.font,l.fontSize,l.marginLeft,l.marginRight,r.className,r.getAttribute("style"),i.getAttribute("style"),i.textContent]):"",u=p&&t.get(p);if(u)return u;let c=[],g=W(l.marginLeft),m=0,f=W(o.fontSize);for(let v of i.children)if(v.matches("mjx-break")){if(++m>Oe)return null;let b=v.nextElementSibling,E=b?.matches("mjx-mo")&&b.textContent?.trim()||"",y=Be.test(E)?65:qe.test(E)?145:0,S=v.getAttribute("size"),w=S==="3"?f*4/18:S==="4"?f*5/18:v.getBoundingClientRect().width;g>0&&y?(c.push({width:g,gap:w,cost:y,boundary:m}),g=0):g+=w}else{let b=n.getComputedStyle(v),E=v.getBoundingClientRect();if(!Number.isFinite(E.width)||v.getClientRects().length!==1)return null;g+=E.width+W(b.marginLeft)+W(b.marginRight)}if(g+=W(l.marginRight),!c.length||!(g>0))return null;c.push({width:g,gap:0,cost:0,boundary:0});let h=c.reduce((v,b)=>v+b.width+b.gap,0);if(h<=f*5&&c.splice(0,c.length,{width:h,gap:0,cost:0,boundary:0}),p&&e.ownerDocument.fonts.status==="loaded"){if(t.size>=192){let v=t.keys().next();v.done||t.delete(v.value)}t.set(p,c)}return c}function ve(e){return{type:"glue",width:e.gap,stretch:0,shrink:0,breakCost:e.cost}}function ye(e,t){let r=e.querySelector("mjx-math"),i=[...r.querySelectorAll(":scope > mjx-break")];if(t.some((o,l)=>!i[o-1]||l>0&&o<=t[l-1]))throw new Error("MathJax break changed during layout");let n=[e];for(let o=t.length-1;o>=0;o--){let l=i[t[o]-1],s=r.cloneNode(!1);s.removeAttribute("id");let p=s;for(let u=r.parentElement;u;u=u.parentElement){let c=u.cloneNode(!1);if(c.removeAttribute("id"),c.appendChild(s),s=c,u===e)break}for(s.classList.add("an-kp-continuation");r.lastChild&&r.lastChild!==l;)p.prepend(r.lastChild);p.prepend(l),n[o+1]=s}return n}function re(e){if(!e.querySelectorAll(".an-kp-line .an-kp-continuation").length)return;let r=null;for(let i of e.querySelectorAll(".an-kp-line mjx-container > mjx-math")){let n=i.closest(".an-kp-continuation");n&&r?(r.append(...i.childNodes),n.remove()):r=i}}function Ke(e){return!!e.closest('.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]')||e.isContentEditable}function we(e){if(!Ke(e))return!1;let t=e.closest(".callout")||e;if(t.isContentEditable)return!0;let r=t.querySelector(":scope > .callout-title");for(let o of t.querySelectorAll('[contenteditable="true"],[contenteditable="plaintext-only"],input,textarea,select'))if(!r?.contains(o))return!0;let i=t.ownerDocument.activeElement;if(i&&t.contains(i)&&(i.matches("input,textarea,select")||i.isContentEditable))return!0;let n=t.ownerDocument.getSelection();return!!n&&!!(n.anchorNode&&t.contains(n.anchorNode)||n.focusNode&&t.contains(n.focusNode))}function Ee(e,t,r=30){let i=e.ownerDocument,n=i.defaultView,o,l=!1,s=0,p=0,u=new Set,c=(b=r)=>{l||(n.clearTimeout(o),o=n.setTimeout(()=>{if(o=void 0,l||u.size||p)return;let E=s-Date.now();if(E>0){c(E);return}t()},b))},g=b=>{(b.pointerType==="touch"||b.pointerType==="pen")&&(u.add(b.pointerId),n.clearTimeout(o),o=void 0)},m=b=>{u.delete(b.pointerId)&&!u.size&&(s=Date.now()+180,c(180))},f=()=>{s=Date.now()+180,c(180)},h=b=>{b.type!=="touchstart"&&!p||(p=b.touches.length,p?(n.clearTimeout(o),o=void 0):(s=Date.now()+180,c(180)))},v=()=>{u.clear(),p=0,c()};return e.addEventListener("pointerdown",g,{passive:!0,capture:!0}),i.addEventListener("pointerup",m,{passive:!0,capture:!0}),i.addEventListener("pointercancel",m,{passive:!0,capture:!0}),e.addEventListener("scroll",f,{passive:!0,capture:!0}),e.addEventListener("touchstart",h,{passive:!0,capture:!0}),i.addEventListener("touchend",h,{passive:!0,capture:!0}),i.addEventListener("touchcancel",h,{passive:!0,capture:!0}),n.addEventListener("blur",v),{schedule:c,isIdle:()=>!l&&!u.size&&!p&&Date.now()>=s,dispose(){l=!0,n.clearTimeout(o),u.clear(),e.removeEventListener("pointerdown",g,!0),i.removeEventListener("pointerup",m,!0),i.removeEventListener("pointercancel",m,!0),e.removeEventListener("scroll",f,!0),n.removeEventListener("blur",v),e.removeEventListener("touchstart",h,!0),i.removeEventListener("touchend",h,!0),i.removeEventListener("touchcancel",h,!0)}}}var ie=new WeakMap;function xe(e){let t=ie.get(e);if(t)return t;let r=e.defaultView,i=new Set,n=new Set,o=new Map,l,s=()=>{if(l=void 0,!p.isIdle())return;let f=performance.now()+5;for(let h of i)if(i.delete(h),h(),performance.now()>=f)break;i.size&&(l=r.requestAnimationFrame(s))},p=Ee(e.body,()=>{i.size&&l===void 0&&s()},65),u=()=>{o.clear();for(let f of n)f()},c=new MutationObserver(u);c.observe(e.body,{attributes:!0,attributeFilter:["class","style"]}),c.observe(e.head,{childList:!0,characterData:!0,subtree:!0}),e.fonts.addEventListener("loadingdone",u);let g=f=>{f.target?.tagName==="LINK"&&u()};e.addEventListener("load",g,!0);let m={cache:o,add(f){!i.size&&l===void 0&&p.schedule(),i.add(f)},subscribe(f){n.add(f)},remove(f,h){i.delete(f),n.delete(h),!n.size&&(p.dispose(),l!==void 0&&r.cancelAnimationFrame(l),c.disconnect(),e.fonts.removeEventListener("loadingdone",u),e.removeEventListener("load",g,!0),ie.delete(e))}};return ie.set(e,m),m}var je=new WeakMap;function A(e,t){je.set(e,t)}var ze=new WeakMap;function _(e,t,r={}){ze.get(e.ownerDocument)?.trace(e,t,r)}var U=new WeakMap,Ve=120,We=4e3,Le=900,Se=12e3,_e='.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]',G='.an-algorithm,.callout[data-callout="algorithm"],table,li,figcaption,.phb-toc,.phb-frontmatter,.an-diagram-block,.an-diagram-caption,.callout-title,.an-media';function K(e,t){return e.closest(_e)&&(!t||!t.contains(e)||!t.closest('[contenteditable="false"]')||t.isContentEditable||!!t.querySelector(':scope > .callout-content :is([contenteditable="true"],[contenteditable="plaintext-only"],input,textarea)'))||e.isContentEditable}function j(e){return[...e.matches("p")?[e]:[],...e.querySelectorAll("p")]}function J(e){let t=e.ownerDocument.getSelection();if(!t||t.isCollapsed)return!1;for(let r=0;r<t.rangeCount;r++)try{if(t.getRangeAt(r).intersectsNode(e))return!0}catch{}return!1}function Xe(e,t){return e.textContent===t.text&&e.childNodes.length===t.lines.length&&t.lines.every((r,i)=>e.childNodes[i]===r)}function ke(e){re(e);let t=[];for(let r of[...e.children])for(let i of[...r.childNodes])i.nodeType===1&&i.matches("span.an-kp-space")?t.push(...i.childNodes):i.nodeType===1&&i.matches("span.an-kp-math-end")?t.push(...i.childNodes):t.push(i);e.replaceChildren(...t)}function z(e,t){let r=U.get(e);if(r){if(t&&r.owner!==t)return;A(e,"native"),Xe(e,r)?(re(e),e.replaceChildren(...r.nodes)):e.childNodes.length===r.lines.length&&r.lines.every((i,n)=>e.childNodes[n]===i)&&ke(e),r.marker===null?e.removeAttribute("data-an-kp"):e.setAttribute("data-an-kp",r.marker),r.hadClass||e.classList.remove("an-kp-paragraph"),r.hadQed||e.classList.remove("an-kp-qed"),r.classAttribute===null&&!e.classList.length&&e.removeAttribute("class"),U.delete(e)}else if(!t&&e.dataset.anKp==="1"){let i=[...e.children];if(!i.length||!i.every(n=>n.matches("span.an-kp-line")))return;ke(e),e.removeAttribute("data-an-kp"),e.classList.remove("an-kp-paragraph","an-kp-qed"),e.classList.length||e.removeAttribute("class")}}function Ue(e){for(let t of j(e))z(t)}function Me(e){return e.matches('.callout:is([data-callout="proof"],[data-callout="pf"]) > .callout-content > p:last-child')&&e.ownerDocument.defaultView.getComputedStyle(e,"::after").content.replace(/["']/g,"")==="\\u25A1"}function Ge(e,t){if(e.closest(G))return"excluded";if(K(e,t))return"editing";if(e.querySelector('[contenteditable],br,img,video,audio,iframe,button,input,textarea,select,canvas,pre,table,.math-block,mjx-container[display="true"],.phb-math[data-display="true"],.an-diagram-block'))return"unsupported-content";let r=e.ownerDocument.defaultView;if(!r)return"unsupported-style";let i=r.getComputedStyle(e);if(i.direction!=="ltr"||i.writingMode!=="horizontal-tb"||i.whiteSpace!=="normal"||!/^\\d+(?:\\.\\d+)?px$/.test(i.textIndent)||!["start","left","justify"].includes(i.textAlign))return"unsupported-style";for(let n of["::before","::after"]){let o=r.getComputedStyle(e,n).content;if(o&&!["none","normal",'""',"''"].includes(o)&&!(n==="::after"&&Me(e)))return"unsupported-style"}for(let n of e.children){if(!/^(A|EM|STRONG|B|I|S|DEL|MARK|U|SUB|SUP|CODE|SMALL|SPAN|MJX-CONTAINER|SVG)$/.test(n.tagName.toUpperCase()))return"unsupported-content";let o=r.getComputedStyle(n);if(o.cssFloat!=="none"||!["inline","inline-block","inline-flex"].includes(o.display)||o.position==="absolute"||o.position==="fixed")return"unsupported-style"}return null}function Je(e){let t=e.ownerDocument.defaultView.getComputedStyle(e);return e.getBoundingClientRect().width-(parseFloat(t.paddingLeft)||0)-(parseFloat(t.paddingRight)||0)-(parseFloat(t.borderLeftWidth)||0)-(parseFloat(t.borderRightWidth)||0)}function Qe(e,t){let r=e.parentElement;if(!r?.matches(".callout-content"))return t;let i=r.parentElement?.querySelector(":scope > .callout-title");if(!i)return t;let n=e.ownerDocument.defaultView,o=n.getComputedStyle(i);if(o.cssFloat==="none")return t;let l=e.getBoundingClientRect(),s=i.getBoundingClientRect();if(s.bottom<=l.top+.5||s.top>=l.bottom)return t;let p=parseFloat(n.getComputedStyle(e).lineHeight);if(o.cssFloat!=="left"||!Number.isFinite(p)||s.top>l.top+1||s.bottom>l.top+p+1)return null;let u=t-Math.max(0,s.right-l.left+(parseFloat(o.marginRight)||0));return u>40?[u,t]:null}function $e(e){if(!Me(e))return 0;let t=X(e.ownerDocument,"an-kp-qed-probe");t.textContent="\\u25A1",e.appendChild(t);try{return t.getBoundingClientRect().width+(parseFloat(e.ownerDocument.defaultView.getComputedStyle(t).marginInlineStart)||0)}finally{t.remove()}}function Ye(e,t,r){let i=e.ownerDocument.defaultView.getComputedStyle(e),n=parseFloat(i.fontSize)||16,o=e.getAttribute("class"),l=e.ownerDocument.createRange(),s=[];e.classList.add("an-kp-measure");try{if(e.ownerDocument.defaultView.getComputedStyle(e).whiteSpace!=="nowrap")return null;for(let p=0;p<t.length;p++){let u=t[p],c=t[p-1],g=t[p+1];if(c&&ne(c,u)&&s.push({item:he(n,c,u)}),u.kind==="inline"){let m=u.node,f=u.math&&be(m,r);if(f)for(let h of f)s.push({item:{type:"box",width:h.width,math:!0},unit:u}),h.boundary&&s.push({item:ve(h),boundary:h.boundary});else{let h=e.ownerDocument.defaultView.getComputedStyle(m),v=m.getBoundingClientRect().width+(parseFloat(h.marginLeft)||0)+(parseFloat(h.marginRight)||0);s.push({item:{type:"box",width:v,math:u.math},unit:u})}}else{l.setStart(u.node,u.start),l.setEnd(u.node,u.end);let m=l.getBoundingClientRect().width;s.push({item:fe(u,m,n,c,g),unit:u})}if(s.length>Le)return null}return s}finally{o===null?e.removeAttribute("class"):e.setAttribute("class",o)}}function X(e,t){let r=e.createElement("span");return r.className=t,r}function Ze(e,t){let r=[...e.childNodes].reverse().find(o=>o.nodeType===3&&!!o.textContent?.trim()||o.nodeType===1&&!o.matches(".an-kp-space"));if(!r)return!1;let i=e.ownerDocument.createRange();i.selectNode(r);for(let o=0;o<3;o++){let l=e.getBoundingClientRect(),s=r.nodeType===1?r.getBoundingClientRect().right:i.getBoundingClientRect().right,p=l.right-s;if(Math.abs(p)<=.5)return!0;if(!Number.isFinite(p)||Math.abs(p)>l.width*.15)return!1;let u=t.filter(g=>p>0?g.stretch>0:parseFloat(g.node.style.width)>0),c=u.reduce((g,m)=>g+(p>0?m.stretch:parseFloat(m.node.style.width)),0);if(!c||p<-c)return!1;for(let g of u){let m=parseFloat(g.node.style.width),f=p>0?g.stretch:m;g.node.style.width=Math.max(0,m+p*f/c)+"px"}}let n=r.nodeType===1?r.getBoundingClientRect().right:i.getBoundingClientRect().right;return Math.abs(e.getBoundingClientRect().right-n)<2}function et(e,t,r,i){let n=Qe(e,r),o=$e(e),l=parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).textIndent)||0;if(n===null||l>=(Array.isArray(n)?n[0]:n)-40)return"fallback";l&&(n=[(Array.isArray(n)?n[0]:n)-l,r]);let s=t.map(w=>w.item),p=parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).fontSize)||16,u=s.some(w=>w.type==="box"&&w.math),c=ge(s,n,o,p,u);if(!c)return _(e,"kp.fit",{solved:!1}),"fallback";if(c.lines.length<2&&!s.some(me))return"skip";let g=[...e.childNodes],m=e.textContent,f={nodes:g,lines:[],owner:i,marker:e.getAttribute("data-an-kp"),hadClass:e.classList.contains("an-kp-paragraph"),hadQed:e.classList.contains("an-kp-qed"),classAttribute:e.getAttribute("class"),text:m},h=new Map;for(let w of c.lines){let x=t[w.to]?.boundary;if(!x)continue;let P=t[w.to-1].unit,N=h.get(P)??[];N.push(x),h.set(P,N)}let v=new Map;for(let[w,x]of h)v.set(w,ye(w.node,x));let b=0,E=[];for(let w=0;w<c.lines.length;w++){let x=c.lines[w],P=c.lines[w+1]?.from??t.length,N=X(e.ownerDocument,"an-kp-line"),O=[];w===0&&Array.isArray(n)&&(N.style.width=n[0]+l+"px"),w===0&&l&&(N.style.paddingInlineStart=l+"px");let d=x.to-1;for(;d>=x.from&&t[d].item.type!=="box";)d--;for(;b<P;b++){let a=t[b],k=a.unit;if(!a.boundary){if(a.item.type==="glue"||k?.kind==="space"){let T=X(e.ownerDocument,"an-kp-space");k&&T.appendChild(e.ownerDocument.createTextNode(k.text));let C=b>=x.from&&b<=d,L=a.item,D=C?L.type==="glue"?L.width+x.ratio*(x.ratio<0?L.shrink:L.stretch):L.width:0;T.style.width=Math.max(0,D)+"px",C&&L.type==="glue"&&!L.mathSpace&&O.push({node:T,stretch:L.stretch}),N.appendChild(T)}else if(k){if(b>x.from&&t[b-1]?.boundary)continue;let T=k.start===void 0?v.get(k)?.shift()??k.node:e.ownerDocument.createTextNode(k.text);if(t[d]?.unit===k&&T.nodeType===1&&T.matches(".math,.phb-math,mjx-container")){let C=X(e.ownerDocument,"an-kp-math-end");C.appendChild(T),N.appendChild(C)}else N.appendChild(T)}}}f.lines.push(N),E.push(O)}e.replaceChildren(...f.lines),e.dataset.anKp="1",e.classList.add("an-kp-paragraph"),U.set(e,f),o&&e.classList.add("an-kp-qed");let y=f.lines.slice(0,-1).every((w,x)=>!!c.lines[x].slack||Ze(w,E[x])),S=Math.max(0,...f.lines.map(w=>w.scrollWidth-w.getBoundingClientRect().width));return _(e,"kp.fit",{solved:!0,calibrated:y,overflow:S,indent:l}),e.textContent!==m||!y||S>2?(z(e,i),"fallback"):"processed"}function oe(e,t,r,i=new Map){let n={processed:0,skipped:0,fallback:0};if(e.closest(G)||K(e,r)||J(e)){for(let s of j(e))A(s,e.closest(G)?"excluded":K(e,r)?"editing":"selection");return{processed:0,skipped:j(e).length,fallback:0}}let o=0,l=0;for(let s of j(e)){let p=U.get(s);if(t&&p?.owner&&p.owner!==t){n.skipped++;continue}z(s,t);let u=s.textContent||"",c=Ge(s,r)||(u.trim()?u.length>We||l>=Ve||o>=Se?"limit":null:"short");if(c){A(s,c),n.skipped++;continue}let g=Je(s);if(!Number.isFinite(g)||g<80){A(s,"narrow"),n.skipped++;continue}let m=[],f=!1;for(let E of s.childNodes)if(E.nodeType===3){if(!Intl.Segmenter){f=!0;break}for(let y of de(E.data))m.push({...y,node:E})}else if(E.nodeType===1)m.push({node:E,text:E.textContent||"",kind:"inline",math:E.matches(".math,.math-inline,.phb-math,mjx-container")});else{f=!0;break}if(f||m.length>Le){A(s,f?"unsupported-content":"limit"),n.skipped++;continue}let h=m.length+m.filter((E,y)=>y>0&&ne(m[y-1],E)).length;if(o+h>Se){A(s,"limit"),n.skipped++;continue}o+=h,l++;let v=Ye(s,m,i);if(!v){A(s,"measure-failed"),n.fallback++;continue}let b=et(s,v,g,t);A(s,b==="processed"?"optimized":b==="fallback"?"cannot-fit":"short"),b==="processed"?n.processed++:b==="fallback"?n.fallback++:n.skipped++}return _(e,"kp.layout",n),n}function tt(e){return oe(e)}function nt(e){return e.matches(".callout")&&!we(e)?oe(e,void 0,e):{processed:0,skipped:0,fallback:0}}function rt(e,t={}){let r={},i=e.ownerDocument;if(!i.defaultView||e.closest(G)||K(e))return{refresh(){},dispose(){}};let o=xe(i),l=!1,s=!1,p=!1,u=e.getBoundingClientRect().width,c=new Set,g=()=>typeof t.enabled=="function"?t.enabled():t.enabled!==!1,m=()=>v.observe(e,{childList:!0,characterData:!0,subtree:!0,attributes:!0,attributeFilter:["class","style","contenteditable","hidden","src","width","height"]}),f=()=>{if(l||K(e)){c.clear();return}if(J(e)){s=!0;return}s=!1,p&&(u=e.getBoundingClientRect().width,p=!1);let y=c.values().next();if(y.done)return;let S=y.value;if(c.delete(S),c.size&&o.add(f),!!e.contains(S)){v.disconnect();try{g()?oe(S,r,void 0,o.cache):z(S,r)}catch(w){z(S,r),t.onError?.(w)}finally{l||m()}}},h=()=>{if(!l){p=!0,c.clear();for(let y of j(e))c.add(y);c.size&&o.add(f)}},v=new MutationObserver(y=>{for(let S of y){let x=(S.target.nodeType===1?S.target:S.target.parentElement)?.closest("p");if(!x||!e.contains(x)){h();return}c.add(x)}c.size&&o.add(f)}),b=new ResizeObserver(()=>{let y=e.getBoundingClientRect().width;Math.abs(y-u)>.5&&(u=y,h())}),E=()=>{s&&!J(e)&&o.add(f)};return m(),b.observe(e),o.subscribe(h),e.addEventListener("load",h,!0),i.addEventListener("selectionchange",E),h(),{refresh:h,dispose(){if(l=!0,c.clear(),o.remove(f,h),v.disconnect(),b.disconnect(),e.removeEventListener("load",h,!0),i.removeEventListener("selectionchange",E),!K(e))for(let y of j(e))z(y,r)}}}return De(it);})();
+var client_default = `var AcademicParagraphLayout=(()=>{var Y=Object.defineProperty;var Ae=Object.getOwnPropertyDescriptor;var Pe=Object.getOwnPropertyNames;var He=Object.prototype.hasOwnProperty;var De=(e,t)=>{for(var n in t)Y(e,n,{get:t[n],enumerable:!0})},Fe=(e,t,n,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let i of Pe(t))!He.call(e,i)&&i!==n&&Y(e,i,{get:()=>t[i],enumerable:!(r=Ae(t,i))||r.enumerable});return e};var Ie=e=>Fe(Y({},"__esModule",{value:!0}),e);var st={};De(st,{createParagraphLayoutController:()=>ot,hasParagraphSelection:()=>J,layoutParagraphs:()=>rt,layoutReadOnlyCallout:()=>it,restoreParagraphs:()=>Je});var le=(e,t,n,r)=>typeof e=="number"&&Number.isFinite(e)&&e>=t&&e<=n?e:r;function ce(e){return{gap:le(parseFloat(e.getPropertyValue("--an-math-gap")),0,.6,.2),mixed:le(parseFloat(e.getPropertyValue("--an-mixed-gap")),0,.5,0)}}function Z(e,t,n=0,r=0,i=0){if(!Array.isArray(e)||!e.length||e.length>1200)return null;let o=typeof t=="number"?[t,t]:t;if(!Array.isArray(o)||o.length<1||o.length>2||[...o].some(u=>!Number.isFinite(u)||u<=0))return null;let s=o[0],l=o[1]??s,d=Math.max(s,l);if(!Number.isFinite(n)||n<0||n>=d||!Number.isFinite(r)||r<0||!Number.isFinite(i)||i<0)return null;let p=[0],a=[0],h=[0],m=[0],f=[0],g=[0],b=-1;for(let u=0;u<e.length;u++){let c=e[u];if(!c||!Number.isFinite(c.width)||c.width<0)return null;if(c.type==="box"){if(c.width>d+1e-7)return null;b=u}else if(c.type==="glue"){if(c.breakCost!==void 0&&(!Number.isFinite(c.breakCost)||c.breakCost<0)||!Number.isFinite(c.stretch)||!Number.isFinite(c.shrink)||c.stretch<0||c.shrink<0||c.shrink>c.width)return null}else if(c.type==="penalty"){if(!Number.isFinite(c.cost)||c.flagged!==void 0&&typeof c.flagged!="boolean")return null}else return null;if(p.push(p[u]+(c.type==="penalty"?0:c.width)),a.push(a[u]+(c.type==="glue"?c.stretch:0)),h.push(h[u]+(c.type==="glue"?c.shrink:0)),m.push(m[u]+(c.type==="box"?1:0)),i&&g.push(g[u]+(c.type==="box"&&c.math?c.width:0)),f.push(b+1),![p[u+1],a[u+1],h[u+1]].every(Number.isFinite))return null}if(b<0)return null;let y=u=>{for(;u<e.length&&e[u].type==="glue";)u++;return u},x=y(0),v=[{to:x,next:x,naturalEnd:x,cost:0,extraWidth:0,flagged:!1,forced:!1,final:!1}];for(let u=x;u<e.length;u++){let c=e[u];if(c.type==="glue"&&(c.breakCost??0)<1e4&&u<b&&e[u-1]?.type==="box")v.push({to:u,next:y(u+1),naturalEnd:f[u],cost:c.breakCost??0,extraWidth:0,flagged:!!c.breakCost,forced:!1,final:!1});else if(c.type==="penalty"&&c.cost<1e4&&(u<b||c.cost<=-1e4)){let k=u>b;if(v.push({to:u+1,next:y(u+1),naturalEnd:f[u],cost:c.cost,extraWidth:c.width,flagged:c.flagged===!0,forced:c.cost<=-1e4,final:k}),k)break}if(v.length>650)return null}if(v.at(-1).final||v.push({to:e.length,next:e.length,naturalEnd:b+1,cost:0,extraWidth:0,flagged:!1,forced:!0,final:!0}),v.length>650)return null;let S=[[void 0,{score:0,fitness:1,flagged:!1,lineCount:0},void 0,void 0]],w=0,E=0;for(let u=1;u<v.length;u++){let c=v[u],k=new Array(4);for(let T=u-1;T>=w;T--){if(++E>2e5)return null;let C=v[T].next,L=c.naturalEnd;if(C>=L||m[L]===m[C])continue;let D=p[L]-p[C]+c.extraWidth,$=h[L]-h[C];if(D-$>d+1e-7)break;let F=a[L]-a[C],Ne=F+r;for(let R of S[T]){if(!R)continue;if(++E>2e5)return null;let B=(R.lineCount===0?s:l)-(c.final?n:0);if(B<=0)continue;let P=B-D,M=0,j=0;if(P<-1e-7){if($<=0)continue;M=P/$}else if(!c.final&&P>1e-7){let ae=i>0?g[L]-g[C]:0,Re=R.flagged||c.flagged||ae>B/2||ae>0&&F<=1e-7&&D>=B*.7;if(i>0&&Re&&P>F*1.6)M=F>0?1.6:0,j=P-M*F;else{if(F<=0)continue;M=P/Ne}}if(!Number.isFinite(M)||M<-1-1e-7||M>2.5+1e-7)continue;M=Math.max(-1,Math.min(2.5,M)),!c.final&&P>1e-7&&r&&!j&&(M=P/F);let V=M<-.5?0:M<=.5?1:M<=1?2:3,I=(10+100*Math.abs(M)**3)**2;j&&(I+=2e5+1e5*(j/i)**2),c.cost>=0?I+=c.cost**2:c.forced||(I-=c.cost**2),R.lineCount&&Math.abs(R.fitness-V)>1&&(I+=1e4),R.flagged&&c.flagged&&(I+=1e4),c.final&&R.lineCount&&D<B*.18&&(I+=1800*(1-D/(B*.18)));let Q=R.score+I;Number.isFinite(Q)&&(!k[V]||Q<k[V].score)&&(k[V]={score:Q,fitness:V,flagged:c.flagged,lineCount:R.lineCount+1,line:{from:C,to:c.to,ratio:M,final:c.final,...j?{slack:j}:{}},previous:R})}}if(S.push(k),c.forced){if(!k.some(Boolean))return null;w=u}}let H=S.at(-1).filter(u=>!!u);if(!H.length)return null;let N=H.reduce((u,c)=>u.score<=c.score?u:c),O=[];for(let u=N;u?.line;u=u.previous)O.push(u.line);return O.reverse(),{lines:O,demerits:N.score}}var Be=/^[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}]/u,pe=/^[([{\uFF08\uFF3B\uFF5B\u3008\u300A\u300C\u300E\u3010\u3014\u3016\u3018\u301A\u2018\u201C]$/u,fe=/^[)\\]}\uFF09\uFF3D\uFF5D\u3009\u300B\u300D\u300F\u3011\u3015\u3017\u3019\u301B\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B,.!?:;\u2019\u201D\u2026\u3041\u3043\u3045\u3047\u3049\u3063\u3083\u3085\u3087\u308E\u30A1\u30A3\u30A5\u30A7\u30A9\u30C3\u30E3\u30E5\u30E7\u30EE\u30F5\u30F6]$/u,ue=/[\\u00a0\\u202f\\u2060\\ufeff]/u,ee=/^[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF08\uFF09\uFF3B\uFF3D\uFF5B\uFF5D\u3008\u3009\u300A\u300B\u300C\u300D\u300E\u300F\u3010\u3011\u3014\u3015\u3016\u3017\u3018\u3019\u301A\u301B]$/u,de;function he(e,t=0){de??=new Intl.Segmenter(void 0,{granularity:"grapheme"});let n=[];for(let r of de.segment(e)){let i=r.segment,o=/^[\\t\\r\\n ]+$/u.test(i)?"space":Be.test(i)?"cjk":pe.test(i)||fe.test(i)?"punct":"word",s=n.at(-1),l=t+r.index;s&&(o==="word"||o==="space")&&s.kind===o?(s.text+=i,s.end=l+i.length):n.push({start:l,end:l+i.length,text:i,kind:o})}return n}function te(e,t){if(!e||!t)return!0;let n=e.math?"":e.text.slice(-1),r=t.math?"":t.text[0]||"";return!pe.test(n)&&!fe.test(r)&&!ue.test(n)&&!ue.test(r)}function ne(e,t){return e.kind==="space"||t.kind==="space"?!1:(e.kind==="cjk"||t.kind==="cjk"||e.kind==="punct"&&ee.test(e.text)||t.kind==="punct"&&ee.test(t.text)||e.kind==="punct"&&/[,;]/.test(e.text)&&t.kind==="inline")&&te(e,t)}function me(e,t,n,r,i){if(!e.math&&!t.math)return;let o=e.math?t:e;if(!te(e,t))return o.kind!=="punct"?void 0:{type:"glue",width:0,stretch:0,shrink:0,mathSpace:!0,breakCost:1e4};let s;if(o.kind==="cjk")s=n*i;else if(o.kind==="punct"&&ee.test(o.text))s=/^[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B]$/u.test(o.text)?0:n*.1;else if(o.kind==="word"||o.math)s=r;else return;return{type:"glue",width:s,stretch:0,shrink:0,mathSpace:!0}}function ge(e,t,n,r,i,o=.2){if(e.kind==="space"){if(r&&i&&!e.text.includes("	")){let s=me(r,i,n,t,o);if(s)return s}if(te(r,i))return{type:"glue",width:t,stretch:Math.max(t*.65,n*.12),shrink:t*.4}}return{type:"box",width:t}}function be(e,t,n,r=.2,i=0){let o=t.kind==="cjk"?n:t;return i&&(t.kind==="cjk"||n.kind==="cjk")&&o.kind==="word"&&/\\p{Script=Latin}/u.test(o.text)?{type:"glue",width:e*i,stretch:0,shrink:0,mathSpace:!0}:me(t,n,e,0,r)??{type:"glue",width:0,stretch:e*.12,shrink:0}}function ye(e){return e.type==="glue"&&e.mathSpace}function re(e,t,n,r,i){if(e.length>900){if(e.length>3600)return null;let s=[],l=0,d=0;for(let p=0;p<12;p++){let a=Math.min(e.length,l+900),h=a===e.length,m=re(e.slice(l,a),l&&Array.isArray(t)?t[1]??t[0]:t,h?n:0,r,i);if(!m)return null;let f=m.lines.length-(h?0:2);if(f<1)return null;for(let g of m.lines.slice(0,f))s.push({...g,from:l+g.from,to:l+g.to});if(d+=m.demerits,h)return{lines:s,demerits:d};l+=m.lines[f].from}return null}let o=Z(e,t,n,0,i?r:0);return o||!(i||n>0||Array.isArray(t))?o:Z(e,t,n,r*2,i?r:0)}var je=48,Ke=/^[=\u2260\u2261\u2248\u2243\u2245\u223C<>\u2264\u2265\u226A\u226B\u2208\u2209\u220B\u2282\u2283\u2286\u2287\u228A\u228B\u22A5\u2225\u2192\u2190\u2194\u21D2\u21D0\u21D4\u21A6\u221D\u2254]$/u,qe=/^[+\u2212\\-\xB1\u2213\xD7\xF7\u22C5\xB7\u222A\u2229\u2295\u2297\u2227\u2228]$/u,W=e=>parseFloat(e)||0;function ve(e,t){let n=e.matches("mjx-container")?e:e.querySelector(":scope > mjx-container");if(!n||n.matches('[display="true"]'))return null;let r=n.querySelector(":scope > mjx-math");if(!r||r.children.length<3||r.children.length>256||!r.querySelector(":scope > mjx-break")||r.querySelector("a,mjx-merror,br")||n.children.length!==1||e!==n&&e.children.length!==1)return null;let i=e.ownerDocument.defaultView,o=i.getComputedStyle(r),s=i.getComputedStyle(e),l=r.getAttribute("data-latex"),d=l&&l.length<1024?JSON.stringify([l,r.childElementCount,r.className,o.font,o.fontSize,o.fontFamily,o.letterSpacing,o.wordSpacing,s.font,s.fontSize,s.marginLeft,s.marginRight,n.className,n.getAttribute("style"),r.getAttribute("style"),r.textContent]):"",p=d&&t.get(d);if(p)return p;let a=[],h=W(s.marginLeft),m=0,f=W(o.fontSize);for(let b of r.children)if(b.matches("mjx-break")){if(++m>je)return null;let y=b.nextElementSibling,x=y?.matches("mjx-mo")&&y.textContent?.trim()||"",v=Ke.test(x)?65:qe.test(x)?145:0,S=b.getAttribute("size"),w=S==="3"?f*4/18:S==="4"?f*5/18:b.getBoundingClientRect().width;h>0&&v?(a.push({width:h,gap:w,cost:v,boundary:m}),h=0):h+=w}else{let y=i.getComputedStyle(b),x=b.getBoundingClientRect();if(!Number.isFinite(x.width)||b.getClientRects().length!==1)return null;h+=x.width+W(y.marginLeft)+W(y.marginRight)}if(h+=W(s.marginRight),!a.length||!(h>0))return null;a.push({width:h,gap:0,cost:0,boundary:0});let g=a.reduce((b,y)=>b+y.width+y.gap,0);if(g<=f*5&&a.splice(0,a.length,{width:g,gap:0,cost:0,boundary:0}),d&&e.ownerDocument.fonts.status==="loaded"){if(t.size>=192){let b=t.keys().next();b.done||t.delete(b.value)}t.set(d,a)}return a}function we(e){return{type:"glue",width:e.gap,stretch:0,shrink:0,breakCost:e.cost}}function xe(e,t){let n=e.querySelector("mjx-math"),r=[...n.querySelectorAll(":scope > mjx-break")];if(t.some((o,s)=>!r[o-1]||s>0&&o<=t[s-1]))throw new Error("MathJax break changed during layout");let i=[e];for(let o=t.length-1;o>=0;o--){let s=r[t[o]-1],l=n.cloneNode(!1);l.removeAttribute("id");let d=l;for(let p=n.parentElement;p;p=p.parentElement){let a=p.cloneNode(!1);if(a.removeAttribute("id"),a.appendChild(l),l=a,p===e)break}for(l.classList.add("an-kp-continuation");n.lastChild&&n.lastChild!==s;)d.prepend(n.lastChild);d.prepend(s),i[o+1]=l}return i}function ie(e){if(!e.querySelectorAll(".an-kp-line .an-kp-continuation").length)return;let n=null;for(let r of e.querySelectorAll(".an-kp-line mjx-container > mjx-math")){let i=r.closest(".an-kp-continuation");i&&n?(n.append(...r.childNodes),i.remove()):n=r}}function ze(e){return!!e.closest('.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]')||e.isContentEditable}function Ee(e){if(!ze(e))return!1;let t=e.closest(".callout")||e;if(t.isContentEditable)return!0;let n=t.querySelector(":scope > .callout-title");for(let o of t.querySelectorAll('[contenteditable="true"],[contenteditable="plaintext-only"],input,textarea,select'))if(!n?.contains(o))return!0;let r=t.ownerDocument.activeElement;if(r&&t.contains(r)&&(r.matches("input,textarea,select")||r.isContentEditable))return!0;let i=t.ownerDocument.getSelection();return!!i&&!!(i.anchorNode&&t.contains(i.anchorNode)||i.focusNode&&t.contains(i.focusNode))}function Se(e,t,n=30){let r=e.ownerDocument,i=r.defaultView,o,s=!1,l=0,d=0,p=new Set,a=(y=n)=>{s||(i.clearTimeout(o),o=i.setTimeout(()=>{if(o=void 0,s||p.size||d)return;let x=l-Date.now();if(x>0){a(x);return}t()},y))},h=y=>{(y.pointerType==="touch"||y.pointerType==="pen")&&(p.add(y.pointerId),i.clearTimeout(o),o=void 0)},m=y=>{p.delete(y.pointerId)&&!p.size&&(l=Date.now()+180,a(180))},f=()=>{l=Date.now()+180,a(180)},g=y=>{y.type!=="touchstart"&&!d||(d=y.touches.length,d?(i.clearTimeout(o),o=void 0):(l=Date.now()+180,a(180)))},b=()=>{p.clear(),d=0,a()};return e.addEventListener("pointerdown",h,{passive:!0,capture:!0}),r.addEventListener("pointerup",m,{passive:!0,capture:!0}),r.addEventListener("pointercancel",m,{passive:!0,capture:!0}),e.addEventListener("scroll",f,{passive:!0,capture:!0}),e.addEventListener("touchstart",g,{passive:!0,capture:!0}),r.addEventListener("touchend",g,{passive:!0,capture:!0}),r.addEventListener("touchcancel",g,{passive:!0,capture:!0}),i.addEventListener("blur",b),{schedule:a,isIdle:()=>!s&&!p.size&&!d&&Date.now()>=l,dispose(){s=!0,i.clearTimeout(o),p.clear(),e.removeEventListener("pointerdown",h,!0),r.removeEventListener("pointerup",m,!0),r.removeEventListener("pointercancel",m,!0),e.removeEventListener("scroll",f,!0),i.removeEventListener("blur",b),e.removeEventListener("touchstart",g,!0),r.removeEventListener("touchend",g,!0),r.removeEventListener("touchcancel",g,!0)}}}var oe=new WeakMap;function ke(e){let t=oe.get(e);if(t)return t;let n=e.defaultView,r=new Set,i=new Set,o=new Map,s,l=()=>{if(s=void 0,!d.isIdle())return;let f=performance.now()+5;for(let g of r)if(r.delete(g),g(),performance.now()>=f)break;r.size&&(s=n.requestAnimationFrame(l))},d=Se(e.body,()=>{r.size&&s===void 0&&l()},65),p=()=>{o.clear();for(let f of i)f()},a=new MutationObserver(p);a.observe(e.body,{attributes:!0,attributeFilter:["class","style"]}),a.observe(e.head,{childList:!0,characterData:!0,subtree:!0}),e.fonts.addEventListener("loadingdone",p);let h=f=>{f.target?.tagName==="LINK"&&p()};e.addEventListener("load",h,!0);let m={cache:o,add(f){!r.size&&s===void 0&&d.schedule(),r.add(f)},subscribe(f){i.add(f)},remove(f,g){r.delete(f),i.delete(g),!i.size&&(d.dispose(),s!==void 0&&n.cancelAnimationFrame(s),a.disconnect(),e.fonts.removeEventListener("loadingdone",p),e.removeEventListener("load",h,!0),oe.delete(e))}};return oe.set(e,m),m}var Ve=new WeakMap;function A(e,t){Ve.set(e,t)}var We=new WeakMap;function _(e,t,n={}){We.get(e.ownerDocument)?.trace(e,t,n)}var U=new WeakMap,_e=120,Xe=8e3,Te=3600,Le=12e3,Ue='.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]',G='.an-algorithm,.callout[data-callout="algorithm"],table,li,figcaption,.phb-toc,.phb-frontmatter,.an-diagram-block,.an-diagram-caption,.callout-title,.an-media';function K(e,t){return e.closest(Ue)&&(!t||!t.contains(e)||!t.closest('[contenteditable="false"]')||t.isContentEditable||!!t.querySelector(':scope > .callout-content :is([contenteditable="true"],[contenteditable="plaintext-only"],input,textarea)'))||e.isContentEditable}function q(e){return[...e.matches("p")?[e]:[],...e.querySelectorAll("p")]}function J(e){let t=e.ownerDocument.getSelection();if(!t||t.isCollapsed)return!1;for(let n=0;n<t.rangeCount;n++)try{if(t.getRangeAt(n).intersectsNode(e))return!0}catch{}return!1}function Ge(e,t){return e.textContent===t.text&&e.childNodes.length===t.lines.length&&t.lines.every((n,r)=>e.childNodes[r]===n)}function Me(e){ie(e);let t=[];for(let n of[...e.children])for(let r of[...n.childNodes])r.nodeType===1&&r.matches("span.an-kp-space")?t.push(...r.childNodes):r.nodeType===1&&r.matches("span.an-kp-math-end")?t.push(...r.childNodes):t.push(r);e.replaceChildren(...t)}function z(e,t){let n=U.get(e);if(n){if(t&&n.owner!==t)return;A(e,"native"),Ge(e,n)?(ie(e),e.replaceChildren(...n.nodes)):e.childNodes.length===n.lines.length&&n.lines.every((r,i)=>e.childNodes[i]===r)&&Me(e),n.marker===null?e.removeAttribute("data-an-kp"):e.setAttribute("data-an-kp",n.marker),n.hadClass||e.classList.remove("an-kp-paragraph"),n.hadQed||e.classList.remove("an-kp-qed"),n.classAttribute===null&&!e.classList.length&&e.removeAttribute("class"),U.delete(e)}else if(!t&&e.dataset.anKp==="1"){let r=[...e.children];if(!r.length||!r.every(i=>i.matches("span.an-kp-line")))return;Me(e),e.removeAttribute("data-an-kp"),e.classList.remove("an-kp-paragraph","an-kp-qed"),e.classList.length||e.removeAttribute("class")}}function Je(e){for(let t of q(e))z(t)}function Ce(e){return e.matches('.callout:is([data-callout="proof"],[data-callout="pf"]) > .callout-content > p:last-child')&&e.ownerDocument.defaultView.getComputedStyle(e,"::after").content.replace(/["']/g,"")==="\\u25A1"}function $e(e,t){if(e.closest(G))return"excluded";if(K(e,t))return"editing";if(e.querySelector('[contenteditable],br,img,video,audio,iframe,button,input,textarea,select,canvas,pre,table,.math-block,mjx-container[display="true"],.phb-math[data-display="true"],.an-diagram-block'))return"unsupported-content";let n=e.ownerDocument.defaultView;if(!n)return"unsupported-style";let r=n.getComputedStyle(e);if(r.direction!=="ltr"||r.writingMode!=="horizontal-tb"||r.whiteSpace!=="normal"||!/^\\d+(?:\\.\\d+)?px$/.test(r.textIndent)||!["start","left","justify"].includes(r.textAlign))return"unsupported-style";for(let i of["::before","::after"]){let o=n.getComputedStyle(e,i).content;if(o&&!["none","normal",'""',"''"].includes(o)&&!(i==="::after"&&Ce(e)))return"unsupported-style"}for(let i of e.children){if(!/^(A|EM|STRONG|B|I|S|DEL|MARK|U|SUB|SUP|CODE|SMALL|SPAN|MJX-CONTAINER|SVG)$/.test(i.tagName.toUpperCase()))return"unsupported-content";let o=n.getComputedStyle(i);if(o.cssFloat!=="none"||!["inline","inline-block","inline-flex"].includes(o.display)||o.position==="absolute"||o.position==="fixed")return"unsupported-style"}return null}function Qe(e){let t=e.ownerDocument.defaultView.getComputedStyle(e);return e.getBoundingClientRect().width-(parseFloat(t.paddingLeft)||0)-(parseFloat(t.paddingRight)||0)-(parseFloat(t.borderLeftWidth)||0)-(parseFloat(t.borderRightWidth)||0)}function Ye(e,t){let n=e.parentElement;if(!n?.matches(".callout-content"))return t;let r=n.parentElement?.querySelector(":scope > .callout-title");if(!r)return t;let i=e.ownerDocument.defaultView,o=i.getComputedStyle(r);if(o.cssFloat==="none")return t;let s=e.getBoundingClientRect(),l=r.getBoundingClientRect();if(l.bottom<=s.top+.5||l.top>=s.bottom)return t;let d=parseFloat(i.getComputedStyle(e).lineHeight);if(o.cssFloat!=="left"||!Number.isFinite(d)||l.top>s.top+1||l.bottom>s.top+d+1)return null;let p=t-Math.max(0,l.right-s.left+(parseFloat(o.marginRight)||0));return p>40?[p,t]:null}function Ze(e){if(!Ce(e))return 0;let t=X(e.ownerDocument,"an-kp-qed-probe");t.textContent="\\u25A1",e.appendChild(t);try{return t.getBoundingClientRect().width+(parseFloat(e.ownerDocument.defaultView.getComputedStyle(t).marginInlineStart)||0)}finally{t.remove()}}function et(e,t,n){let r=e.ownerDocument.defaultView.getComputedStyle(e),i=parseFloat(r.fontSize)||16,o=e.getAttribute("class"),s=ce(r),l=e.ownerDocument.createRange(),d=[];e.classList.add("an-kp-measure");try{if(e.ownerDocument.defaultView.getComputedStyle(e).whiteSpace!=="nowrap")return null;for(let p=0;p<t.length;p++){let a=t[p],h=t[p-1],m=t[p+1];if(h&&ne(h,a)&&d.push({item:be(i,h,a,s.gap,s.mixed)}),a.kind==="inline"){let f=a.node,g=a.math&&ve(f,n);if(g)for(let b of g)d.push({item:{type:"box",width:b.width,math:!0},unit:a}),b.boundary&&d.push({item:we(b),boundary:b.boundary});else{let b=e.ownerDocument.defaultView.getComputedStyle(f),y=f.getBoundingClientRect().width+(parseFloat(b.marginLeft)||0)+(parseFloat(b.marginRight)||0);d.push({item:{type:"box",width:y,math:a.math},unit:a})}}else{l.setStart(a.node,a.start),l.setEnd(a.node,a.end);let f=l.getBoundingClientRect().width;d.push({item:ge(a,f,i,h,m,s.gap),unit:a})}if(d.length>Te)return null}return d}finally{o===null?e.removeAttribute("class"):e.setAttribute("class",o)}}function X(e,t){let n=e.createElement("span");return n.className=t,n}function tt(e,t){let n=[...e.childNodes].reverse().find(o=>o.nodeType===3&&!!o.textContent?.trim()||o.nodeType===1&&!o.matches(".an-kp-space"));if(!n)return!1;let r=e.ownerDocument.createRange();r.selectNode(n);for(let o=0;o<3;o++){let s=e.getBoundingClientRect(),l=n.nodeType===1?n.getBoundingClientRect().right:r.getBoundingClientRect().right,d=s.right-l;if(Math.abs(d)<=.5)return!0;if(!Number.isFinite(d)||Math.abs(d)>s.width*.15)return!1;let p=t.filter(h=>d>0?h.stretch>0:parseFloat(h.node.style.width)>0),a=p.reduce((h,m)=>h+(d>0?m.stretch:parseFloat(m.node.style.width)),0);if(!a||d<-a)return!1;for(let h of p){let m=parseFloat(h.node.style.width),f=d>0?h.stretch:m;h.node.style.width=Math.max(0,m+d*f/a)+"px"}}let i=n.nodeType===1?n.getBoundingClientRect().right:r.getBoundingClientRect().right;return Math.abs(e.getBoundingClientRect().right-i)<2}function nt(e,t,n,r){let i=Ye(e,n),o=Ze(e),s=parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).textIndent)||0;if(i===null||s>=(Array.isArray(i)?i[0]:i)-40)return"fallback";s&&(i=[(Array.isArray(i)?i[0]:i)-s,n]);let l=t.map(w=>w.item),d=parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).fontSize)||16,p=l.some(w=>w.type==="box"&&w.math),a=re(l,i,o,d,p);if(!a)return _(e,"kp.fit",{solved:!1}),"fallback";if(a.lines.length<2&&!l.some(ye))return"skip";let h=[...e.childNodes],m=e.textContent,f={nodes:h,lines:[],owner:r,marker:e.getAttribute("data-an-kp"),hadClass:e.classList.contains("an-kp-paragraph"),hadQed:e.classList.contains("an-kp-qed"),classAttribute:e.getAttribute("class"),text:m},g=new Map;for(let w of a.lines){let E=t[w.to]?.boundary;if(!E)continue;let H=t[w.to-1].unit,N=g.get(H)??[];N.push(E),g.set(H,N)}let b=new Map;for(let[w,E]of g)b.set(w,xe(w.node,E));let y=0,x=[];for(let w=0;w<a.lines.length;w++){let E=a.lines[w],H=a.lines[w+1]?.from??t.length,N=X(e.ownerDocument,"an-kp-line"),O=[];w===0&&Array.isArray(i)&&(N.style.width=i[0]+s+"px"),w===0&&s&&(N.style.paddingInlineStart=s+"px");let u=E.to-1;for(;u>=E.from&&t[u].item.type!=="box";)u--;for(;y<H;y++){let c=t[y],k=c.unit;if(!c.boundary){if(c.item.type==="glue"||k?.kind==="space"){let T=X(e.ownerDocument,"an-kp-space");k&&T.appendChild(e.ownerDocument.createTextNode(k.text));let C=y>=E.from&&y<=u,L=c.item,D=C?L.type==="glue"?L.width+E.ratio*(E.ratio<0?L.shrink:L.stretch):L.width:0;T.style.width=Math.max(0,D)+"px",C&&L.type==="glue"&&!L.mathSpace&&O.push({node:T,stretch:L.stretch}),N.appendChild(T)}else if(k){if(y>E.from&&t[y-1]?.boundary)continue;let T=k.start===void 0?b.get(k)?.shift()??k.node:e.ownerDocument.createTextNode(k.text);if(t[u]?.unit===k&&T.nodeType===1&&T.matches(".math,.phb-math,mjx-container")){let C=X(e.ownerDocument,"an-kp-math-end");C.appendChild(T),N.appendChild(C)}else N.appendChild(T)}}}f.lines.push(N),x.push(O)}e.replaceChildren(...f.lines),e.dataset.anKp="1",e.classList.add("an-kp-paragraph"),U.set(e,f),o&&e.classList.add("an-kp-qed");let v=f.lines.slice(0,-1).every((w,E)=>!!a.lines[E].slack||tt(w,x[E])),S=Math.max(0,...f.lines.map(w=>w.scrollWidth-w.getBoundingClientRect().width));return _(e,"kp.fit",{solved:!0,calibrated:v,overflow:S,indent:s}),e.textContent!==m||!v||S>2?(z(e,r),"fallback"):"processed"}function se(e,t,n,r=new Map){let i={processed:0,skipped:0,fallback:0};if(e.closest(G)||K(e,n)||J(e)){for(let l of q(e))A(l,e.closest(G)?"excluded":K(e,n)?"editing":"selection");return{processed:0,skipped:q(e).length,fallback:0}}let o=0,s=0;for(let l of q(e)){let d=U.get(l);if(t&&d?.owner&&d.owner!==t){i.skipped++;continue}z(l,t);let p=l.textContent||"",a=$e(l,n)||(p.trim()?p.length>Xe||s>=_e||o>=Le?"limit":null:"short");if(a){A(l,a),i.skipped++;continue}let h=Qe(l);if(!Number.isFinite(h)||h<80){A(l,"narrow"),i.skipped++;continue}let m=[],f=!1;for(let x of l.childNodes)if(x.nodeType===3){if(!Intl.Segmenter){f=!0;break}for(let v of he(x.data))m.push({...v,node:x})}else if(x.nodeType===1)m.push({node:x,text:x.textContent||"",kind:"inline",math:x.matches(".math,.math-inline,.phb-math,mjx-container")});else{f=!0;break}if(f||m.length>Te){A(l,f?"unsupported-content":"limit"),i.skipped++;continue}let g=m.length+m.filter((x,v)=>v>0&&ne(m[v-1],x)).length;if(o+g>Le){A(l,"limit"),i.skipped++;continue}o+=g,s++;let b=et(l,m,r);if(!b){A(l,"measure-failed"),i.fallback++;continue}let y=nt(l,b,h,t);A(l,y==="processed"?"optimized":y==="fallback"?"cannot-fit":"short"),y==="processed"?i.processed++:y==="fallback"?i.fallback++:i.skipped++}return _(e,"kp.layout",i),i}function rt(e){return se(e)}function it(e){return e.matches(".callout")&&!Ee(e)?se(e,void 0,e):{processed:0,skipped:0,fallback:0}}function ot(e,t={}){let n={},r=e.ownerDocument;if(!r.defaultView||e.closest(G)||K(e))return{refresh(){},dispose(){}};let o=ke(r),s=!1,l=!1,d=!1,p=e.getBoundingClientRect().width,a=new Set,h=()=>typeof t.enabled=="function"?t.enabled():t.enabled!==!1,m=()=>b.observe(e,{childList:!0,characterData:!0,subtree:!0,attributes:!0,attributeFilter:["class","style","contenteditable","hidden","src","width","height"]}),f=()=>{if(s||K(e)){a.clear();return}if(J(e)){l=!0;return}l=!1,d&&(p=e.getBoundingClientRect().width,d=!1);let v=a.values().next();if(v.done)return;let S=v.value;if(a.delete(S),a.size&&o.add(f),!!e.contains(S)){b.disconnect();try{h()?se(S,n,void 0,o.cache):z(S,n)}catch(w){z(S,n),t.onError?.(w)}finally{s||m()}}},g=()=>{if(!s){d=!0,a.clear();for(let v of q(e))a.add(v);a.size&&o.add(f)}},b=new MutationObserver(v=>{for(let S of v){let E=(S.target.nodeType===1?S.target:S.target.parentElement)?.closest("p");if(!E||!e.contains(E)){g();return}a.add(E)}a.size&&o.add(f)}),y=new ResizeObserver(()=>{let v=e.getBoundingClientRect().width;Math.abs(v-p)>.5&&(p=v,g())}),x=()=>{l&&!J(e)&&o.add(f)};return m(),y.observe(e),o.subscribe(g),e.addEventListener("load",g,!0),r.addEventListener("selectionchange",x),g(),{refresh:g,dispose(){if(s=!0,a.clear(),o.remove(f,g),b.disconnect(),y.disconnect(),e.removeEventListener("load",g,!0),r.removeEventListener("selectionchange",x),!K(e))for(let v of q(e))z(v,n)}}}return Ie(st);})();
 `;
 
 // src/export/pdf-postprocess.ts
@@ -72256,8 +73147,8 @@ async function measurePdf(bytes) {
     const annots = page.node.Annots();
     for (let i = 0; annots && i < annots.size(); i++) {
       const annotation = annots.lookup(i, import_pdf_lib.PDFDict);
-      const action = annotation.lookupMaybe(key("A"), import_pdf_lib.PDFDict);
-      const uri = action && stringValue(action.get(key("URI")));
+      const action2 = annotation.lookupMaybe(key("A"), import_pdf_lib.PDFDict);
+      const uri = action2 && stringValue(action2.get(key("URI")));
       if (!uri?.startsWith(PROBE))
         continue;
       const id2 = decodeURIComponent(uri.slice(PROBE.length));
@@ -72312,13 +73203,13 @@ async function finishPdf(bytes, meta, positions) {
     const annots = page.node.Annots();
     for (let i = (annots?.size() ?? 0) - 1; annots && i >= 0; i--) {
       const annotation = annots.lookup(i, import_pdf_lib.PDFDict);
-      const action = annotation.lookupMaybe(key("A"), import_pdf_lib.PDFDict);
-      const uri = action && stringValue(action.get(key("URI")));
+      const action2 = annotation.lookupMaybe(key("A"), import_pdf_lib.PDFDict);
+      const uri = action2 && stringValue(action2.get(key("URI")));
       if (uri?.startsWith(PROBE)) {
         annots.remove(i);
         continue;
       }
-      const destination = annotation.get(key("Dest")) ?? (action?.get(key("S"))?.toString() === "/GoTo" ? action.get(key("D")) : void 0);
+      const destination = annotation.get(key("Dest")) ?? (action2?.get(key("S"))?.toString() === "/GoTo" ? action2.get(key("D")) : void 0);
       if (destination) {
         if (!validDestination(destination))
           throw new Error(t("PDF \u5185\u90E8\u94FE\u63A5\u76EE\u6807\u65E0\u6548\uFF0C\u5DF2\u505C\u6B62\u8F93\u51FA\u3002"));
@@ -72380,7 +73271,7 @@ var PRINT_SHELL = "data:text/html;charset=utf-8," + encodeURIComponent(
   '<!doctype html><meta charset="utf-8">' + PRINT_POLICY
 );
 function nativeWindow() {
-  if (!import_obsidian13.Platform.isDesktopApp)
+  if (!import_obsidian16.Platform.isDesktopApp)
     throw new Error(t("PDF \u5BFC\u51FA\u4EC5\u5728 Obsidian \u684C\u9762\u7248\u53EF\u7528\u3002"));
   const electron = require("electron");
   const remote = electron.remote || require("@electron/remote");
@@ -72467,9 +73358,9 @@ async function exportPdf(html, log = () => {
       pageSize: "A4",
       printBackground: true,
       preferCSSPageSize: true,
-      displayHeaderFooter: true,
+      displayHeaderFooter: figureOptions.footer !== "off",
       headerTemplate: "<span></span>",
-      footerTemplate: `<div style="width:100%;text-align:center;font:8px Arial;color:${dark ? "#bbb" : "#666"}"><span class="pageNumber"></span> / <span class="totalPages"></span></div>`,
+      footerTemplate: `<div style="width:100%;text-align:center;font:8px Arial;color:${dark ? "#bbb" : "#666"}"><span class="pageNumber"></span>` + (figureOptions.footer === "number" ? "" : ' / <span class="totalPages"></span>') + "</div>",
       margins: { top: 18 / 25.4, right: 18 / 25.4, bottom: 20 / 25.4, left: 18 / 25.4 },
       scale: 1
     };
@@ -72492,6 +73383,8 @@ async function exportPdf(html, log = () => {
       }
       if (floatReport.fallback) log(t("\u56FE\u7247\u6392\u7248\u5B9E\u9A8C\u5DF2\u56DE\u9000\uFF1A") + floatFallbackMessage(floatReport.fallback));
     }
+    const markers = figureOptions.review ? await wc.executeJavaScript(`(${reviewMarkers.toString()})()`) : [];
+    const destinations = [...meta.entries, ...meta.mediaEntries ?? []];
     let finalBytes;
     let measured2;
     let iterations = 0;
@@ -72503,10 +73396,10 @@ async function exportPdf(html, log = () => {
         log(t("\u6253\u5370\u5E76\u6821\u51C6\u76EE\u5F55\uFF1A\u7B2C {0} \u8F6E", iterations));
         finalBytes = await wc.printToPDF(options);
         measured2 = await measurePdf(finalBytes);
-        for (const entry of meta.entries)
+        for (const entry of destinations)
           if (!measured2.positions[entry.id])
             throw new Error(t("\u65E0\u6CD5\u5B9A\u4F4D PDF \u6807\u9898\uFF1A") + entry.title);
-        const signature = JSON.stringify([measured2.pages, meta.entries.map((e) => measured2.positions[e.id].page)]);
+        const signature = JSON.stringify([measured2.pages, destinations.map((e) => measured2.positions[e.id].page)]);
         if (signature === previous)
           break;
         const positions = JSON.stringify(measured2.positions);
@@ -72543,6 +73436,8 @@ async function exportPdf(html, log = () => {
         mediaPagination,
         figureLayout: floatReport,
         paragraphLayout,
+        paginationRisks: paginationRisks(markers, measured2.positions),
+        mediaEntries: (meta.mediaEntries ?? []).map((e) => ({ ...e, printedPage: measured2.positions[e.id].page + 1 })),
         entries: meta.entries.map((e) => ({ ...e, ...measured2.positions[e.id], printedPage: measured2.positions[e.id].page + 1 }))
       }
     };
@@ -72569,7 +73464,7 @@ async function preparePrint(messages) {
   }));
   if (document.querySelector('[data-mml-node="merror"],mjx-merror'))
     throw new Error(messages.math);
-  if ([...document.fonts].some((font) => font.status === "error"))
+  if ([...document.fonts].some((font2) => font2.status === "error"))
     throw new Error(messages.font);
   document.querySelectorAll(".callout:not(.an-media),.an-algorithm-fence").forEach((box) => {
     if (["proof", "pf", "remark", "rem", "rmk"].includes(box.dataset.callout || ""))
@@ -72594,11 +73489,11 @@ async function preparePrint(messages) {
 }
 function findOverflow() {
   const main = document.getElementById("phb-document").getBoundingClientRect();
-  return [...document.querySelectorAll(".callout,.phb-toc,p,table,img")].filter((el) => {
-    if (el.closest("svg,mjx-container"))
+  return [...document.querySelectorAll(".callout,.phb-toc,p,table,img,mjx-container,.an-kp-line")].filter((el) => {
+    if (el.closest("svg") || el.parentElement?.closest("mjx-container"))
       return false;
     const r = el.getBoundingClientRect();
-    return r.width && (r.right > main.right + 2 || r.left < main.left - 2);
+    return r.width && (r.right > main.right + 2 || r.left < main.left - 2 || el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2);
   }).map((el) => ({ tag: el.tagName, text: el.textContent?.trim().slice(0, 90) }));
 }
 function refreshCalloutPrintSizes() {
@@ -72613,10 +73508,10 @@ function refreshCalloutPrintSizes() {
 var sequence = 0;
 async function waitForTikz(root, timeout = 6e4, active3 = () => true) {
   const blocks = [...root.querySelectorAll(".block-language-tikz")];
-  if (root.querySelector("pre code.language-tikz") || blocks.some((b) => b.querySelector("pre code"))) throw new Error(t("TikZ \u672A\u6E32\u67D3\uFF1A\u8BF7\u5B89\u88C5\u5E76\u542F\u7528\u53EF\u9009\u7684 TikZJax \u63D2\u4EF6\uFF0C\u518D\u91CD\u65B0\u5BFC\u51FA\u3002"));
+  if (root.querySelector("pre code.language-tikz") || blocks.some((b3) => b3.querySelector("pre code"))) throw new Error(t("TikZ \u672A\u6E32\u67D3\uFF1A\u8BF7\u5B89\u88C5\u5E76\u542F\u7528\u53EF\u9009\u7684 TikZJax \u63D2\u4EF6\uFF0C\u518D\u91CD\u65B0\u5BFC\u51FA\u3002"));
   if (!blocks.length) return;
   const deadline = Date.now() + timeout;
-  while (blocks.some((b) => !b.querySelector("svg"))) {
+  while (blocks.some((b3) => !b3.querySelector("svg"))) {
     if (!active3()) throw new Error(t("\u63D2\u4EF6\u5DF2\u505C\u7528\u3002"));
     if (Date.now() >= deadline) throw new Error(t("TikZ \u7ED8\u56FE\u672A\u5728 60 \u79D2\u5185\u5B8C\u6210\uFF1B\u8BF7\u5148\u5728\u9605\u8BFB\u6A21\u5F0F\u786E\u8BA4 TikZ \u6E90\u7801\u80FD\u6B63\u5E38\u6E32\u67D3\u3002"));
     await new Promise((resolve) => window.setTimeout(resolve, 100));
@@ -72638,10 +73533,10 @@ async function waitForTikz(root, timeout = 6e4, active3 = () => true) {
 }
 
 // src/ui/diagram-modal.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 
 // src/diagrams/render.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 
 // src/diagrams/geometry.ts
 var diagramPosition = (data, id2) => {
@@ -72654,11 +73549,11 @@ function arrowBend(data, arrow) {
   return lane * (arrow.from < arrow.to ? 1 : -1) + (arrow.curve || 0) * 48;
 }
 function commutationArc(data, marker) {
-  const a = diagramPosition(data, marker.from), b = diagramPosition(data, marker.via), c = diagramPosition(data, marker.to);
-  const ab = Math.hypot(b.x - a.x, b.y - a.y), bc = Math.hypot(c.x - b.x, c.y - b.y), ac = Math.hypot(c.x - a.x, c.y - a.y), perimeter = ab + bc + ac;
-  const x = (bc * a.x + ac * b.x + ab * c.x) / perimeter, y = (bc * a.y + ac * b.y + ab * c.y) / perimeter;
-  const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x), inradius = Math.abs(cross) / perimeter;
-  const radius = Math.min(20, inradius * 0.38), end = Math.atan2(b.y - y, b.x - x), direction = cross > 0 ? 1 : -1, start = end - direction * Math.PI / 2;
+  const a = diagramPosition(data, marker.from), b3 = diagramPosition(data, marker.via), c = diagramPosition(data, marker.to);
+  const ab = Math.hypot(b3.x - a.x, b3.y - a.y), bc = Math.hypot(c.x - b3.x, c.y - b3.y), ac = Math.hypot(c.x - a.x, c.y - a.y), perimeter = ab + bc + ac;
+  const x = (bc * a.x + ac * b3.x + ab * c.x) / perimeter, y = (bc * a.y + ac * b3.y + ab * c.y) / perimeter;
+  const cross = (b3.x - a.x) * (c.y - a.y) - (b3.y - a.y) * (c.x - a.x), inradius = Math.abs(cross) / perimeter;
+  const radius = Math.min(20, inradius * 0.38), end = Math.atan2(b3.y - y, b3.x - x), direction = cross > 0 ? 1 : -1, start = end - direction * Math.PI / 2;
   return { x, y, radius, inradius, path: `M ${x + radius * Math.cos(start)} ${y + radius * Math.sin(start)} A ${radius} ${radius} 0 0 ${direction > 0 ? 1 : 0} ${x + radius * Math.cos(end)} ${y + radius * Math.sin(end)}` };
 }
 
@@ -72693,7 +73588,7 @@ async function renderDiagram(container, data, selectArrow, selectedArrow = "", s
     if (!text || formulas.has(text)) continue;
     const holder = stage.createSpan();
     try {
-      holder.appendChild((0, import_obsidian14.renderMath)(mathSource(text), false));
+      holder.appendChild((0, import_obsidian17.renderMath)(mathSource(text), false));
     } catch {
     }
     formulas.set(text, holder);
@@ -72701,7 +73596,7 @@ async function renderDiagram(container, data, selectArrow, selectedArrow = "", s
   container.replaceChildren(svg, stage);
   let nativeFinished = true;
   try {
-    await (0, import_obsidian14.finishRenderMath)();
+    await (0, import_obsidian17.finishRenderMath)();
   } catch {
     nativeFinished = false;
   }
@@ -72730,7 +73625,7 @@ async function renderDiagram(container, data, selectArrow, selectedArrow = "", s
     sizes2.set(text, { width: width2 * scale, height: height2 * scale });
   }
   let labelSerial = 0;
-  const label3 = (text, x, y, parent = svg) => {
+  const label4 = (text, x, y, parent = svg) => {
     if (!text) return;
     const size = sizes2.get(text), picture = formulas.get(text).querySelector("svg");
     element("rect", { x: x - size.width / 2 - 3, y: y - size.height / 2 - 2, width: size.width + 6, height: size.height + 4, fill: "var(--background-primary,white)" }, parent);
@@ -72759,14 +73654,14 @@ async function renderDiagram(container, data, selectArrow, selectedArrow = "", s
   };
   const position = (id2) => diagramPosition(data, id2);
   for (const arrow of data.arrows) {
-    const a = position(arrow.from), b = position(arrow.to), dx = b.x - a.x, dy = b.y - a.y, length = Math.hypot(dx, dy), ux = dx / length, uy = dy / length;
+    const a = position(arrow.from), b3 = position(arrow.to), dx = b3.x - a.x, dy = b3.y - a.y, length = Math.hypot(dx, dy), ux = dx / length, uy = dy / length;
     const inset = (id2) => {
       const size = sizes2.get(data.nodes.find((n) => n.id === id2).label) || { width: 20, height: 20 };
       return Math.min(ux ? (size.width / 2 + 12) / Math.abs(ux) : Infinity, uy ? (size.height / 2 + 12) / Math.abs(uy) : Infinity);
     };
     const from = inset(arrow.from), to = inset(arrow.to), shift = arrow.side === "above" ? -24 : 24;
     const curve = (arrow.curve || 0) * 48, lane = (arrowBend(data, arrow) - curve) / 2, nx = -uy, ny = ux;
-    const path = `M ${a.x + ux * from + nx * lane} ${a.y + uy * from + ny * lane} ${curve ? `Q ${(a.x + b.x) / 2 + nx * (lane + curve)} ${(a.y + b.y) / 2 + ny * (lane + curve)}` : "L"} ${b.x - ux * to + nx * lane} ${b.y - uy * to + ny * lane}`;
+    const path = `M ${a.x + ux * from + nx * lane} ${a.y + uy * from + ny * lane} ${curve ? `Q ${(a.x + b3.x) / 2 + nx * (lane + curve)} ${(a.y + b3.y) / 2 + ny * (lane + curve)}` : "L"} ${b3.x - ux * to + nx * lane} ${b3.y - uy * to + ny * lane}`;
     const group = element("g", { "data-an-arrow": arrow.id });
     if (selectArrow) {
       group.setAttribute("tabindex", "0");
@@ -72784,7 +73679,7 @@ async function renderDiagram(container, data, selectArrow, selectedArrow = "", s
       element("path", { d: path, fill: "none", stroke: "transparent", "stroke-width": 24, "pointer-events": "stroke" }, group);
     }
     element("path", { d: path, fill: "none", stroke: "currentColor", "stroke-width": 1.6, "marker-end": `url(#${markerId}${arrow.head === "surjective" ? "-onto" : ""})`, ...arrow.head === "injective" ? { "marker-start": `url(#${markerId}-hook)` } : {}, ...arrow.style === "dashed" ? { "stroke-dasharray": "6 5" } : {} }, group);
-    label3(arrowText(arrow), (a.x + b.x) / 2 + nx * (lane + curve / 2) + (Math.abs(dy) > Math.abs(dx) ? shift * 1.5 : 0), (a.y + b.y) / 2 + ny * (lane + curve / 2) + (Math.abs(dx) >= Math.abs(dy) ? shift : 0), group);
+    label4(arrowText(arrow), (a.x + b3.x) / 2 + nx * (lane + curve / 2) + (Math.abs(dy) > Math.abs(dx) ? shift * 1.5 : 0), (a.y + b3.y) / 2 + ny * (lane + curve / 2) + (Math.abs(dx) >= Math.abs(dy) ? shift : 0), group);
   }
   for (const item of data.commutations || []) {
     const { path } = commutationArc(data, item), group = element("g", { "data-an-commutation": item.id });
@@ -72808,7 +73703,7 @@ async function renderDiagram(container, data, selectArrow, selectedArrow = "", s
   }
   for (const node of data.nodes) {
     const p = position(node.id);
-    label3(node.label, p.x, p.y);
+    label4(node.label, p.x, p.y);
   }
   stage.remove();
   const bounds = svg.getBBox(), left = Math.min(0, bounds.x - 8), top = Math.min(0, bounds.y - 8);
@@ -72835,14 +73730,14 @@ var DiagramEditor = class {
     root.addClass("an-diagram-editor");
     root.createEl("p", { text: t("\u70B9\u51FB\u7F51\u683C\u542F\u7528\u6216\u9009\u62E9\u8282\u70B9\uFF1B\u5728\u8FDE\u7EBF\u6A21\u5F0F\u4F9D\u6B21\u70B9\u8D77\u70B9\u548C\u7EC8\u70B9\u3002\u516C\u5F0F\u4F7F\u7528 LaTeX\uFF0C\u53EF\u7701\u7565\u4E24\u4FA7\u7684 $\u3002") });
     const toolbar = root.createDiv({ cls: "an-diagram-toolbar" });
-    const select = (parent, name, options, value, action) => {
+    const select = (parent, name, options, value, action2) => {
       const row = parent.createEl("label", { text: name });
       const el = row.createEl("select", { attr: { "aria-label": name } });
       for (const [key2, text] of Object.entries(options)) el.createEl("option", { text, value: key2 });
       el.value = value;
       el.addEventListener("change", () => {
         el.blur();
-        action(el.value);
+        action2(el.value);
       });
       return el;
     };
@@ -72880,12 +73775,12 @@ var DiagramEditor = class {
       else this.activate(this.selected);
       this.refresh();
     });
-    const input = (name, action) => {
+    const input = (name, action2) => {
       const row = fields.createEl("label", { text: name });
       const el = row.createEl("input", { type: "text", attr: { maxlength: "200", "aria-label": name } });
       el.addEventListener("input", () => {
         this.remember();
-        action(el.value);
+        action2(el.value);
         this.refresh();
       });
       return el;
@@ -73104,7 +73999,7 @@ function diagramDeletionRange(content, from, to) {
   if (record && marker && record.ids.includes(marker[1])) to += next[0].length;
   return { from, to };
 }
-var DiagramModal = class extends import_obsidian15.Modal {
+var DiagramModal = class extends import_obsidian18.Modal {
   constructor(app, initial, save) {
     super(app);
     this.initial = initial;
@@ -73123,7 +74018,7 @@ var DiagramModal = class extends import_obsidian15.Modal {
   }
 };
 function openDiagramEditor(app, editor) {
-  const source = editor.getValue(), offset = editor.posToOffset(editor.getCursor()), block = diagramBlocks(source).find((b) => offset >= b.from && offset <= b.to);
+  const source = editor.getValue(), offset = editor.posToOffset(editor.getCursor()), block = diagramBlocks(source).find((b3) => offset >= b3.from && offset <= b3.to);
   const initial = block ? parseDiagram(block.source) : emptyDiagram();
   new DiagramModal(app, initial, async (data) => {
     if (editor.getValue() !== source) throw new Error(t("\u7B14\u8BB0\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u4EA4\u6362\u56FE\u7F16\u8F91\u5668\u3002"));
@@ -73154,16 +74049,16 @@ async function diagramProcessor(app, source, el, ctx) {
     const remove = actions.createEl("button", { text: t("\u5220\u9664\u4EA4\u6362\u56FE"), cls: "an-diagram-delete" });
     const locate = async () => {
       const file = app.vault.getAbstractFileByPath(ctx.sourcePath);
-      if (!(file instanceof import_obsidian15.TFile)) return;
-      const view = app.workspace.getActiveViewOfType(import_obsidian15.MarkdownView), editor = view?.file?.path === ctx.sourcePath && view.getMode() === "source" ? view.editor : null;
+      if (!(file instanceof import_obsidian18.TFile)) return;
+      const view = app.workspace.getActiveViewOfType(import_obsidian18.MarkdownView), editor = view?.file?.path === ctx.sourcePath && view.getMode() === "source" ? view.editor : null;
       const content = editor ? editor.getValue() : await app.vault.read(file), info = ctx.getSectionInfo(el);
-      const matching = diagramBlocks(content).filter((b) => b.source.trim() === source.trim());
-      const block = matching.find((b) => b.line === info?.lineStart) || (matching.length === 1 ? matching[0] : null);
+      const matching = diagramBlocks(content).filter((b3) => b3.source.trim() === source.trim());
+      const block = matching.find((b3) => b3.line === info?.lineStart) || (matching.length === 1 ? matching[0] : null);
       if (!block) throw new Error(t("\u65E0\u6CD5\u552F\u4E00\u5B9A\u4F4D\u4EA4\u6362\u56FE\uFF0C\u8BF7\u628A\u5149\u6807\u653E\u5165\u4EE3\u7801\u5757\u540E\u8FD0\u884C\u7F16\u8F91\u547D\u4EE4\u3002"));
       return { file, editor, content, block };
     };
     const fail = (error) => {
-      new import_obsidian15.Notice(String(error instanceof Error ? error.message : error));
+      new import_obsidian18.Notice(String(error instanceof Error ? error.message : error));
     };
     button.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -73208,7 +74103,7 @@ async function diagramProcessor(app, source, el, ctx) {
 var diagrams_default = '.an-diagram-modal {\n  width: min(850px, 96vw);\n}\n.an-diagram-toolbar,\n.an-diagram-fields,\n.an-diagram-arrow-list {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 12px;\n  margin: 12px 0;\n}\n.an-diagram-editor label {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.an-diagram-editor input[type=text] {\n  min-width: 140px;\n  max-width: 100%;\n}\n.an-diagram-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 10px;\n  max-width: 420px;\n  margin: 16px auto;\n}\n.an-diagram-grid[data-grid="3"] {\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n.an-diagram-grid button {\n  min-height: 48px;\n  height: auto;\n  overflow-wrap: anywhere;\n}\n.an-diagram-grid button[aria-pressed=true] {\n  background: var(--background-modifier-hover);\n}\n.an-diagram-grid button:is(.is-selected, .is-start) {\n  outline: 2px solid var(--interactive-accent);\n  outline-offset: 2px;\n}\n.an-diagram-arrow-list button[aria-pressed=true] {\n  border-color: var(--interactive-accent);\n}\n.an-diagram-figure {\n  display: block;\n  width: 100%;\n  margin: 1em auto;\n  text-align: center;\n  break-inside: avoid;\n}\n.an-diagram-svg {\n  display: block;\n  width: 100%;\n  max-width: 700px;\n  height: auto;\n  margin: auto;\n  color: var(--text-normal,currentColor);\n}\n.an-diagram-math-stage {\n  position: fixed;\n  left: -10000px;\n  top: 0;\n  font-size: 20px;\n  opacity: 0;\n  pointer-events: none;\n  white-space: nowrap;\n}\n.an-diagram-math-stage mjx-container {\n  font-size: 20px;\n}\n.an-diagram-interactive-arrow {\n  cursor: pointer;\n}\n.an-diagram-interactive-arrow.is-selected {\n  color: var(--interactive-accent);\n}\n.an-diagram-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin: 8px 0;\n}\n.an-diagram-caption {\n  display: flex;\n  justify-content: center;\n  font-size: .9em;\n  margin-top: .5em;\n}\n.an-diagram-caption[hidden] {\n  display: none;\n}\n.an-diagram-status {\n  color: var(--text-muted);\n  margin: 8px 0;\n}\n.block-language-tikz svg {\n  max-width: 100%;\n  height: auto;\n}\n@media print {\n  .an-diagram-actions,\n  .an-diagram-edit {\n    display: none;\n  }\n  .an-diagram-block,\n  .an-diagram-figure,\n  .block-language-tikz {\n    break-inside: avoid;\n  }\n}\n';
 
 // src/styles/typography.css
-var typography_default = 'body.an-active p.an-kp-paragraph,\nbody.phb-export p.an-kp-paragraph {\n  text-indent: 0 !important;\n}\n.an-kp-math-end {\n  display: inline-block;\n}\n.an-kp-line .an-kp-continuation {\n  margin-inline-start: 0 !important;\n}\n.an-kp-line .an-kp-continuation mjx-math > mjx-break:first-child {\n  display: none !important;\n}\n.an-kp-line mjx-math > mjx-break,\n.an-kp-measure mjx-math > mjx-break,\n.an-kp-live-line mjx-math > mjx-break {\n  white-space: nowrap !important;\n}\n.an-kp-math-end > :is(.math, .phb-math, mjx-container),\n.an-kp-math-end > :is(.math, .phb-math) > mjx-container {\n  margin-inline-end: 0 !important;\n}\nbody.an-active.an-prose-indent .markdown-rendered p,\nbody.an-active.an-prose-indent .markdown-rendered .callout > .callout-content p,\nbody.phb-export.an-prose-indent .markdown-rendered p {\n  text-indent: 2em;\n}\nbody.an-prose-indent :is(li, table, figcaption, .callout-title, .an-diagram-caption, .an-media, .phb-toc, .phb-frontmatter, .an-diagram-block) p {\n  text-indent: 0 !important;\n}\nbody.an-prose-indent p:has(> img, > .image-embed, > .math-block) {\n  text-indent: 0 !important;\n}\n.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-line)),\n.an-kp-native-justify .callout:not(.an-media, .an-algorithm, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl], [data-callout=algorithm]) > .callout-content > p:not(.an-kp-paragraph) {\n  text-align: justify;\n  text-align-last: start;\n}\n.an-prose-indent-enabled .cm-line.an-prose-start {\n  text-indent: 2em;\n}\n.an-prose-indent-enabled .cm-line.an-prose-line:not(.an-prose-start) {\n  text-indent: 0;\n}\n.an-kp-paragraph > .an-kp-line {\n  display: inline-block;\n  box-sizing: border-box;\n  width: 100%;\n  vertical-align: top;\n  white-space: nowrap;\n  text-align: start;\n  text-indent: 0;\n  font: inherit;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.an-kp-line > .an-kp-space {\n  display: inline-block;\n  height: 0;\n  line-height: 0;\n  font-size: 0;\n  white-space: pre;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\nbody.an-active p.an-kp-measure,\nbody.phb-export p.an-kp-measure {\n  white-space: nowrap !important;\n  text-indent: 0 !important;\n}\np.an-kp-measure > :is(.math, .math-inline, .phb-math),\n.an-kp-line > :is(.math, .math-inline, .phb-math),\n.an-kp-math-end > :is(.math, .math-inline, .phb-math) {\n  display: inline-block;\n  white-space: nowrap;\n}\n.an-kp-live-line {\n  white-space: nowrap;\n}\n.an-kp-live-gap {\n  display: inline-block;\n  white-space: pre;\n  font-size: 0;\n  line-height: 0;\n  height: 0;\n  letter-spacing: 0;\n  word-spacing: 0;\n}\n.an-kp-qed > .an-kp-line:last-child::after {\n  content: "\\25a1";\n  float: right;\n  margin-inline-start: .75em;\n  font-style: normal;\n  font-weight: 400;\n  color: inherit;\n}\n.an-kp-qed-probe {\n  font-style: normal;\n  font-weight: 400;\n  margin-inline-start: .75em;\n}\nbody.an-active.an-prose-indent .markdown-rendered p.an-prose-continuation,\nbody.an-active.an-prose-indent .callout-content p.an-prose-continuation,\nbody.phb-export.an-prose-indent p.an-prose-continuation {\n  text-indent: 0 !important;\n}\n.an-match-paragraph-spacing .markdown-reading-view .markdown-preview-section > .el-p + .el-p > p {\n  margin-block-start: 1lh;\n}\n';
+var typography_default = 'body.an-text-font :is(.markdown-rendered p, .cm-line.an-prose-line, .markdown-rendered .callout-content p) {\n  font-family: var(--an-prose-font);\n}\nbody.an-text-leading :is(.markdown-rendered p, .cm-line.an-prose-line, .markdown-rendered .callout-content p) {\n  line-height: var(--an-prose-height) !important;\n}\nbody.an-math-scale :is(.markdown-rendered p, .cm-line.an-prose-line) :is(.math, .phb-math):not(.math-block, [data-display=true]) {\n  font-size: var(--an-math-size);\n}\nbody.an-review-proofs .markdown-reading-view [data-an-type=proof]:not(.an-proof-reveal) > .callout-content {\n  display: none !important;\n}\nbody.an-review-proofs .markdown-reading-view [data-an-type=proof] > .callout-title {\n  cursor: pointer;\n}\nbody.an-review-proofs .markdown-reading-view [data-an-type=proof]:not(.an-proof-reveal) > .callout-title::after {\n  content: " \\22ef";\n}\nbody.an-active p.an-kp-paragraph,\nbody.phb-export p.an-kp-paragraph {\n  text-indent: 0 !important;\n}\n.an-kp-math-end {\n  display: inline-block;\n}\n.an-kp-line .an-kp-continuation {\n  margin-inline-start: 0 !important;\n}\n.an-kp-line .an-kp-continuation mjx-math > mjx-break:first-child {\n  display: none !important;\n}\n.an-kp-line mjx-math > mjx-break,\n.an-kp-measure mjx-math > mjx-break,\n.an-kp-live-line mjx-math > mjx-break {\n  white-space: nowrap !important;\n}\n.an-kp-math-end > :is(.math, .phb-math, mjx-container),\n.an-kp-math-end > :is(.math, .phb-math) > mjx-container {\n  margin-inline-end: 0 !important;\n}\nbody.an-active.an-prose-indent .markdown-rendered p,\nbody.an-active.an-prose-indent .markdown-rendered .callout > .callout-content p,\nbody.phb-export.an-prose-indent .markdown-rendered p {\n  text-indent: 2em;\n}\nbody.an-prose-indent :is(li, table, figcaption, .callout-title, .an-diagram-caption, .an-media, .phb-toc, .phb-frontmatter, .an-diagram-block) p {\n  text-indent: 0 !important;\n}\nbody.an-prose-indent p:has(> img, > .image-embed, > .math-block) {\n  text-indent: 0 !important;\n}\n.an-kp-native-justify .cm-line.an-prose-line:not(:has(.an-kp-live-line)),\n.an-kp-native-justify .callout:not(.an-media, .an-algorithm, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl], [data-callout=algorithm]) > .callout-content > p:not(.an-kp-paragraph) {\n  text-align: justify;\n  text-align-last: start;\n}\n.an-prose-indent-enabled .cm-line.an-prose-start {\n  text-indent: 2em;\n}\n.an-prose-indent-enabled .cm-line.an-prose-line:not(.an-prose-start) {\n  text-indent: 0;\n}\n.an-kp-paragraph > .an-kp-line {\n  display: inline-block;\n  box-sizing: border-box;\n  width: 100%;\n  vertical-align: top;\n  white-space: nowrap;\n  text-align: start;\n  text-indent: 0;\n  font: inherit;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\n.an-kp-line > .an-kp-space {\n  display: inline-block;\n  height: 0;\n  line-height: 0;\n  font-size: 0;\n  white-space: pre;\n  margin: 0;\n  padding: 0;\n  border: 0;\n}\nbody.an-active p.an-kp-measure,\nbody.phb-export p.an-kp-measure {\n  white-space: nowrap !important;\n  text-indent: 0 !important;\n}\np.an-kp-measure > :is(.math, .math-inline, .phb-math),\n.an-kp-line > :is(.math, .math-inline, .phb-math),\n.an-kp-math-end > :is(.math, .math-inline, .phb-math) {\n  display: inline-block;\n  white-space: nowrap;\n}\n.an-kp-live-line {\n  white-space: nowrap;\n}\n.an-kp-live-gap {\n  display: inline-block;\n  white-space: pre;\n  font-size: 0;\n  line-height: 0;\n  height: 0;\n  letter-spacing: 0;\n  word-spacing: 0;\n}\n.an-kp-qed > .an-kp-line:last-child::after {\n  content: "\\25a1";\n  float: right;\n  margin-inline-start: .75em;\n  font-style: normal;\n  font-weight: 400;\n  color: inherit;\n}\n.an-kp-qed-probe {\n  font-style: normal;\n  font-weight: 400;\n  margin-inline-start: .75em;\n}\nbody.an-active.an-prose-indent .markdown-rendered p.an-prose-continuation,\nbody.an-active.an-prose-indent .callout-content p.an-prose-continuation,\nbody.phb-export.an-prose-indent p.an-prose-continuation {\n  text-indent: 0 !important;\n}\n.an-match-paragraph-spacing .markdown-reading-view .markdown-preview-section > .el-p + .el-p > p {\n  margin-block-start: 1lh;\n}\n';
 
 // src/styles/callouts.css
 var callouts_default = '/* @settings\nname: Academic Notes\nname.zh: \u6570\u5B66\u6846\u4E0E\u5B66\u672F\u6392\u7248\nid: academic-notes\nsettings:\n  - id: phb-border-width\n    title: Border width\n    title.zh: \u8FB9\u6846\u7C97\u7EC6\n    type: variable-number-slider\n    default: 1.4\n    min: 0.6\n    max: 3\n    step: 0.2\n    format: px\n  - id: phb-radius\n    title: Corner radius\n    title.zh: \u5706\u89D2\u5927\u5C0F\n    type: variable-number-slider\n    default: 6\n    min: 0\n    max: 16\n    step: 1\n    format: px\n  - id: an-motif-size\n    title: Corner motif size\n    title.zh: \u89D2\u6807\u5927\u5C0F\n    type: variable-number-slider\n    default: 27\n    min: 20\n    max: 44\n    step: 1\n    format: px\n  - id: an-motif-opacity\n    title: Corner motif opacity\n    title.zh: \u89D2\u6807\u4E0D\u900F\u660E\u5EA6\n    type: variable-number-slider\n    default: 0.33\n    min: 0.1\n    max: 1\n    step: 0.05\n*/\nbody {\n  --phb-border-width: 1.4px;\n  --phb-radius: 6px;\n  --phb-surface: #fff;\n  --phb-text: var(--text-normal, #24372e);\n  --phb-font: var(--font-text, var(--font-interface, sans-serif));\n  --phb-badge-ink: #fff;\n  --phb-tint: 6%;\n  --phb-def: color-mix(in srgb, var(--text-accent, #247651) 82%, #3e594c);\n  --phb-thm: color-mix(in srgb, var(--text-accent, #247651) 77%, #354d68);\n  --phb-lem: color-mix(in srgb, var(--text-accent, #247651) 80%, #605268);\n  --phb-prop: color-mix(in srgb, var(--text-accent, #247651) 75%, #686340);\n  --phb-cor: color-mix(in srgb, var(--text-accent, #247651) 85%, #3e645a);\n  --phb-claim: color-mix(in srgb, var(--text-accent, #247651) 79%, #495d73);\n  --phb-example: color-mix(in srgb, var(--text-accent, #247651) 70%, #886b45);\n  --an-remark-color: color-mix(in srgb, var(--phb-def) 98%, white);\n  --phb-proof: color-mix(in srgb, var(--text-accent, #247651) 65%, #606862);\n}\nbody.theme-dark {\n  --an-remark-color:color-mix(in srgb, var(--phb-def) 80%, white);\n  --phb-surface:#18181b;\n  --phb-badge-ink:#18181b;\n  --phb-tint:8%;\n  --phb-def: color-mix(in srgb, var(--text-accent, #247651) 66%, #e0e5df);\n  --phb-thm: color-mix(in srgb, var(--text-accent, #247651) 61%, #e0e5df);\n  --phb-lem: color-mix(in srgb, var(--text-accent, #247651) 64%, #e0e5df);\n  --phb-prop: color-mix(in srgb, var(--text-accent, #247651) 59%, #e0e5df);\n  --phb-cor: color-mix(in srgb, var(--text-accent, #247651) 69%, #e0e5df);\n  --phb-claim: color-mix(in srgb, var(--text-accent, #247651) 63%, #e0e5df);\n  --phb-example: color-mix(in srgb, var(--text-accent, #247651) 54%, #e0e5df);\n  --phb-proof: color-mix(in srgb, var(--text-accent, #247651) 49%, #e0e5df);\n}\nbody.theme-light[data-an-palette=sakura] {\n  --phb-def:#a94d70;\n  --phb-thm:#83507f;\n  --phb-lem:#ad5d79;\n  --phb-prop:#8d657a;\n  --phb-cor:#a8616f;\n  --phb-claim:#965b8f;\n  --phb-example:#a26756;\n  --phb-proof:#806771;\n}\nbody.theme-light[data-an-palette=mint] {\n  --phb-def:#23786b;\n  --phb-thm:#2d6a79;\n  --phb-lem:#507d70;\n  --phb-prop:#657b59;\n  --phb-cor:#32827e;\n  --phb-claim:#527988;\n  --phb-example:#647e57;\n  --phb-proof:#536c67;\n}\nbody.theme-light[data-an-palette=sky] {\n  --phb-def:#326d99;\n  --phb-thm:#475f95;\n  --phb-lem:#586faa;\n  --phb-prop:#467e90;\n  --phb-cor:#527b97;\n  --phb-claim:#6c719a;\n  --phb-example:#637b78;\n  --phb-proof:#5e6c7b;\n}\nbody.theme-light[data-an-palette=forest] {\n  --phb-def:#2e7055;\n  --phb-thm:#296a70;\n  --phb-lem:#537354;\n  --phb-prop:#73723d;\n  --phb-cor:#367d69;\n  --phb-claim:#477486;\n  --phb-example:#87653e;\n  --phb-proof:#5c6d61;\n}\nbody.theme-light[data-an-palette=mauve] {\n  --phb-def:#7c588c;\n  --phb-thm:#615b8d;\n  --phb-lem:#8f6a90;\n  --phb-prop:#7f6a80;\n  --phb-cor:#766283;\n  --phb-claim:#6b6c94;\n  --phb-example:#946a7f;\n  --phb-proof:#726574;\n}\nbody.theme-light[data-an-palette=golden] {\n  --phb-def:#88712e;\n  --phb-thm:#8a603d;\n  --phb-lem:#89744a;\n  --phb-prop:#727039;\n  --phb-cor:#8c733f;\n  --phb-claim:#806344;\n  --phb-example:#9f6b41;\n  --phb-proof:#70644c;\n}\nbody.theme-light[data-an-palette=cherry] {\n  --phb-def:#9c3a55;\n  --phb-thm:#873950;\n  --phb-lem:#a94d59;\n  --phb-prop:#905466;\n  --phb-cor:#a95e64;\n  --phb-claim:#865275;\n  --phb-example:#a56650;\n  --phb-proof:#7e5d65;\n}\nbody.theme-light[data-an-palette=prussian] {\n  --phb-def:#28558a;\n  --phb-thm:#324775;\n  --phb-lem:#456a91;\n  --phb-prop:#356876;\n  --phb-cor:#465c86;\n  --phb-claim:#5b5b83;\n  --phb-example:#5d756e;\n  --phb-proof:#4e6073;\n}\nbody.theme-dark[data-an-palette=vampire] {\n  --phb-def:#df939e;\n  --phb-thm:#c897ba;\n  --phb-lem:#e6a7ab;\n  --phb-prop:#cba2b2;\n  --phb-cor:#e4b2ae;\n  --phb-claim:#b8a3ce;\n  --phb-example:#e0b995;\n  --phb-proof:#bfa8b0;\n}\nbody.theme-dark[data-an-palette=abyss] {\n  --phb-def:#82b6df;\n  --phb-thm:#8aa0d8;\n  --phb-lem:#9ab7dd;\n  --phb-prop:#87c3ca;\n  --phb-cor:#9dc9d6;\n  --phb-claim:#b0b1d7;\n  --phb-example:#a9c8bc;\n  --phb-proof:#9daebc;\n}\nbody.theme-dark[data-an-palette=radiation] {\n  --phb-def:#b8ce86;\n  --phb-thm:#9dc7b8;\n  --phb-lem:#afcf9b;\n  --phb-prop:#cfca89;\n  --phb-cor:#a6c99b;\n  --phb-claim:#9abfbf;\n  --phb-example:#d4bd8f;\n  --phb-proof:#acb7a0;\n}\nbody.theme-light[data-an-palette=colorful] {\n  --phb-def:#247651;\n  --phb-thm:#286b76;\n  --phb-lem:#71628c;\n  --phb-prop:#62752e;\n  --phb-cor:#42786b;\n  --phb-claim:#44698c;\n  --phb-example:#946b2f;\n  --phb-proof:#687252;\n}\nbody.theme-dark[data-an-palette=colorful-dark] {\n  --phb-def:#86ca98;\n  --phb-thm:#83bbce;\n  --phb-lem:#b7a7ca;\n  --phb-prop:#b8c984;\n  --phb-cor:#8dcbb4;\n  --phb-claim:#9baed0;\n  --phb-example:#dec178;\n  --phb-proof:#a8b898;\n}\nbody .callout:is([data-callout=def], [data-callout=assumption], [data-callout=asm], [data-callout=definition]) {\n  --phb-accent: var(--phb-def);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%206h7c3%200%204%202%204%204v17c0-3-3-4-5-4H5zM27%206h-7c-3%200-4%202-4%204v17c0-3%203-4%205-4h6z%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=thm], [data-callout=axiom], [data-callout=axm], [data-callout=hypothesis], [data-callout=hyp], [data-callout=theorem]) {\n  --phb-accent: var(--phb-thm);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2025h20M9%2025V12m7%2013V12m7%2013V12M5%2010l11-6%2011%206z%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=lem], [data-callout=lemma]) {\n  --phb-accent: var(--phb-lem);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2019l-2%202a5%205%200%200%200%207%207l6-6a5%205%200%200%200-7-7M22%2013l2-2a5%205%200%200%200-7-7l-6%206a5%205%200%200%200%207%207%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=prp], [data-callout=prop], [data-callout=proposition]) {\n  --phb-accent: var(--phb-prop);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%2016h20m-7-7%207%207-7%207%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2216%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=cor], [data-callout=corollary]) {\n  --phb-accent: var(--phb-cor);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2027V12m0%207C7%2020%205%2015%205%2010c7%200%2011%202%2011%209m0-5c0-7%205-9%2011-9%200%207-4%2011-11%209%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=claim], [data-callout=clm], [data-callout=conjecture], [data-callout=cnj]) {\n  --phb-accent: var(--phb-claim);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2027V5m0%201c8-5%2010%205%2018%200v13c-8%205-10-5-18%200%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=example], [data-callout=exm], [data-callout=exercise], [data-callout=exr], [data-callout=ex], [data-callout=exa]) {\n  --phb-accent: var(--phb-example);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%205h16M12%205v10L5%2026q-1%202%202%202h18q3%200%202-2l-7-11V5M10%2020h12%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2224%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout:is([data-callout=solution], [data-callout=sol]) {\n  --phb-accent: var(--phb-proof);\n  --an-original-symbol: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2016l6%206L26%208M6%206h13M6%206v21h21V16%22%2F%3E%3C%2Fsvg%3E);\n}\nbody .callout.an-custom-environment,\nbody .callout[data-callout]:is([data-callout=def], [data-callout=assumption], [data-callout=asm], [data-callout=definition], [data-callout=thm], [data-callout=axiom], [data-callout=axm], [data-callout=hypothesis], [data-callout=hyp], [data-callout=theorem], [data-callout=lem], [data-callout=lemma], [data-callout=prp], [data-callout=prop], [data-callout=proposition], [data-callout=cor], [data-callout=corollary], [data-callout=claim], [data-callout=clm], [data-callout=conjecture], [data-callout=cnj], [data-callout=example], [data-callout=exm], [data-callout=exercise], [data-callout=exr], [data-callout=ex], [data-callout=exa], [data-callout=solution], [data-callout=sol], [data-callout=proof], [data-callout=pf], [data-callout=remark], [data-callout=rem], [data-callout=rmk]) {\n  --phb-ink: color-mix(in srgb, var(--phb-accent) 36%, var(--phb-text));\n  --callout-blend-mode: normal;\n  --an-box-margin: 1.8em 0 1.25em;\n  --an-box-padding: 0 1em .8em;\n  --an-box-border: var(--phb-border-width) solid var(--phb-accent);\n  --an-box-radius: var(--phb-radius);\n  --an-box-background: color-mix(in srgb, var(--phb-accent) var(--phb-tint), var(--phb-surface));\n  --an-title-margin: -.85em 0 .3em .25em;\n  --an-title-padding: .25em .75em;\n  --an-title-radius: 4px;\n  --an-title-background: var(--phb-accent);\n  --an-title-color: var(--phb-badge-ink);\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  overflow: visible !important;\n  margin: var(--an-box-margin) !important;\n  padding: var(--an-box-padding) !important;\n  border: var(--an-box-border) !important;\n  border-radius: var(--an-box-radius) !important;\n  background: var(--an-box-background) !important;\n  color: var(--phb-ink) !important;\n  box-shadow: none;\n  transform: none;\n  filter: none;\n  backdrop-filter: none;\n  mix-blend-mode: normal;\n  isolation: isolate;\n  text-indent: 0;\n  transition: none !important;\n  &:where(body.phb-neutral-body *) {\n    --phb-ink: var(--phb-text);\n  }\n  &:hover {\n    transform: none;\n    box-shadow: none;\n    z-index: auto;\n  }\n  &::before {\n    content: none;\n    display: none;\n  }\n  &::after {\n    content: "";\n    position: absolute;\n    right: 10px !important;\n    bottom: 8px !important;\n    left: auto;\n    top: auto;\n    width: var(--an-motif-size, 27px);\n    height: var(--an-motif-size, 27px);\n    display: block;\n    display: var(--an-motif-display, block);\n    background: var(--an-motif-color, var(--phb-accent));\n    mask: var(--phb-symbol, var(--an-original-symbol)) center / contain no-repeat;\n    opacity: var(--an-motif-opacity, .33) !important;\n    transform: none !important;\n    filter: none !important;\n    transition: none !important;\n    pointer-events: none;\n    z-index: 0;\n  }\n  &:where(body.phb-no-motif *)::after,\n  &.is-collapsed::after {\n    display: none;\n  }\n  & > .callout-title {\n    position: relative;\n    inset: auto;\n    display: flex !important;\n    align-items: center;\n    width: fit-content;\n    max-width: calc(100% - 1em);\n    box-sizing: border-box;\n    margin: var(--an-title-margin) !important;\n    padding: var(--an-title-padding) !important;\n    border: 0 !important;\n    border-radius: var(--an-title-radius) !important;\n    background: var(--an-title-background) !important;\n    color: var(--an-title-color) !important;\n    font: 650 .94em/1.45 var(--phb-font);\n    white-space: normal;\n    overflow-wrap: anywhere;\n    text-shadow: none;\n    box-shadow: 0 2px 4px rgb(0 0 0 / .12);\n    z-index: 2;\n    & > .callout-icon {\n      display: none !important;\n    }\n    & > .callout-title-inner {\n      color: inherit;\n      font: inherit;\n      min-width: 0;\n      white-space: normal;\n    }\n    & > .callout-fold {\n      display: flex;\n      color: inherit;\n      flex: 0 0 auto;\n      margin-inline-start: .5em;\n    }\n    & :is(strong, em, a) {\n      color: inherit;\n      background: none;\n    }\n  }\n  & > .callout-content {\n    position: relative;\n    z-index: 1;\n    background: transparent !important;\n    box-shadow: none;\n    padding: .2em 0 1.1em;\n    color: var(--phb-ink);\n    line-height: 1.7;\n    overflow: visible;\n    text-indent: 0;\n    & :is(p, li, strong, em, b, i) {\n      color: inherit;\n      text-indent: 0;\n      line-height: inherit;\n    }\n    & > :first-child {\n      margin-top: .3em;\n    }\n    & > :last-child {\n      margin-bottom: 0;\n    }\n    & blockquote:not(.callout) {\n      padding: .3em .8em;\n      margin: .8em 0;\n      border: 0;\n      border-left: 2px solid var(--phb-accent);\n      border-radius: 0;\n      background: transparent;\n      box-shadow: none;\n      transform: none;\n      &::before {\n        content: none;\n      }\n    }\n  }\n  & :is(.math, mjx-container) {\n    color: inherit;\n  }\n  &.is-collapsed {\n    --an-box-padding: 0 1em .2em;\n  }\n  &.is-collapsed > .callout-content {\n    display: none;\n  }\n  &:is([data-callout=proof], [data-callout=pf], [data-callout=remark], [data-callout=rem], [data-callout=rmk], [data-an-style=remark]) {\n    --phb-accent: var(--phb-text);\n    --phb-ink: var(--phb-text);\n    display: flow-root;\n    --an-box-margin: 1em 0;\n    --an-box-padding: 0;\n    --an-box-border: 0;\n    --an-box-radius: 0;\n    --an-box-background: transparent;\n    --an-title-margin: 0 .6em 0 0;\n    --an-title-padding: 0;\n    --an-title-radius: 0;\n    --an-title-background: transparent;\n    --an-title-color: var(--phb-text);\n    &::after {\n      content: none;\n      display: none;\n    }\n    & > .callout-title {\n      float: left;\n      max-width: 100%;\n      font: 600 1em/1.7 var(--phb-font);\n      box-shadow: none;\n    }\n    & > .callout-content {\n      padding: 0;\n      & > :first-child {\n        margin-top: 0;\n      }\n    }\n    &:has(> .callout-content > :first-child:not(p)) > .callout-title {\n      float: none;\n      --an-title-margin: 0 0 .35em;\n    }\n    &.is-collapsed > .callout-title {\n      float: none;\n    }\n  }\n  &:is([data-callout=proof], [data-callout=pf]) {\n    & > .callout-title {\n      font-style: italic;\n    }\n    &.an-proof-own-line > .callout-title {\n      float: none;\n      --an-title-margin: 0 0 .35em;\n    }\n    &.an-proof-reference > .callout-title .phb-title-name:not(:empty)::before {\n      content: " ";\n    }\n    & > .callout-content > p:last-child:not(.an-kp-qed)::after {\n      content: "\\25a1";\n      float: right;\n      margin-inline-start: .75em;\n      font-style: normal;\n      font-weight: 400;\n      color: var(--phb-text);\n    }\n    & > .callout-content:not(:has(> p:last-child))::after {\n      content: "\\25a1";\n      display: block;\n      clear: both;\n      text-align: end;\n      font-style: normal;\n      font-weight: 400;\n      color: var(--phb-text);\n      break-before: avoid;\n    }\n  }\n  &:is([data-callout=remark], [data-callout=rem], [data-callout=rmk]) {\n    --an-title-color: var(--an-remark-color);\n  }\n  @media print {\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n    break-inside: auto;\n    box-decoration-break: clone;\n    -webkit-box-decoration-break: clone;\n    & > .callout-title {\n      break-after: avoid;\n    }\n    & > .callout-content > :first-child {\n      break-before: avoid;\n    }\n    &[data-phb-keep=true] {\n      break-inside: avoid;\n    }\n    & :is(.math-block, mjx-container[display=true], tr, img) {\n      break-inside: avoid;\n    }\n  }\n}\n.phb-type-label {\n  font-weight: 700;\n}\n.phb-title-name:not(:empty)::before {\n  content: " \\b7  ";\n  opacity: .7;\n}\nbody .phb-toc {\n  --phb-toc-accent: var(--phb-thm);\n  position: relative;\n  display: block;\n  box-sizing: border-box;\n  margin: 2.3em 0 1.8em;\n  padding: 1.4em 1.35em 1em;\n  border: 0;\n  border-top: 1.5px solid var(--phb-toc-accent);\n  border-bottom: 1.5px solid var(--phb-toc-accent);\n  background: color-mix(in srgb, var(--phb-toc-accent) 5%, var(--phb-surface));\n  color: var(--phb-toc-accent);\n  text-indent: 0;\n}\nbody .phb-toc-title {\n  position: absolute;\n  left: 50%;\n  top: 0;\n  transform: translate(-50%, -50%);\n  padding: .3em 1.2em;\n  border-radius: 4px;\n  background: var(--phb-toc-accent);\n  color: var(--phb-badge-ink);\n  font-weight: 700;\n  line-height: 1.5;\n  letter-spacing: .12em;\n  box-shadow: 0 2px 4px rgb(0 0 0 / .12);\n}\nbody .phb-toc-row {\n  display: flex;\n  align-items: baseline;\n  gap: .7em;\n  padding-block: .27em;\n  padding-inline-start: calc(var(--phb-depth, 0) * 1.35em);\n  line-height: 1.55;\n  break-inside: avoid;\n}\nbody .phb-toc-row::before {\n  content: "";\n  width: .36em;\n  height: .36em;\n  border: 1px solid currentColor;\n  flex: 0 0 auto;\n}\nbody .phb-toc-row[data-level="2"]::before,\nbody .phb-toc-row[data-level="3"]::before {\n  width: .2em;\n  height: .2em;\n  border-radius: 50%;\n}\nbody .phb-toc a {\n  color: inherit;\n  text-decoration: none;\n  background: none;\n  border: none;\n  padding: 0;\n}\nbody .phb-toc a::before,\nbody .phb-toc a::after {\n  content: none;\n}\nbody .phb-toc a:hover {\n  text-decoration: underline;\n}\nbody .phb-toc-leader {\n  flex: 1 1 auto;\n  min-width: 1em;\n  border-bottom: 1px dotted currentColor;\n  opacity: .35;\n}\nbody .phb-toc-page {\n  flex: 0 0 3.5ch;\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\nbody:not(.phb-export) .phb-toc-page,\nbody:not(.phb-export) .phb-toc-leader {\n  display: none;\n}\nbody .phb-anchor {\n  display: block;\n  height: 0;\n  margin: 0;\n  padding: 0;\n}\nbody a.an-ref,\nbody .markdown-preview-view a.an-ref {\n  color: var(--phb-thm,var(--text-accent,#247651));\n  white-space: normal;\n  cursor: pointer;\n  font-variant-numeric: tabular-nums;\n}\nbody a.an-ref::before,\nbody a.an-ref::after {\n  content: none;\n  display: none;\n}\nbody a.an-eqref {\n  color: inherit;\n  cursor: pointer;\n  text-decoration: none;\n}\nbody a.an-eqref:hover,\nbody a.an-eqref:focus-visible {\n  color: var(--text-accent);\n  text-decoration: underline;\n}\nbody .an-live-toc .phb-toc-row {\n  gap: .65em;\n}\nbody.an-active .callout[data-callout]:is([data-callout=definition], [data-callout=def]) {\n  --phb-accent: var(--an-color-def, var(--phb-def));\n  --an-title-color: var(--an-ink-def, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-def, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-def, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-def, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=theorem], [data-callout=thm]) {\n  --phb-accent: var(--an-color-thm, var(--phb-thm));\n  --an-title-color: var(--an-ink-thm, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-thm, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-thm, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-thm, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=lemma], [data-callout=lem]) {\n  --phb-accent: var(--an-color-lem, var(--phb-lem));\n  --an-title-color: var(--an-ink-lem, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-lem, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-lem, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-lem, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=proposition], [data-callout=prop], [data-callout=prp]) {\n  --phb-accent: var(--an-color-prop, var(--phb-prop));\n  --an-title-color: var(--an-ink-prop, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-prop, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-prop, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-prop, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=corollary], [data-callout=cor]) {\n  --phb-accent: var(--an-color-cor, var(--phb-cor));\n  --an-title-color: var(--an-ink-cor, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-cor, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-cor, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-cor, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=claim], [data-callout=clm]) {\n  --phb-accent: var(--an-color-claim, var(--phb-claim));\n  --an-title-color: var(--an-ink-claim, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-claim, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-claim, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-claim, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=example], [data-callout=ex], [data-callout=exa], [data-callout=exm]) {\n  --phb-accent: var(--an-color-example, var(--phb-example));\n  --an-title-color: var(--an-ink-example, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-example, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-example, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-example, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=proof], [data-callout=pf]) {\n  --an-title-color: var(--an-color-proof, var(--phb-text));\n}\nbody.an-active .callout[data-callout]:is([data-callout=remark], [data-callout=rem], [data-callout=rmk]) {\n  --an-title-color: var(--an-color-remark, var(--an-remark-color));\n}\nbody.an-active .callout[data-callout]:is([data-callout=axiom], [data-callout=axm]) {\n  --phb-accent: var(--an-color-axiom, var(--phb-thm));\n  --an-title-color: var(--an-ink-axiom, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-axiom, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-axiom, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-axiom, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=assumption], [data-callout=asm]) {\n  --phb-accent: var(--an-color-assumption, var(--phb-def));\n  --an-title-color: var(--an-ink-assumption, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-assumption, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-assumption, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-assumption, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=exercise], [data-callout=exr]) {\n  --phb-accent: var(--an-color-exercise, var(--phb-example));\n  --an-title-color: var(--an-ink-exercise, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-exercise, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-exercise, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-exercise, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=conjecture], [data-callout=cnj]) {\n  --phb-accent: var(--an-color-conjecture, var(--phb-claim));\n  --an-title-color: var(--an-ink-conjecture, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-conjecture, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-conjecture, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-conjecture, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=hypothesis], [data-callout=hyp]) {\n  --phb-accent: var(--an-color-hypothesis, var(--phb-thm));\n  --an-title-color: var(--an-ink-hypothesis, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-hypothesis, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-hypothesis, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-hypothesis, block);\n}\nbody.an-active .callout[data-callout]:is([data-callout=solution], [data-callout=sol]) {\n  --phb-accent: var(--an-color-solution, var(--phb-proof));\n  --an-title-color: var(--an-ink-solution, var(--phb-badge-ink));\n  --phb-symbol: var(--an-symbol-solution, var(--an-original-symbol));\n  --an-motif-color: var(--an-motif-color-solution, var(--phb-accent));\n  --an-motif-display: var(--an-motif-display-solution, block);\n}\nbody .callout.an-custom-environment {\n  --an-custom-fallback: var(--an-color-thm, var(--phb-thm));\n  --phb-motif-color: var(--an-custom-palette-motif-color, var(--phb-accent));\n  --phb-accent: var(--an-custom-palette-color, var(--an-custom-color-light, var(--an-custom-fallback)));\n  --phb-badge-ink: var(--an-custom-palette-ink, var(--an-custom-ink-light, var(--an-custom-default-ink, #fff)));\n  --phb-symbol: var(--an-custom-palette-symbol, none);\n  --an-motif-display: var(--an-custom-palette-motif-display, none);\n}\nbody .callout.an-custom-environment[data-an-style=def] {\n  --an-custom-fallback: var(--an-color-def, var(--phb-def));\n}\nbody .callout.an-custom-environment[data-an-style=lem] {\n  --an-custom-fallback: var(--an-color-lem, var(--phb-lem));\n}\nbody .callout.an-custom-environment[data-an-style=prop] {\n  --an-custom-fallback: var(--an-color-prop, var(--phb-prop));\n}\nbody .callout.an-custom-environment[data-an-style=cor] {\n  --an-custom-fallback: var(--an-color-cor, var(--phb-cor));\n}\nbody .callout.an-custom-environment[data-an-style=claim] {\n  --an-custom-fallback: var(--an-color-claim, var(--phb-claim));\n}\nbody .callout.an-custom-environment[data-an-style=example] {\n  --an-custom-fallback: var(--an-color-example, var(--phb-example));\n}\nbody .callout.an-custom-environment[data-an-style=remark] {\n  --an-custom-fallback: var(--phb-remark, var(--phb-def));\n}\nbody.theme-dark .callout.an-custom-environment {\n  --an-custom-default-ink: #18181b;\n  --phb-accent: var(--an-custom-palette-color, var(--an-custom-color-dark, var(--an-custom-fallback)));\n  --phb-badge-ink: var(--an-custom-palette-ink, var(--an-custom-ink-dark, var(--an-custom-default-ink, #fff)));\n}\nbody .callout.an-custom-environment[data-an-style=remark] > .callout-title {\n  color: var(--an-custom-palette-color, var(--an-custom-color-light, var(--an-color-remark, var(--an-remark-color)))) !important;\n}\nbody.theme-dark .callout.an-custom-environment[data-an-style=remark] > .callout-title {\n  color: var(--an-custom-palette-color, var(--an-custom-color-dark, var(--an-color-remark, var(--an-remark-color)))) !important;\n}\n';
@@ -73217,7 +74112,7 @@ var callouts_default = '/* @settings\nname: Academic Notes\nname.zh: \u6570\u5B6
 var academic_layout_default = 'body {\n  --an-layout-caption-size: .9em;\n  --an-layout-caption-gap: .55em;\n  --an-layout-image-gap: 1.25em;\n  --an-layout-subfigure-min: 12rem;\n  --an-layout-rule: var(--text-normal, #26352c);\n  --an-layout-rule-heavy: 1.6px;\n  --an-layout-rule-light: 1px;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) {\n  border-collapse: collapse !important;\n  border-spacing: 0 !important;\n  border-radius: 0;\n  border: 0 !important;\n  border-top: var(--an-layout-rule-heavy) solid var(--an-layout-rule) !important;\n  border-bottom: var(--an-layout-rule-heavy) solid var(--an-layout-rule) !important;\n  background: transparent !important;\n  box-shadow: none;\n  width: auto;\n  min-width: min(100%, 22rem);\n  max-width: 100%;\n  margin: 1.25em auto;\n  font-variant-numeric: tabular-nums;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) :is(th, td, tr, thead, tbody, tfoot) {\n  border: 0 !important;\n  border-radius: 0;\n  background: transparent !important;\n  box-shadow: none;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) thead {\n  border-bottom: var(--an-layout-rule-light) solid var(--an-layout-rule) !important;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) :is(th, td) {\n  padding: .5em .85em;\n  line-height: 1.5;\n  color: var(--text-normal, inherit) !important;\n  text-indent: 0;\n  overflow-wrap: anywhere;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) th {\n  font-weight: 650;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) table:not(.academic-keep-table-style table) :is(th, td):hover {\n  box-shadow: none !important;\n  background: transparent !important;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) {\n  --callout-blend-mode: normal;\n  display: flex;\n  flex-direction: column;\n  position: relative;\n  overflow: visible !important;\n  width: auto;\n  min-width: 0;\n  max-width: 100%;\n  margin: 1.5em 0 !important;\n  padding: 0 !important;\n  border: 0 !important;\n  border-radius: 0 !important;\n  background: transparent !important;\n  box-shadow: none;\n  color: var(--text-normal, inherit);\n  transform: none;\n  filter: none;\n  isolation: auto;\n  mix-blend-mode: normal;\n  box-sizing: border-box;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl])::before,\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl])::after {\n  content: none;\n  display: none;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-title {\n  position: static;\n  inset: auto;\n  display: var(--an-caption-display, flex) !important;\n  align-items: baseline;\n  justify-content: center;\n  order: 2;\n  width: auto;\n  max-width: 100%;\n  margin: var(--an-layout-caption-gap) 0 0 !important;\n  padding: 0 !important;\n  border: 0 !important;\n  border-radius: 0 !important;\n  background: transparent !important;\n  box-shadow: none;\n  color: var(--text-normal, inherit) !important;\n  text-align: center;\n  font: inherit;\n  font-size: var(--an-layout-caption-size);\n  line-height: 1.55;\n  white-space: normal;\n  overflow-wrap: anywhere;\n  transform: none;\n  text-shadow: none;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-title > .callout-icon {\n  display: none !important;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-title > .callout-title-inner {\n  display: block;\n  color: inherit;\n  font: inherit;\n  white-space: normal;\n  text-indent: 0;\n  padding: 0;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-content {\n  order: 1;\n  position: static;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--text-normal, inherit);\n  overflow: visible;\n  min-width: 0;\n  text-align: center;\n}\nbody .an-caption-label {\n  font-weight: 650;\n}\nbody .an-caption-label:not(:empty) + .an-caption-text:not(:empty)::before {\n  content: "\\2002";\n}\nbody .an-caption-text {\n  font-weight: 400;\n}\nbody .callout.an-captionless:not(.is-collapsible) > .callout-title,\nbody.phb-export .callout.an-captionless > .callout-title {\n  --an-caption-display: none;\n}\nbody :is(.an-media, [data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig], [data-callout=table], [data-callout=tbl]) > .callout-content > p {\n  margin: .35em 0;\n  text-indent: 0;\n  text-align: center !important;\n}\nbody .an-media .image-embed,\nbody .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .image-embed {\n  display: inline-block !important;\n  margin: 0 auto !important;\n  padding: 0;\n  min-width: 0;\n  max-width: 100%;\n  float: none !important;\n  background: transparent;\n  border: 0;\n  box-shadow: none;\n  vertical-align: top;\n}\nbody .an-media img,\nbody .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n  margin: 0 auto !important;\n  border: 0;\n  border-radius: 0;\n  box-shadow: none;\n  object-fit: contain;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=table], [data-callout=tbl]) > .callout-title {\n  order: 0;\n  margin: 0 0 var(--an-layout-caption-gap) !important;\n}\nbody .callout:is([data-callout=table], [data-callout=tbl]) table {\n  margin: 0 auto !important;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .callout:is([data-callout=figure], [data-callout=fig]) > .callout-content.an-figure-grid {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  align-items: flex-start;\n  gap: var(--an-layout-image-gap);\n}\nbody .an-figure-grid > :not(.an-subfigure-cell) {\n  flex: 0 0 100%;\n}\nbody .an-figure-grid > .an-subfigure-cell {\n  flex: 1 1 calc(50% - var(--an-layout-image-gap));\n  min-width: min(100%, var(--an-layout-subfigure-min));\n  max-width: 100%;\n  margin: 0;\n}\nbody :is(.markdown-preview-view, .markdown-source-view.mod-cm6, .markdown-rendered) .an-figure-grid .callout:is([data-callout=subfigure], [data-callout=subfig]) {\n  margin: 0 !important;\n}\nbody .an-figure-grid > .an-empty-anchor {\n  display: none;\n}\nbody .callout:is([data-callout=figure], [data-callout=fig]) {\n  container: an-figure / inline-size;\n}\nbody .callout:is(.an-columns-1, .an-columns-2, .an-columns-3, .an-columns-4) > .an-figure-grid {\n  --an-columns: 1;\n}\nbody .callout:is(.an-columns-1, .an-columns-2, .an-columns-3, .an-columns-4) > .an-figure-grid > .an-subfigure-cell {\n  flex: 0 0 calc((100% - (var(--an-columns) - 1) * var(--an-layout-image-gap)) / var(--an-columns));\n  min-width: 0;\n}\n@container an-figure (min-width: 26rem) {\n  body .callout:is(.an-columns-2, .an-columns-3, .an-columns-4) > .an-figure-grid {\n    --an-columns: 2;\n  }\n}\n@container an-figure (min-width: 39rem) {\n  body .callout.an-columns-3 > .an-figure-grid {\n    --an-columns: 3;\n  }\n}\n@container an-figure (min-width: 52rem) {\n  body .callout.an-columns-4 > .an-figure-grid {\n    --an-columns: 4;\n  }\n}\nbody .callout.an-uniform-height > .an-figure-grid .callout:is([data-callout=subfigure], [data-callout=subfig]) .image-embed {\n  width: 100% !important;\n  max-width: 100%;\n}\nbody .callout.an-uniform-height > .an-figure-grid .callout:is([data-callout=subfigure], [data-callout=subfig]) img {\n  width: auto !important;\n  height: min(var(--an-subfigure-height), calc((100cqw - (var(--an-columns) - 1) * var(--an-layout-image-gap)) / var(--an-columns) / var(--an-max-image-ratio, 1))) !important;\n  max-height: none;\n  object-fit: contain;\n  object-position: center;\n}\nbody :is(.markdown-preview-view, .markdown-source-view, .phb-chapter).academic-indent p {\n  text-indent: 2em;\n}\nbody .academic-indent :is(.callout, blockquote, li, td, th, figcaption, .phb-toc) p {\n  text-indent: 0;\n}\nbody :is(.markdown-preview-view, .markdown-source-view, .phb-chapter).academic-serif {\n  font-family:\n    "Latin Modern Roman",\n    "Times New Roman",\n    "Noto Serif CJK SC",\n    "Source Han Serif SC",\n    "Songti SC",\n    "SimSun",\n    serif;\n}\n@media print {\n  body .an-media {\n    break-inside: avoid;\n  }\n  body .an-media > .callout-title {\n    break-before: avoid;\n    break-after: auto;\n  }\n  body .an-table {\n    display: block !important;\n    break-inside: auto;\n  }\n  body .an-table > .callout-title {\n    break-before: auto;\n    break-after: avoid;\n  }\n  body .callout.an-media img {\n    max-height: 155mm;\n  }\n  body .an-figure-grid {\n    --an-layout-image-gap: 4mm;\n    gap: var(--an-layout-image-gap);\n  }\n  body .an-figure-grid > .an-subfigure-cell {\n    min-width: 0;\n    flex-basis: calc(50% - 4mm);\n  }\n  body :is(.markdown-preview-view, .markdown-rendered) table {\n    break-inside: auto;\n  }\n  body :is(.markdown-preview-view, .markdown-rendered) thead {\n    display: table-header-group;\n  }\n  body :is(.markdown-preview-view, .markdown-rendered) tr {\n    break-inside: avoid;\n  }\n  body :is(.markdown-preview-view, .markdown-rendered) :is(table, .an-media) {\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n}\nbody .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) > .callout-content:not(.an-figure-grid),\nbody .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) > .callout-content > p {\n  text-align: center !important;\n  text-align-last: center !important;\n  text-indent: 0 !important;\n}\nbody .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .image-embed {\n  justify-content: center;\n  text-align: center;\n}\nbody .callout:is([data-callout=figure], [data-callout=fig], [data-callout=\\56fe], [data-callout=subfigure], [data-callout=subfig], [data-callout=\\5b50\\56fe]) > .callout-content :is(.cm-line, .cm-embed-block):has(.image-embed) {\n  text-align: center !important;\n  text-align-last: center !important;\n  text-indent: 0 !important;\n  padding-inline: 0 !important;\n}\nbody .markdown-source-view.mod-cm6 .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) > .callout-content {\n  text-align: center !important;\n}\nbody .markdown-source-view.mod-cm6 .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .cm-content > .image-embed {\n  display: flex !important;\n  width: fit-content;\n  max-width: 100%;\n  margin-inline: auto !important;\n  justify-content: center;\n}\nbody .markdown-source-view.mod-cm6 .callout:is([data-callout=figure], [data-callout=fig], [data-callout=subfigure], [data-callout=subfig]) .image-wrapper {\n  position: relative;\n  max-width: 100%;\n  margin-inline: auto !important;\n}\n';
 
 // src/styles/document.css
-var document_default2 = 'html {\n  font-size: 16px;\n  background: var(--phb-page-background, white);\n}\nbody.phb-export {\n  display: block !important;\n  position: static !important;\n  width: auto !important;\n  height: auto !important;\n  min-height: 0 !important;\n  margin: 0 !important;\n  padding: 0 !important;\n  overflow: visible !important;\n  background: var(--phb-surface, #fff) !important;\n  color: var(--phb-text, #24372e) !important;\n  font-family: var(--font-text, "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif);\n  font-size: 11pt;\n  line-height: 1.7;\n  -webkit-print-color-adjust: exact;\n  print-color-adjust: exact;\n}\nbody.phb-export *,\nbody.phb-export *::before,\nbody.phb-export *::after {\n  animation: none !important;\n  transition: none !important;\n  caret-color: transparent !important;\n}\nbody.phb-export #phb-document {\n  display: block !important;\n  position: static !important;\n  width: 174mm !important;\n  max-width: none !important;\n  height: auto !important;\n  padding: 0 !important;\n  margin: 0 auto !important;\n  overflow: visible !important;\n  font-size: inherit;\n  line-height: inherit;\n}\nbody.phb-export :is(.markdown-preview-view, .markdown-preview-sizer, .markdown-rendered, .phb-chapter) {\n  min-height: 0 !important;\n  max-height: none !important;\n  height: auto !important;\n  overflow: visible !important;\n  contain: none !important;\n  content-visibility: visible !important;\n}\nbody.phb-export .phb-chapter {\n  display: block;\n}\nbody.phb-export :is(p, li) {\n  line-height: 1.7;\n}\nbody.phb-export p {\n  margin: .65em 0;\n}\nbody.phb-export :is(h1, h2, h3, h4, h5, h6) {\n  position: relative !important;\n  break-after: avoid !important;\n  text-shadow: none !important;\n  transform: none !important;\n}\nbody.phb-export h1 {\n  font-size: 1.9em;\n  line-height: 1.4;\n  margin: 1.1em 0 .8em;\n}\nbody.phb-export h2 {\n  font-size: 1.4em;\n  margin: 1.1em 0 .7em;\n}\nbody.phb-export h3 {\n  font-size: 1.16em;\n  margin: 1em 0 .5em;\n}\nbody.phb-export pre {\n  white-space: pre-wrap !important;\n  overflow-wrap: anywhere;\n}\nbody.phb-export :is(.math-block, .phb-math[data-display=true]) {\n  display: block;\n  text-align: center;\n  margin: .7em 0;\n  text-indent: 0;\n}\nbody.phb-export .phb-math mjx-container {\n  margin: 0 !important;\n}\nbody.phb-export mjx-container[display=true] {\n  display: block !important;\n  max-width: 100%;\n  overflow: visible !important;\n}\nbody.phb-export :is(.math-block, .phb-math) {\n  overflow: visible !important;\n}\nbody.phb-export .phb-math-error {\n  border: 2px solid #c00;\n  padding: .5em;\n}\nbody.phb-export .phb-chapter-kicker {\n  font-size: 9pt;\n  font-weight: 600;\n  letter-spacing: .16em;\n  color: var(--phb-thm);\n  margin: 1em 0;\n}\nbody.phb-export .phb-book-title {\n  text-align: center;\n  margin-top: 1.5em;\n}\nbody.phb-export .phb-book-subtitle {\n  text-align: center;\n  color: var(--text-muted,#66776c);\n}\nbody.phb-export .phb-frontmatter {\n  padding-top: 5mm;\n}\nbody.phb-export #phb-document .phb-probe {\n  position: absolute;\n  top: 0;\n  left: 0;\n  display: block;\n  width: 2px;\n  height: 2px;\n  font-size: 1px;\n  line-height: 1px;\n  padding: 0;\n  margin: 0;\n  border: 0;\n  opacity: 1;\n  color: var(--phb-surface, #fff);\n  background: none;\n  z-index: 1;\n}\nbody.phb-export #phb-document .phb-probe::before,\nbody.phb-export #phb-document .phb-probe::after {\n  content: none;\n}\nbody.phb-export .heading-collapse-indicator,\nbody.phb-export .callout-fold {\n  display: none !important;\n}\nbody.phb-export .callout-title {\n  max-width: 100% !important;\n}\nbody.phb-export .callout-content:not(.an-figure-grid) {\n  display: block !important;\n}\nbody.phb-export .callout-content li::before {\n  display: none !important;\n}\nbody.phb-export .callout-content ul,\nbody.phb-export .callout-content ol {\n  padding-left: 1.6em;\n}\nbody.phb-export img {\n  max-width: 100%;\n  max-height: 220mm;\n  object-fit: contain;\n}\nbody.phb-export .phb-toc {\n  font-size: 10.5pt;\n}\n@media screen {\n  body.phb-export {\n    padding: 12mm !important;\n  }\n  body.phb-export .phb-frontmatter ~ .phb-chapter {\n    margin-top: 3em;\n  }\n}\n@media print {\n  @page {\n    size: A4;\n    margin: 18mm 18mm 20mm;\n  }\n  body.phb-export .phb-frontmatter ~ .phb-chapter {\n    break-before: page;\n  }\n  body.phb-export .phb-chapter > :first-child {\n    margin-top: 0 !important;\n  }\n  body.phb-export .callout:not(.an-media) {\n    break-inside: auto;\n  }\n  body.phb-export .callout[data-phb-keep=true] {\n    break-inside: avoid !important;\n  }\n  body.phb-export .callout[data-phb-long=true] {\n    break-inside: auto !important;\n  }\n  body.phb-export .callout[data-phb-long=true]::after {\n    display: none !important;\n  }\n  body.phb-export :is(p, li) {\n    orphans: 2;\n    widows: 2;\n  }\n  body.phb-export .phb-toc-title {\n    break-after: avoid;\n  }\n  body.phb-export .phb-toc {\n    break-after: page;\n  }\n  body.phb-export .phb-callout-wrap[data-phb-keep=true] {\n    break-inside: avoid;\n  }\n  body.phb-export .phb-callout-wrap[data-phb-keep=false] {\n    break-inside: auto;\n  }\n  body.phb-export :is(.math-block, .phb-math[data-display=true], mjx-container[display=true]) {\n    break-inside: avoid !important;\n  }\n  body.phb-export tr {\n    break-inside: avoid;\n  }\n  body.phb-export .callout.an-print-figure {\n    display: block !important;\n  }\n  body.phb-export :is(.an-print-figure, .an-print-image, img) {\n    break-inside: avoid;\n  }\n  body.phb-export .an-print-figure > :is(.callout-title, .an-diagram-caption) {\n    break-before: avoid;\n  }\n  body.phb-export .an-print-figure.an-print-oversized {\n    break-inside: auto;\n  }\n}\nbody.phb-export mjx-assistive-mml {\n  display: none !important;\n}\nbody.phb-export .phb-callout-wrap {\n  display: block;\n  padding-top: .95em;\n  margin: .85em 0 1.25em;\n  break-inside: auto;\n  box-sizing: border-box;\n}\nbody.phb-export .phb-callout-wrap > .callout[data-callout] {\n  margin: 0 !important;\n}\n@page {\n  size: A4;\n  margin: 18mm 18mm 20mm;\n  background: var(--phb-page-background, white);\n}\n.phb-glyph-cache {\n  position: absolute;\n  width: 0;\n  height: 0;\n  overflow: hidden;\n}\nbody.phb-export #phb-document .an-float-block {\n  position: relative;\n}\nbody.phb-export #phb-document p.an-float-block > .phb-probe.an-float-end {\n  position: relative;\n  display: inline-block;\n  top: auto;\n  left: auto;\n  width: 1px;\n  height: 1px;\n  margin-left: -1px;\n  vertical-align: baseline;\n}\nbody.phb-export #phb-document .an-float-figure > .phb-probe.an-float-end {\n  top: auto;\n  bottom: 0;\n}\n';
+var document_default2 = 'html {\n  font-size: 16px;\n  background: var(--phb-page-background, white);\n}\nbody.phb-export {\n  display: block !important;\n  position: static !important;\n  width: auto !important;\n  height: auto !important;\n  min-height: 0 !important;\n  margin: 0 !important;\n  padding: 0 !important;\n  overflow: visible !important;\n  background: var(--phb-surface, #fff) !important;\n  color: var(--phb-text, #24372e) !important;\n  font-family: var(--font-text, "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif);\n  font-size: 11pt;\n  line-height: 1.7;\n  -webkit-print-color-adjust: exact;\n  print-color-adjust: exact;\n}\nbody.phb-export *,\nbody.phb-export *::before,\nbody.phb-export *::after {\n  animation: none !important;\n  transition: none !important;\n  caret-color: transparent !important;\n}\nbody.phb-export #phb-document {\n  display: block !important;\n  position: static !important;\n  width: 174mm !important;\n  max-width: none !important;\n  height: auto !important;\n  padding: 0 !important;\n  margin: 0 auto !important;\n  overflow: visible !important;\n  font-size: inherit;\n  line-height: inherit;\n}\nbody.phb-export :is(.markdown-preview-view, .markdown-preview-sizer, .markdown-rendered, .phb-chapter) {\n  min-height: 0 !important;\n  max-height: none !important;\n  height: auto !important;\n  overflow: visible !important;\n  contain: none !important;\n  content-visibility: visible !important;\n}\nbody.phb-export .phb-chapter {\n  display: block;\n}\nbody.phb-export :is(p, li) {\n  line-height: 1.7;\n}\nbody.phb-export p {\n  margin: .65em 0;\n}\nbody.phb-export :is(h1, h2, h3, h4, h5, h6) {\n  position: relative !important;\n  break-after: avoid !important;\n  text-shadow: none !important;\n  transform: none !important;\n}\nbody.phb-export h1 {\n  font-size: 1.9em;\n  line-height: 1.4;\n  margin: 1.1em 0 .8em;\n}\nbody.phb-export h2 {\n  font-size: 1.4em;\n  margin: 1.1em 0 .7em;\n}\nbody.phb-export h3 {\n  font-size: 1.16em;\n  margin: 1em 0 .5em;\n}\nbody.phb-export pre {\n  white-space: pre-wrap !important;\n  overflow-wrap: anywhere;\n}\nbody.phb-export :is(.math-block, .phb-math[data-display=true]) {\n  display: block;\n  text-align: center;\n  margin: .7em 0;\n  text-indent: 0;\n}\nbody.phb-export .phb-math mjx-container {\n  margin: 0 !important;\n}\nbody.phb-export mjx-container[display=true] {\n  display: block !important;\n  max-width: 100%;\n  overflow: visible !important;\n}\nbody.phb-export :is(.math-block, .phb-math) {\n  overflow: visible !important;\n}\nbody.phb-export .phb-math-error {\n  border: 2px solid #c00;\n  padding: .5em;\n}\nbody.phb-export .phb-chapter-kicker {\n  font-size: 9pt;\n  font-weight: 600;\n  letter-spacing: .16em;\n  color: var(--phb-thm);\n  margin: 1em 0;\n}\nbody.phb-export .phb-book-title {\n  text-align: center;\n  margin-top: 1.5em;\n}\nbody.phb-export .phb-book-subtitle {\n  text-align: center;\n  color: var(--text-muted,#66776c);\n}\nbody.phb-export .phb-frontmatter {\n  padding-top: 5mm;\n}\nbody.phb-export #phb-document .phb-probe {\n  position: absolute;\n  top: 0;\n  left: 0;\n  display: block;\n  width: 2px;\n  height: 2px;\n  font-size: 1px;\n  line-height: 1px;\n  padding: 0;\n  margin: 0;\n  border: 0;\n  opacity: 1;\n  color: var(--phb-surface, #fff);\n  background: none;\n  z-index: 1;\n}\nbody.phb-export #phb-document .phb-probe::before,\nbody.phb-export #phb-document .phb-probe::after {\n  content: none;\n}\nbody.phb-export #phb-document .an-probe-host {\n  position: relative;\n}\nbody.phb-export #phb-document .phb-probe.an-probe-end {\n  top: auto;\n  bottom: 0;\n}\nbody.phb-export .heading-collapse-indicator,\nbody.phb-export .callout-fold {\n  display: none !important;\n}\nbody.phb-export .callout-title {\n  max-width: 100% !important;\n}\nbody.phb-export .callout-content:not(.an-figure-grid) {\n  display: block !important;\n}\nbody.phb-export .callout-content li::before {\n  display: none !important;\n}\nbody.phb-export .callout-content ul,\nbody.phb-export .callout-content ol {\n  padding-left: 1.6em;\n}\nbody.phb-export img {\n  max-width: 100%;\n  max-height: 220mm;\n  object-fit: contain;\n}\nbody.phb-export .phb-toc {\n  font-size: 10.5pt;\n}\n@media screen {\n  body.phb-export {\n    padding: 12mm !important;\n  }\n  body.phb-export .phb-frontmatter ~ .phb-chapter {\n    margin-top: 3em;\n  }\n}\n@media print {\n  body.phb-export .an-index-caption {\n    position: relative;\n  }\n  body.phb-export .an-media-lists .phb-toc-row a .an-caption-label {\n    margin-inline-end: .4em;\n  }\n  body.phb-export .an-media-lists :is(.callout-icon, .callout-fold) {\n    display: none;\n  }\n  body.phb-export .phb-callout-wrap[data-phb-keep=true]:has(> .an-algorithm) {\n    display: flow-root;\n  }\n  body.phb-export .an-media-lists .phb-toc {\n    break-after: auto;\n  }\n  body.phb-export .an-media-lists {\n    break-after: page;\n  }\n  body.phb-export .phb-toc-row {\n    break-inside: avoid;\n  }\n  body.phb-export .callout:not(.an-media) > .callout-title {\n    break-after: avoid-page;\n  }\n  body.phb-export .callout:not(.an-media) > .callout-content > :first-child {\n    break-before: avoid-page;\n  }\n  body.phb-export :is([data-an-type=proof], [data-callout=proof], [data-callout=pf]) > .callout-content > p:last-child {\n    widows: 2;\n    orphans: 2;\n  }\n  body.phb-export .an-kp-qed > .an-kp-line:last-child {\n    break-inside: avoid-page;\n    break-before: avoid-page;\n  }\n  @page {\n    size: A4;\n    margin: 18mm 18mm 20mm;\n  }\n  body.phb-export .phb-frontmatter ~ .phb-chapter {\n    break-before: page;\n  }\n  body.phb-export .phb-chapter > :first-child {\n    margin-top: 0 !important;\n  }\n  body.phb-export .callout:not(.an-media) {\n    break-inside: auto;\n  }\n  body.phb-export .callout[data-phb-keep=true] {\n    break-inside: avoid !important;\n  }\n  body.phb-export .callout[data-phb-long=true] {\n    break-inside: auto !important;\n  }\n  body.phb-export .callout[data-phb-long=true]::after {\n    display: none !important;\n  }\n  body.phb-export :is(p, li) {\n    orphans: 2;\n    widows: 2;\n  }\n  body.phb-export .phb-toc-title {\n    break-after: avoid;\n  }\n  body.phb-export .phb-toc {\n    break-after: page;\n  }\n  body.phb-export .phb-callout-wrap[data-phb-keep=true] {\n    break-inside: avoid;\n  }\n  body.phb-export .phb-callout-wrap[data-phb-keep=false] {\n    break-inside: auto;\n  }\n  body.phb-export :is(.math-block, .phb-math[data-display=true], mjx-container[display=true]) {\n    break-inside: avoid !important;\n  }\n  body.phb-export tr {\n    break-inside: avoid;\n  }\n  body.phb-export .callout.an-print-figure {\n    display: block !important;\n  }\n  body.phb-export :is(.an-print-figure, .an-print-image, img) {\n    break-inside: avoid;\n  }\n  body.phb-export .an-print-figure > :is(.callout-title, .an-diagram-caption) {\n    break-before: avoid;\n  }\n  body.phb-export .an-print-figure.an-print-oversized {\n    break-inside: auto;\n  }\n}\nbody.phb-export mjx-assistive-mml {\n  display: none !important;\n}\nbody.phb-export .phb-callout-wrap {\n  display: block;\n  padding-top: .95em;\n  margin: .85em 0 1.25em;\n  break-inside: auto;\n  box-sizing: border-box;\n}\nbody.phb-export .phb-callout-wrap > .callout[data-callout] {\n  margin: 0 !important;\n}\n@page {\n  size: A4;\n  margin: 18mm 18mm 20mm;\n  background: var(--phb-page-background, white);\n}\n.phb-glyph-cache {\n  position: absolute;\n  width: 0;\n  height: 0;\n  overflow: hidden;\n}\nbody.phb-export #phb-document .an-float-block {\n  position: relative;\n}\nbody.phb-export #phb-document p.an-float-block > .phb-probe.an-float-end {\n  position: relative;\n  display: inline-block;\n  top: auto;\n  left: auto;\n  width: 1px;\n  height: 1px;\n  margin-left: -1px;\n  vertical-align: baseline;\n}\nbody.phb-export #phb-document .an-float-figure > .phb-probe.an-float-end {\n  top: auto;\n  bottom: 0;\n}\n';
 
 // src/main.ts
 var sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
@@ -73226,7 +74121,7 @@ function safeFolder(value) {
   const raw = (typeof value === "string" ? value : "").trim().replace(/\\/g, "/");
   if (!raw || raw.startsWith("/") || /^[A-Za-z]:/.test(raw) || raw.split("/").some((p) => p === "..") || /[<>:"|?*\x00-\x1f]/.test(raw))
     throw new Error(t("\u5BFC\u51FA\u76EE\u5F55\u987B\u4E3A\u5E93\u5185\u76F8\u5BF9\u8DEF\u5F84\uFF0C\u4E0D\u5141\u8BB8 .. \u6216\u7EDD\u5BF9\u8DEF\u5F84\u3002"));
-  return (0, import_obsidian16.normalizePath)(raw);
+  return (0, import_obsidian19.normalizePath)(raw);
 }
 function dataUrl(blob) {
   return new Promise((resolve, reject) => {
@@ -73236,9 +74131,10 @@ function dataUrl(blob) {
     r.readAsDataURL(blob);
   });
 }
-var AcademicNotes = class extends import_obsidian16.Plugin {
+var AcademicNotes = class extends import_obsidian19.Plugin {
   constructor() {
     super(...arguments);
+    this.knowledge = new Knowledge(this);
     this.errors = [];
     this.graph = null;
     this.revision = 0;
@@ -73307,6 +74203,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
     this.addCommand({ id: "export-current", name: t("\u5BFC\u51FA\u5F53\u524D\u7B14\u8BB0\u4E3A HTML \u5FEB\u7167"), callback: () => this.exportActive(false, false) });
     this.addCommand({ id: "export-book", name: t("\u6309 phb-book \u6E05\u5355\u5BFC\u51FA HTML \u5FEB\u7167"), callback: () => this.exportActive(true, false) });
     this.addCommand({ id: "diagnostics", name: t("\u68C0\u67E5\u63D2\u4EF6\u72B6\u6001\u4E0E\u5BFC\u51FA\u73AF\u5883"), callback: () => this.diagnostics() });
+    this.knowledge.start();
     this.addCommand({ id: "check-references", name: t("\u68C0\u67E5\u5B66\u672F\u5F15\u7528"), callback: () => new ReferenceAuditModal(this).open() });
     this.addCommand({ id: "edit-book-manifest", name: t("\u65B0\u5EFA\u6216\u7F16\u8F91\u5408\u8BA2\u672C\u6E05\u5355"), callback: () => new BookPicker(this).open() });
     this.addCommand({ id: "create-academic-index", name: t("\u751F\u6210\u5B66\u672F\u7D22\u5F15\u7B14\u8BB0"), callback: () => new CatalogModal(this).open() });
@@ -73323,7 +74220,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
     } });
     this.addCommand({ id: "refresh", name: t("\u91CD\u5EFA\u5B9A\u7406\u516C\u5F0F\u7D22\u5F15\u5E76\u5237\u65B0\u5F15\u7528"), callback: () => {
       this.parsed.clear();
-      this.rebuild().then(() => new import_obsidian16.Notice(t("\u7D22\u5F15\u5DF2\u91CD\u5EFA\u3002"))).catch((e) => this.fail(t("\u91CD\u5EFA\u7D22\u5F15"), e));
+      this.rebuild().then(() => new import_obsidian19.Notice(t("\u7D22\u5F15\u5DF2\u91CD\u5EFA\u3002"))).catch((e) => this.fail(t("\u91CD\u5EFA\u7D22\u5F15"), e));
     } });
     this.addCommand({ id: "rename-reference-label", name: t("\u91CD\u547D\u540D\u5B66\u672F\u6807\u7B7E"), callback: () => {
       void this.rebuild().then(() => new RenameReferencePicker(this).open()).catch((e) => this.fail(t("\u91CD\u547D\u540D\u5B66\u672F\u6807\u7B7E"), e));
@@ -73372,19 +74269,20 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       this.scheduleIndex();
     }));
     this.registerEvent(this.app.vault.on("create", (file) => {
-      if (file instanceof import_obsidian16.TFile && file.extension === "md" && this.included(file)) this.scheduleIndex();
+      if (file instanceof import_obsidian19.TFile && file.extension === "md" && this.included(file)) this.scheduleIndex();
     }));
     this.registerEvent(this.app.vault.on("delete", (file) => {
-      if (file instanceof import_obsidian16.TFile && file.extension === "md") this.scheduleIndex();
+      if (file instanceof import_obsidian19.TFile && file.extension === "md") this.scheduleIndex();
     }));
     this.registerEvent(this.app.vault.on("rename", (file, oldPath) => {
       const newPath = file.path;
-      if (file instanceof import_obsidian16.TFile && file.extension !== "md") return;
+      if (file instanceof import_obsidian19.TFile && file.extension !== "md") return;
       this.catalogRenameQueue = this.catalogRenameQueue.then(async () => {
+        await this.knowledge.renamed(oldPath, newPath);
         if (this.settings.maintainReferencePaths) await maintainRenamedPaths(this, oldPath, newPath);
         await renameCatalogSources(this, oldPath, newPath);
       }).catch((e) => this.fail(t("\u7EF4\u62A4\u6539\u540D\u5F15\u7528"), e));
-      if (!(file instanceof import_obsidian16.TFile) || file.extension === "md") {
+      if (!(file instanceof import_obsidian19.TFile) || file.extension === "md") {
         this.graphKey = "";
         this.scheduleIndex();
       }
@@ -73458,7 +74356,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
   }
   fail(where, error) {
     this.recordError(where, error);
-    new import_obsidian16.Notice(t("{0}\u5931\u8D25\uFF1A{1}\n\u53EF\u8FD0\u884C\u201C\u68C0\u67E5\u63D2\u4EF6\u72B6\u6001\u4E0E\u5BFC\u51FA\u73AF\u5883\u201D\u3002", where, error instanceof Error ? error.message : String(error)), 13e3);
+    new import_obsidian19.Notice(t("{0}\u5931\u8D25\uFF1A{1}\n\u53EF\u8FD0\u884C\u201C\u68C0\u67E5\u63D2\u4EF6\u72B6\u6001\u4E0E\u5BFC\u51FA\u73AF\u5883\u201D\u3002", where, error instanceof Error ? error.message : String(error)), 13e3);
   }
   async saveSettings() {
     await this.saveData(this.settings);
@@ -73469,7 +74367,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
   togglePreviewPause() {
     this.previewPaused = !this.previewPaused;
     for (const view of this.editorViews) this.refreshEditor(view, ++this.revision);
-    new import_obsidian16.Notice(t(this.previewPaused ? "\u5DF2\u6682\u505C\u672C\u6B21\u4F1A\u8BDD\u7684\u5B9E\u65F6\u9884\u89C8\u589E\u5F3A\uFF1B\u9605\u8BFB\u4E0E\u5BFC\u51FA\u4E0D\u53D7\u5F71\u54CD\u3002" : "\u5DF2\u6062\u590D\u5B9E\u65F6\u9884\u89C8\u589E\u5F3A\u3002"));
+    new import_obsidian19.Notice(t(this.previewPaused ? "\u5DF2\u6682\u505C\u672C\u6B21\u4F1A\u8BDD\u7684\u5B9E\u65F6\u9884\u89C8\u589E\u5F3A\uFF1B\u9605\u8BFB\u4E0E\u5BFC\u51FA\u4E0D\u53D7\u5F71\u54CD\u3002" : "\u5DF2\u6062\u590D\u5B9E\u65F6\u9884\u89C8\u589E\u5F3A\u3002"));
   }
   /** Never dispatch while an IME composition is active: the host commits it on compositionend. */
   refreshEditor(view, revision) {
@@ -73514,26 +74412,31 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
   applyAppearance() {
     if (!this.active)
       return;
-    const b = document.body, dark = b.classList.contains("theme-dark"), profile = selectedPalette(this.settings, dark ? "dark" : "light"), palette = basePalette(this.settings, profile);
-    if (b.dataset.anProfile !== profile) b.dataset.anProfile = profile;
-    if (b.dataset.anPalette !== palette)
-      b.dataset.anPalette = palette;
+    const b3 = document.body, dark = b3.classList.contains("theme-dark"), profile = selectedPalette(this.settings, dark ? "dark" : "light"), palette = basePalette(this.settings, profile);
+    if (b3.dataset.anProfile !== profile) b3.dataset.anProfile = profile;
+    if (b3.dataset.anPalette !== palette)
+      b3.dataset.anPalette = palette;
     const set = (c, v) => {
-      if (b.classList.contains(c) !== v)
-        b.classList.toggle(c, v);
+      if (b3.classList.contains(c) !== v)
+        b3.classList.toggle(c, v);
     };
     set("an-active", true);
     set("an-prose-indent", !!this.settings.paragraphIndent);
     set("an-match-paragraph-spacing", !!(this.settings.kpReading && this.settings.kpLivePreview));
     set("phb-neutral-body", !!this.settings.neutralBody);
     set("phb-no-motif", !!this.settings.hideMotif);
-    const values = paletteValues(this.settings, dark ? "dark" : "light");
+    const values = { ...paletteValues(this.settings, dark ? "dark" : "light"), ...typographyValues(this.settings.typography) };
+    this.appearanceBefore.classes ??= {};
+    for (const [key2, cls] of [["--an-prose-font", "an-text-font"], ["--an-prose-height", "an-text-leading"], ["--an-math-size", "an-math-scale"]]) {
+      if (!Object.hasOwn(this.appearanceBefore.classes, cls)) this.appearanceBefore.classes[cls] = b3.classList.contains(cls);
+      set(cls, !!values[key2]);
+    }
     const keys = /* @__PURE__ */ new Set([...appearanceVariables, ...Object.keys(values), ...Object.keys(this.appearanceBefore.variables), ...Object.keys(appearanceRoles(this.settings)).flatMap((role2) => ["color", "ink", "motif-color", "symbol", "motif-display"].map((part) => `--an-${part}-${role2}`))]);
     for (const key2 of keys) {
-      if (!Object.hasOwn(this.appearanceBefore.variables, key2)) this.appearanceBefore.variables[key2] = [b.style.getPropertyValue(key2), b.style.getPropertyPriority(key2)];
+      if (!Object.hasOwn(this.appearanceBefore.variables, key2)) this.appearanceBefore.variables[key2] = [b3.style.getPropertyValue(key2), b3.style.getPropertyPriority(key2)];
       if (values[key2]) {
-        if (b.style.getPropertyValue(key2) !== values[key2]) b.style.setProperty(key2, values[key2]);
-      } else if (b.style.getPropertyValue(key2)) b.style.removeProperty(key2);
+        if (b3.style.getPropertyValue(key2) !== values[key2]) b3.style.setProperty(key2, values[key2]);
+      } else if (b3.style.getPropertyValue(key2)) b3.style.removeProperty(key2);
     }
   }
   scheduleIndex() {
@@ -73566,13 +74469,13 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       this.dirty = /* @__PURE__ */ new Map();
       const metrics = { files: 0, parsed: 0, reused: 0, read: 0, refreshed: 0, durationMs: 0, graphRebuilt: false };
       const graphKey = JSON.stringify(Object.keys(engine_default.DEFAULTS).map((key2) => this.settings[key2]));
-      const renderKey = JSON.stringify([graphKey, this.settings.livePreview, this.settings.kpReading, this.settings.kpLivePreview, this.settings.paragraphIndent, this.previewPaused]);
+      const renderKey = JSON.stringify([graphKey, this.settings.livePreview, this.settings.kpReading, this.settings.kpLivePreview, this.settings.paragraphIndent, this.previewPaused, this.settings.proofTools, this.settings.typography, this.settings.excludedDependencies, this.settings.pendingProofs]);
       let changed = !this.graph || graphKey !== this.graphKey;
       const files = this.app.vault.getMarkdownFiles().filter((f) => this.included(f)), notes = [];
       metrics.files = files.length;
       const open = /* @__PURE__ */ new Map();
       for (const leaf of this.app.workspace.getLeavesOfType("markdown")) {
-        if (leaf.view instanceof import_obsidian16.MarkdownView && leaf.view.file && leaf.view.getMode() === "source")
+        if (leaf.view instanceof import_obsidian19.MarkdownView && leaf.view.file && leaf.view.getMode() === "source")
           open.set(leaf.view.file.path, leaf.view.editor.getValue());
       }
       for (let i = 0; i < files.length; i++) {
@@ -73616,9 +74519,21 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       }
       for (const note of notes) this.patchNoteBlocks(note);
       const affected = /* @__PURE__ */ new Set(), allViews = renderKey !== this.renderKey;
+      if (changed || allViews) this.knowledge?.rebuild();
       for (const note of notes) {
         const labels = JSON.stringify([
-          note.records.map((r) => [r.key, r.id, r.number, r.referenced, r.rowNumbers, r.rowTags]),
+          note.records.map((r) => [
+            r.key,
+            r.id,
+            r.number,
+            r.referenced,
+            r.rowNumbers,
+            r.rowTags,
+            this.knowledge?.data.proofs.get(r)?.map((proof) => [proof.path, proof.line]),
+            this.knowledge?.data.needs.get(r)?.length,
+            this.knowledge?.data.references.get(r),
+            this.knowledge?.data.proves.get(r)?.line
+          ]),
           note.refs.map((r) => {
             const key2 = r.block;
             return [r.targetPath, r.target && engine_default.refText(r.target, this.settings, key2), r.target ? r.target.rowNumbers?.[key2] ?? null : null];
@@ -73672,7 +74587,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
    */
   patchNoteBlocks(note) {
     const file = this.app.vault.getAbstractFileByPath(note.path);
-    if (!(file instanceof import_obsidian16.TFile))
+    if (!(file instanceof import_obsidian19.TFile))
       return;
     const cache = this.app.metadataCache.getFileCache(file);
     if (!cache)
@@ -73750,10 +74665,11 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       traceLayout(el, "reading.render");
       const n = this.graph?.notes.get(ctx.sourcePath);
       if (n) renderFragment(el, n, this.graph, (node) => ctx.getSectionInfo(node) || ctx.getSectionInfo(el));
+      if (n) this.knowledge?.decorate(el, ctx.sourcePath);
       void showCatalogStatus(this, el, ctx).catch((e) => this.recordError(t("\u68C0\u67E5\u7D22\u5F15\u72B6\u6001"), e));
       layout2?.refresh();
     };
-    class Reader extends import_obsidian16.MarkdownRenderChild {
+    class Reader extends import_obsidian19.MarkdownRenderChild {
       constructor(el2, owner) {
         super(el2);
         this.owner = owner;
@@ -73806,28 +74722,28 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
   }
   async renderToc(el, ctx, depth) {
     const hs = (this.app.metadataCache.getCache(ctx.sourcePath)?.headings || []).filter((h) => h.level <= depth);
-    const list = hs.filter((h, i) => i !== 0 || h.level !== 1), entries = list.map((h, i) => ({ id: "an-toc-" + i, title: h.heading, level: h.level }));
+    const list2 = hs.filter((h, i) => i !== 0 || h.level !== 1), entries = list2.map((h, i) => ({ id: "an-toc-" + i, title: h.heading, level: h.level }));
     const nav = document_default.makeToc(el.ownerDocument, entries);
     nav.classList.add("an-live-toc");
     nav.querySelectorAll(".phb-toc-page,.phb-toc-leader").forEach((e) => e.remove());
     [...nav.querySelectorAll("[data-phb-target]")].forEach((a, i) => {
-      a.href = "#" + encodeURIComponent(list[i].heading);
+      a.href = "#" + encodeURIComponent(list2[i].heading);
       a.addEventListener("click", (e) => {
         e.preventDefault();
-        void this.app.workspace.openLinkText(ctx.sourcePath + "#" + list[i].heading, ctx.sourcePath);
+        void this.app.workspace.openLinkText(ctx.sourcePath + "#" + list2[i].heading, ctx.sourcePath);
       });
     });
     if (el.tagName === "P")
       el.replaceWith(nav);
     else
       el.replaceChildren(nav);
-    const child = new import_obsidian16.MarkdownRenderChild(nav);
+    const child = new import_obsidian19.MarkdownRenderChild(nav);
     ctx.addChild(child);
     const links = [...nav.querySelectorAll("[data-phb-target]")];
     for (let i = 0; i < links.length; i++) {
       const a = links[i];
       a.replaceChildren();
-      await import_obsidian16.MarkdownRenderer.render(this.app, list[i].heading, a, ctx.sourcePath, child);
+      await import_obsidian19.MarkdownRenderer.render(this.app, list2[i].heading, a, ctx.sourcePath, child);
       if (a.firstElementChild?.tagName === "P")
         a.replaceChildren(...a.firstElementChild.childNodes);
     }
@@ -73837,27 +74753,27 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
     if (!file)
       return;
     const note = engine_default.parse(file.path, editor.getValue(), {}, this.settings), line = editor.getCursor().line;
-    const r = note.records.filter((r2) => r2.line <= line && r2.endLine >= line).sort((a, b) => b.line - a.line)[0];
+    const r = note.records.filter((r2) => r2.line <= line && r2.endLine >= line).sort((a, b3) => b3.line - a.line)[0];
     if (!r) {
-      new import_obsidian16.Notice(t("\u8BF7\u628A\u5149\u6807\u653E\u5230 $$ \u516C\u5F0F\u5757\u6216\u5B9A\u7406\u3001figure\u3001subfigure\u3001table callout \u5185\u3002"));
+      new import_obsidian19.Notice(t("\u8BF7\u628A\u5149\u6807\u653E\u5230 $$ \u516C\u5F0F\u5757\u6216\u5B9A\u7406\u3001figure\u3001subfigure\u3001table callout \u5185\u3002"));
       return;
     }
     if (r.id) {
-      new import_obsidian16.Notice(t("\u8BE5\u5757\u5DF2\u6709 ID\uFF1A^") + r.id);
+      new import_obsidian19.Notice(t("\u8BE5\u5757\u5DF2\u6709 ID\uFF1A^") + r.id);
       return;
     }
     const insertion = labelInsertion(editor.getValue(), r, this.settings), id2 = insertion.id;
     editor.replaceRange(insertion.text, { line: r.endLine, ch: note.lines[r.endLine].length });
     this.scheduleIndex();
-    new import_obsidian16.Notice(t("\u5DF2\u6DFB\u52A0 ^{0}\uFF1B\u53EF\u7528 [[#^{0}]] \u5F15\u7528\u3002", id2));
+    new import_obsidian19.Notice(t("\u5DF2\u6DFB\u52A0 ^{0}\uFF1B\u53EF\u7528 [[#^{0}]] \u5F15\u7528\u3002", id2));
   }
   async openRecord(rec, newLeaf = false) {
     const file = this.app.vault.getAbstractFileByPath(rec.path);
-    if (!(file instanceof import_obsidian16.TFile))
+    if (!(file instanceof import_obsidian19.TFile))
       throw new Error(t("\u5F15\u7528\u76EE\u6807\u6587\u4EF6\u4E0D\u5B58\u5728\uFF1A") + rec.path);
     const leaf = this.app.workspace.getLeaf(newLeaf ? "tab" : false);
     await leaf.openFile(file, { active: true, eState: { line: rec.line } });
-    if (leaf.view instanceof import_obsidian16.MarkdownView) {
+    if (leaf.view instanceof import_obsidian19.MarkdownView) {
       leaf.view.setEphemeralState({ line: rec.line });
       if (leaf.view.getMode() === "source") {
         const from = { line: rec.line, ch: 0 };
@@ -73872,45 +74788,45 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       return this.app.workspace.openLinkText(raw, sourcePath, newLeaf);
     return this.openRecord(rec, newLeaf);
   }
-  async openReferenceLabel(label3, sourcePath, newLeaf = false) {
-    const rec = this.graph?.resolveLabel(label3, sourcePath);
+  async openReferenceLabel(label4, sourcePath, newLeaf = false) {
+    const rec = this.graph?.resolveLabel(label4, sourcePath);
     if (rec)
       return this.openRecord(rec, newLeaf);
   }
   followEquationReference(event) {
     const link2 = event.target?.closest?.("[data-an-eqref]"), host = link2?.closest("[data-an-path]");
-    const label3 = link2?.dataset.anEqref, path = host?.dataset.anPath;
-    if (!label3 || !path)
+    const label4 = link2?.dataset.anEqref, path = host?.dataset.anPath;
+    if (!label4 || !path)
       return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    void this.openReferenceLabel(label3, path, !!(event.ctrlKey || event.metaKey)).catch((error) => this.fail(t("\u6253\u5F00\u516C\u5F0F\u5F15\u7528"), error));
+    void this.openReferenceLabel(label4, path, !!(event.ctrlKey || event.metaKey)).catch((error) => this.fail(t("\u6253\u5F00\u516C\u5F0F\u5F15\u7528"), error));
   }
   makeReference(record, sourcePath) {
     const target = record.path === sourcePath ? "" : record.path.replace(/\.md$/i, "");
     return "[[" + target + "#^" + record.id + "]]";
   }
-  async insertReference(editor, file, target, from = editor.getCursor("from"), to = editor.getCursor("to"), command, label3) {
-    const format = (r) => command ? this.makeLatexReference(r, file.path, command, label3) : this.makeReference({ ...r, id: label3 || r.id }, file.path);
+  async insertReference(editor, file, target, from = editor.getCursor("from"), to = editor.getCursor("to"), command, label4) {
+    const format = (r) => command ? this.makeLatexReference(r, file.path, command, label4) : this.makeReference({ ...r, id: label4 || r.id }, file.path);
     const initial = editor.getValue(), start = editor.posToOffset(from), end = editor.posToOffset(to);
     const original = this.graph?.notes.get(target.path)?.source;
     const targetFile = this.app.vault.getAbstractFileByPath(target.path);
-    if (original === void 0 || !(targetFile instanceof import_obsidian16.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
+    if (original === void 0 || !(targetFile instanceof import_obsidian19.TFile)) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u4E0D\u5B58\u5728"));
     let resolved;
     const update = (source) => {
       resolved = currentRecord(source, original, target, this.settings);
-      if (label3 && (!resolved.ids.includes(label3) || engine_default.parse(target.path, source, {}, this.settings).blocks.get(label3)?.from !== resolved.from)) throw new Error(t("\u76EE\u6807\u5757\u6807\u7B7E\u91CD\u590D"));
+      if (label4 && (!resolved.ids.includes(label4) || engine_default.parse(target.path, source, {}, this.settings).blocks.get(label4)?.from !== resolved.from)) throw new Error(t("\u76EE\u6807\u5757\u6807\u7B7E\u91CD\u590D"));
       const insertion = resolved.id ? void 0 : labelInsertion(source, resolved, this.settings);
       if (insertion) resolved = { ...resolved, id: insertion.id, ids: [insertion.id] };
       const edits = insertion ? [{ from: insertion.at, to: insertion.at, text: insertion.text }] : [];
       if (target.path === file.path) edits.push({ from: start, to: end, text: format(resolved) });
-      for (const edit of edits.sort((a, b) => b.from - a.from)) source = source.slice(0, edit.from) + edit.text + source.slice(edit.to);
+      for (const edit of edits.sort((a, b3) => b3.from - a.from)) source = source.slice(0, edit.from) + edit.text + source.slice(edit.to);
       return source;
     };
     if (target.path === file.path) replaceBuffer(editor, update(initial));
     else {
       await editNote(this, targetFile, update);
-      const attached = this.app.workspace.getLeavesOfType("markdown").some((leaf) => leaf.view instanceof import_obsidian16.MarkdownView && leaf.view.editor === editor && leaf.view.file?.path === file.path);
+      const attached = this.app.workspace.getLeavesOfType("markdown").some((leaf) => leaf.view instanceof import_obsidian19.MarkdownView && leaf.view.editor === editor && leaf.view.file?.path === file.path);
       if (!attached || editor.getValue() !== initial) throw new Error(t("\u76EE\u6807\u6807\u7B7E\u5DF2\u51C6\u5907\u597D\uFF0C\u4F46\u5F53\u524D\u7B14\u8BB0\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u63D2\u5165\u5F15\u7528\u3002"));
       editor.replaceRange(format({ ...resolved, path: targetFile.path }), from, to);
     }
@@ -73918,15 +74834,15 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
     this.dirty.set(file.path, true);
     this.scheduleIndex();
   }
-  makeLatexReference(record, sourcePath, command = "eqref", label3) {
+  makeLatexReference(record, sourcePath, command = "eqref", label4) {
     const target = record.path === sourcePath ? "" : record.path.replace(/\.md$/i, "") + "#^";
-    return "\\" + command + "{" + target + (label3 || record.id) + "}";
+    return "\\" + command + "{" + target + (label4 || record.id) + "}";
   }
   targets(labelledOnly = true) {
     return this.graph ? [...this.graph.notes.values()].flatMap((n) => n.records.filter((r) => !labelledOnly || r.id).flatMap((r) => r.rowGroups ? [.../* @__PURE__ */ new Set([...r.id ? [r.id] : [], ...r.rowGroups.flat()])].filter((id2) => n.blocks.get(id2) === r).map((id2) => ({ ...r, id: id2 })) : [r])) : [];
   }
   pluginDir() {
-    return this.manifest.dir || (0, import_obsidian16.normalizePath)(this.app.vault.configDir + "/plugins/" + this.manifest.id);
+    return this.manifest.dir || (0, import_obsidian19.normalizePath)(this.app.vault.configDir + "/plugins/" + this.manifest.id);
   }
   async mkdir(folder) {
     let p = "";
@@ -73938,7 +74854,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
   }
   async resolveSelection(isBook, sourceFile) {
     const file = sourceFile || this.app.workspace.getActiveFile();
-    if (!(file instanceof import_obsidian16.TFile) || file.extension !== "md")
+    if (!(file instanceof import_obsidian19.TFile) || file.extension !== "md")
       throw new Error(t("\u8BF7\u5148\u6253\u5F00\u4E00\u7BC7 Markdown \u7B14\u8BB0\u3002"));
     const source = noteEditor(this, file)?.getValue() ?? await this.app.vault.cachedRead(file);
     const fm = frontmatter(source).data;
@@ -73954,7 +74870,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
         throw new Error(t("\u7AE0\u8282\u8DEF\u5F84\u683C\u5F0F\u4E0D\u6B63\u786E\u3002"));
       const path = raw.replace(/^\[\[|\]\]$/g, "").split("|")[0];
       const f = this.app.vault.getAbstractFileByPath(path) || this.app.metadataCache.getFirstLinkpathDest(path, file.path);
-      if (!(f instanceof import_obsidian16.TFile) || f.extension !== "md")
+      if (!(f instanceof import_obsidian19.TFile) || f.extension !== "md")
         throw new Error(t("\u627E\u4E0D\u5230\u7AE0\u8282\uFF1A") + path);
       if (seen.has(f.path))
         throw new Error(t("\u91CD\u590D\u7AE0\u8282\uFF1A") + f.path);
@@ -73975,11 +74891,11 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
   }
   async exportSelection(selection, pdf = true) {
     if (pdf && !Obs2.Platform.isDesktopApp) {
-      new import_obsidian16.Notice(t("PDF \u5BFC\u51FA\u4EC5\u5728 Obsidian \u684C\u9762\u7248\u53EF\u7528\u3002"));
+      new import_obsidian19.Notice(t("PDF \u5BFC\u51FA\u4EC5\u5728 Obsidian \u684C\u9762\u7248\u53EF\u7528\u3002"));
       return;
     }
     if (this.busy) {
-      new import_obsidian16.Notice(t("\u5DF2\u6709\u5BFC\u51FA\u4EFB\u52A1\u6B63\u5728\u8FD0\u884C\u3002"));
+      new import_obsidian19.Notice(t("\u5DF2\u6709\u5BFC\u51FA\u4EFB\u52A1\u6B63\u5728\u8FD0\u884C\u3002"));
       return;
     }
     if (selection.options.book) {
@@ -73990,7 +74906,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
         return;
       }
       if (this.busy) {
-        new import_obsidian16.Notice(t("\u5DF2\u6709\u5BFC\u51FA\u4EFB\u52A1\u6B63\u5728\u8FD0\u884C\u3002"));
+        new import_obsidian19.Notice(t("\u5DF2\u6709\u5BFC\u51FA\u4EFB\u52A1\u6B63\u5728\u8FD0\u884C\u3002"));
         return;
       }
     }
@@ -74007,26 +74923,32 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       await this.rebuild();
       log.line(t("\u6B63\u5728\u5B8C\u6574\u6E32\u67D3\u6240\u9009\u7AE0\u8282\u2026"));
       check();
-      const snapshot = await this.snapshot(selection, log, controller.signal);
+      const snapshot = await this.snapshot(selection, log, controller.signal, pdf);
       check();
-      log.line(t("HTML \u5FEB\u7167\u5DF2\u4FDD\u5B58\uFF1A") + snapshot);
+      const extras = this.settings.pdfArtifacts;
+      const saveSnapshot = async () => {
+        await this.app.vault.adapter.write(snapshot.path, snapshot.html);
+        if (!pdf || extras === "all") await this.app.vault.adapter.write(snapshot.path + ".report.json", JSON.stringify(snapshot.meta, null, 2));
+        log.line(t("HTML \u5FEB\u7167\u5DF2\u4FDD\u5B58\uFF1A") + snapshot.path);
+      };
       if (pdf) {
-        const out = snapshot.replace(/\.phb\.html$/, ".pdf");
+        const out = snapshot.path.replace(/\.phb\.html$/, ".pdf");
         try {
-          const html = await this.app.vault.adapter.read(snapshot);
-          const result = await exportPdf(html, (line) => log.line(line), controller.signal, void 0, { mode: this.settings.pdfFloatMode, maxRounds: this.settings.pdfFloatMaxRounds, kp: this.settings.kpPdf });
+          const result = await exportPdf(snapshot.html, (line) => log.line(line), controller.signal, void 0, { mode: this.settings.pdfFloatMode, maxRounds: this.settings.pdfFloatMaxRounds, kp: this.settings.kpPdf, footer: this.settings.pdfFooter, review: this.settings.pdfReview });
+          if (this.settings.pdfReview && !await reviewPdf(this.app, result.report, controller.signal)) controller.abort();
           if (!this.active)
             throw new Error(t("\u63D2\u4EF6\u5DF2\u505C\u7528\u3002"));
           check();
           await this.app.vault.adapter.writeBinary(out, new Uint8Array(result.bytes).buffer);
-          await this.app.vault.adapter.write(out.replace(/\.pdf$/, ".report.json"), JSON.stringify(result.report, null, 2));
+          if (extras === "html" || extras === "all") await saveSnapshot();
+          if (extras === "all" || extras === "report") await this.app.vault.adapter.write(out.replace(/\.pdf$/, ".report.json"), JSON.stringify(result.report, null, 2));
           this.lastPdfExport = { status: "success", time: (/* @__PURE__ */ new Date()).toISOString(), output: out, report: result.report };
           log.line(t("\u5DF2\u5B8C\u6210\uFF1A") + out);
-          new import_obsidian16.Notice(t("PDF \u5DF2\u4FDD\u5B58\uFF1A") + out, 1e4);
+          new import_obsidian19.Notice(t("PDF \u5DF2\u4FDD\u5B58\uFF1A") + out, 1e4);
           if (this.settings.openPdf) {
             for (let i = 0; i < 15; i++) {
               const f = this.app.vault.getAbstractFileByPath(out);
-              if (f instanceof import_obsidian16.TFile) {
+              if (f instanceof import_obsidian19.TFile) {
                 await this.app.workspace.getLeaf("tab").openFile(f);
                 break;
               }
@@ -74036,8 +74958,10 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
         } finally {
           this.pdfJobs.delete(controller);
         }
-      } else
-        new import_obsidian16.Notice(t("HTML \u5FEB\u7167\u5DF2\u4FDD\u5B58\uFF1A") + snapshot);
+      } else {
+        await saveSnapshot();
+        new import_obsidian19.Notice(t("HTML \u5FEB\u7167\u5DF2\u4FDD\u5B58\uFF1A") + snapshot.path);
+      }
       log.done();
     } catch (e) {
       if (controller.signal.aborted) {
@@ -74059,7 +74983,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
   exportSource(note, graph2) {
     const replacements = [];
     for (const eq of note.equations) {
-      const tex = engine_default.taggedTex(eq, (label3) => graph2.resolveLabel(label3, note.path), true);
+      const tex = engine_default.taggedTex(eq, (label4) => graph2.resolveLabel(label4, note.path), true);
       if ((eq.manual || eq.multiTag) && tex === (eq.tex || ""))
         continue;
       const q = engine_default.quote(note.lines[eq.line]).prefix;
@@ -74067,16 +74991,16 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       replacements.push({ from: eq.from, to: eq.to, text: math });
     }
     for (const math of note.inlineMath || []) {
-      const tex = engine_default.referenceTex(math.tex, (label3) => graph2.resolveLabel(label3, note.path), true);
+      const tex = engine_default.referenceTex(math.tex, (label4) => graph2.resolveLabel(label4, note.path), true);
       if (tex !== math.tex) replacements.push({ from: math.from, to: math.to, text: "$" + tex + "$" });
     }
     for (const r of note.refs)
       if (!r.embed && r.target && (!this.settings.respectAliases || r.alias === null) && r.syntax === "wiki") {
-        const label3 = engine_default.refText(r.target, graph2.settings, r.block).replace(/\|/g, "\\|").replace(/\]/g, "");
-        replacements.push({ from: r.from, to: r.to, text: "[[" + r.raw + "|" + label3 + "]]" });
+        const label4 = engine_default.refText(r.target, graph2.settings, r.block).replace(/\|/g, "\\|").replace(/\]/g, "");
+        replacements.push({ from: r.from, to: r.to, text: "[[" + r.raw + "|" + label4 + "]]" });
       }
     let text = note.source;
-    for (const r of replacements.sort((a, b) => b.from - a.from))
+    for (const r of replacements.sort((a, b3) => b3.from - a.from))
       text = text.slice(0, r.from) + r.text + text.slice(r.to);
     text = text.replace(/^([ \t]*)(`{3,}|~{3,})[ \t]*(?:toc|academic-toc)[ \t]*\r?\n[\s\S]*?^\1\2[ \t]*$/gim, "[toc]");
     text = text.replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---\s*\r?\n/, "");
@@ -74094,13 +75018,13 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       }
       if (fence)
         return raw;
-      const q = engine_default.quote(raw), b = q.body.match(/^\s*\^([\w-]+)\s*$/);
-      if (b)
-        return q.prefix + '<span class="phb-anchor" data-phb-block="' + b[1] + '"></span>';
+      const q = engine_default.quote(raw), b3 = q.body.match(/^\s*\^([\w-]+)\s*$/);
+      if (b3)
+        return q.prefix + '<span class="phb-anchor" data-phb-block="' + b3[1] + '"></span>';
       return raw.replace(/^([ \t]*(?:>[ \t]*)+\[!(?:proof|pf)(?:\|[^\]]*)?\][+-]?)(?=\[\[)/i, "$1 ");
     }).join("\n");
   }
-  async snapshot({ files, options }, log, signal) {
+  async snapshot({ files, options }, log, signal, forPdf = false) {
     const check = () => {
       if (signal?.aborted) throw new Error(t("\u5BFC\u51FA\u5DF2\u53D6\u6D88\u3002"));
     };
@@ -74132,12 +75056,12 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       for (const ref of n.refs)
         if (!ref.target)
           warnings.push(t("{0}:{1} \u5F15\u7528\u76EE\u6807\u672A\u7EB3\u5165\u672C\u6B21\u5BFC\u51FA\u6216\u4E0D\u53EF\u89E3\u6790\uFF1A{2}", n.path, ref.line + 1, ref.raw));
-    const doc = this.app.workspace.getActiveViewOfType(import_obsidian16.MarkdownView)?.containerEl.ownerDocument || document;
+    const doc = this.app.workspace.getActiveViewOfType(import_obsidian19.MarkdownView)?.containerEl.ownerDocument || document;
     const stage = doc.win.createEl("main");
     stage.id = "phb-document";
     stage.className = "phb-export-stage markdown-preview-view markdown-rendered";
     doc.body.appendChild(stage);
-    const component = new import_obsidian16.Component();
+    const component = new import_obsidian19.Component();
     component.load();
     try {
       for (let i = 0; i < files.length; i++) {
@@ -74151,7 +75075,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
           if (typeof c === "string" && /^[A-Za-z_][A-Za-z0-9_-]*$/.test(c))
             section.classList.add(c);
         stage.appendChild(section);
-        await import_obsidian16.MarkdownRenderer.render(this.app, this.exportSource(note, graph2), section, f.path, component);
+        await import_obsidian19.MarkdownRenderer.render(this.app, this.exportSource(note, graph2), section, f.path, component);
         await Obs2.finishRenderMath();
         await waitForTikz(section, 6e4, () => this.active && !signal?.aborted);
         check();
@@ -74176,7 +75100,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
         }
         const consumed = /* @__PURE__ */ new Set();
         for (const rec of note.callouts) {
-          const box = boxes.find((b) => !consumed.has(b) && (engine_default.canon(b.dataset.callout, this.settings) || engine_default.mediaCanon(b.dataset.callout)) === rec.key);
+          const box = boxes.find((b3) => !consumed.has(b3) && (engine_default.canon(b3.dataset.callout, this.settings) || engine_default.mediaCanon(b3.dataset.callout)) === rec.key);
           if (box) {
             consumed.add(box);
             if (rec.kind === "algorithm") algorithmRecord(box, rec, this.settings.algorithmLineNumbers, engine_default.labelName("algorithm", this.settings));
@@ -74232,7 +75156,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       stage.querySelectorAll(".an-uniform-height").forEach(updateFigureImageRatio);
       if (stage.querySelector('[data-mml-node="merror"],mjx-merror'))
         throw new Error(t("\u68C0\u6D4B\u5230\u6570\u5B66\u6E32\u67D3\u9519\u8BEF\uFF0C\u5DF2\u505C\u6B62 PDF \u5BFC\u51FA\uFF1B\u8BF7\u5148\u68C0\u67E5\u539F\u516C\u5F0F\u3002"));
-      const opts = { ...options, preNumbered: true, toc: true }, meta = { ...opts, ...document_default.prepare(stage, opts), nativeSnapshot: true, numberingMode: options.book ? this.settings.exportNumbering : "note", targets: notes.flatMap((n) => n.records.flatMap((r) => r.ids.filter((id2) => n.blocks.get(id2) === r).map((id2) => ({ path: r.path, block: id2, kind: r.kind, number: engine_default.referenceNumber(r, id2), reference: engine_default.refText(r, graph2.settings, id2) })))) };
+      const opts = { ...options, preNumbered: true, toc: true, mediaLists: forPdf && this.settings.pdfLists }, meta = { ...opts, ...document_default.prepare(stage, opts), nativeSnapshot: true, numberingMode: options.book ? this.settings.exportNumbering : "note", targets: notes.flatMap((n) => n.records.flatMap((r) => r.ids.filter((id2) => n.blocks.get(id2) === r).map((id2) => ({ path: r.path, block: id2, kind: r.kind, number: engine_default.referenceNumber(r, id2), reference: engine_default.refText(r, graph2.settings, id2) })))) };
       meta.warnings.push(...warnings);
       const svg = doc.win.createSvg("svg"), defs = doc.win.createSvg("defs");
       svg.appendChild(defs);
@@ -74248,7 +75172,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
           }
         }
       });
-      const baseCss = callouts_default + "\n" + academic_layout_default + "\n" + diagrams_default + "\n" + typography_default + "\n" + algorithms_default, printCss = document_default2;
+      const baseCss = callouts_default + "\n" + academic_layout_default + "\n" + diagrams_default + "\n" + typography_default + "\n" + algorithms_default, printCss = document_default2 + (forPdf ? printRules({ header: this.settings.pdfHeader, duplex: this.settings.pdfDuplex }, meta.title, files.map((f) => f.title)) : "");
       let css2 = this.settings.captureTheme ? await this.collectCss(doc, meta.warnings, signal) : baseCss;
       const bodyStyle = doc.defaultView.getComputedStyle(doc.body), variables = [...bodyStyle].filter((k) => k.startsWith("--")).map((k) => `${k}:${bodyStyle.getPropertyValue(k)};`).join("");
       const classes = [...doc.body.classList].filter((c) => !["is-mobile", "is-phone"].includes(c)).join(" ") + " phb-export";
@@ -74265,9 +75189,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       const safe = String(options.title || "Book").replace(/[<>:"/\\|?*\x00-\x1f]/g, "_").slice(0, 80), stamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-");
       const path = folder + "/" + safe + "-" + stamp + ".phb.html";
       check();
-      await this.app.vault.adapter.write(path, html);
-      await this.app.vault.adapter.write(path + ".report.json", JSON.stringify(meta, null, 2));
-      return path;
+      return { path, html, meta };
     } finally {
       component.unload();
       stage.remove();
@@ -74317,7 +75239,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
         const src = img.closest(".image-embed")?.getAttribute("src") || img.getAttribute("data-src");
         const path = img.closest(".phb-chapter")?.dataset.path || "";
         const file = src && this.app.metadataCache.getFirstLinkpathDest(src, path);
-        if (!(file instanceof import_obsidian16.TFile))
+        if (!(file instanceof import_obsidian19.TFile))
           throw new Error(t("\u65E0\u6CD5\u5D4C\u5165\u56FE\u7247\uFF1A") + (src || url));
         const bytes = await this.app.vault.readBinary(file);
         const mime = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", svg: "image/svg+xml", webp: "image/webp", gif: "image/gif" }[file.extension];
@@ -74382,10 +75304,11 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
           continue;
         }
         let text = rule.cssText;
-        const pattern = /url\((?:"([^"]*)"|'([^']*)'|([^)]*))\)/g;
+        const pattern = /url\((?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|([^)]*))\)/g;
         let out = "", from = 0;
         for (const m of text.matchAll(pattern)) {
           const url = (m[1] || m[2] || m[3] || "").trim();
+          if (/^(?:data:|#)/i.test(url)) continue;
           out += text.slice(from, m.index) + 'url("' + (await resource(url, sheet.href)).replace(/"/g, "%22") + '")';
           from = m.index + m[0].length;
         }
@@ -74402,21 +75325,21 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
     const write = this.layoutWrite.catch(() => {
     }).then(async () => {
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing && !(existing instanceof import_obsidian16.TFile)) throw new Error(t("\u8BCA\u65AD\u8DEF\u5F84\u88AB\u6587\u4EF6\u5939\u5360\u7528\u3002"));
-      const file = existing instanceof import_obsidian16.TFile ? existing : await this.app.vault.create(path, content);
+      if (existing && !(existing instanceof import_obsidian19.TFile)) throw new Error(t("\u8BCA\u65AD\u8DEF\u5F84\u88AB\u6587\u4EF6\u5939\u5360\u7528\u3002"));
+      const file = existing instanceof import_obsidian19.TFile ? existing : await this.app.vault.create(path, content);
       if (existing) await this.app.vault.modify(file, content);
       if (await this.app.vault.read(file) !== content) throw new Error(t("\u8BCA\u65AD\u6587\u4EF6\u5199\u5165\u540E\u6821\u9A8C\u5931\u8D25\u3002"));
     });
     this.layoutWrite = write;
     return write;
   }
-  async startLayoutDiagnostics(view = this.app.workspace.getActiveViewOfType(import_obsidian16.MarkdownView)) {
+  async startLayoutDiagnostics(view = this.app.workspace.getActiveViewOfType(import_obsidian19.MarkdownView)) {
     if (this.layoutDiagnostics?.running) {
-      new import_obsidian16.Notice(t("\u6392\u7248\u8BCA\u65AD\u6B63\u5728\u8BB0\u5F55\u3002"));
+      new import_obsidian19.Notice(t("\u6392\u7248\u8BCA\u65AD\u6B63\u5728\u8BB0\u5F55\u3002"));
       return;
     }
     if (!view) {
-      new import_obsidian16.Notice(t("\u8BF7\u5148\u6253\u5F00\u9700\u8981\u68C0\u67E5\u7684\u7B14\u8BB0\u3002"));
+      new import_obsidian19.Notice(t("\u8BF7\u5148\u6253\u5F00\u9700\u8981\u68C0\u67E5\u7684\u7B14\u8BB0\u3002"));
       return;
     }
     const folder = safeFolder(this.settings.exportFolder);
@@ -74441,7 +75364,7 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       },
       onFinish: (report) => {
         void this.saveLayoutDiagnostics(report, path).then(() => {
-          if (this.active) new import_obsidian16.Notice(t("\u6392\u7248\u8BCA\u65AD\u5DF2\u4FDD\u5B58\uFF1A") + path, 15e3);
+          if (this.active) new import_obsidian19.Notice(t("\u6392\u7248\u8BCA\u65AD\u5DF2\u4FDD\u5B58\uFF1A") + path, 15e3);
         }).catch((e) => this.fail(t("\u6392\u7248\u4E0E\u6EDA\u52A8\u8BCA\u65AD"), e));
       }
     });
@@ -74453,18 +75376,18 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       recorder.stop();
       throw e;
     }
-    new import_obsidian16.Notice(t("\u5DF2\u5F00\u59CB\u8BB0\u5F55 90 \u79D2\uFF1B\u8BF7\u590D\u73B0\u65AD\u884C\u6216\u6ED1\u52A8\u5F02\u5E38\u3002\u6BCF 15 \u79D2\u4FDD\u5B58\uFF0C\u7ED3\u675F\u540E\u81EA\u52A8\u505C\u6B62\u3002") + "\n" + path, 14e3);
+    new import_obsidian19.Notice(t("\u5DF2\u5F00\u59CB\u8BB0\u5F55 90 \u79D2\uFF1B\u8BF7\u590D\u73B0\u65AD\u884C\u6216\u6ED1\u52A8\u5F02\u5E38\u3002\u6BCF 15 \u79D2\u4FDD\u5B58\uFF0C\u7ED3\u675F\u540E\u81EA\u52A8\u505C\u6B62\u3002") + "\n" + path, 14e3);
   }
   async stopLayoutDiagnostics() {
     if (!this.layoutDiagnostics || !this.layoutDiagnosticPath) {
-      new import_obsidian16.Notice(t("\u5C1A\u672A\u5F00\u59CB\u6392\u7248\u8BCA\u65AD\u3002"));
+      new import_obsidian19.Notice(t("\u5C1A\u672A\u5F00\u59CB\u6392\u7248\u8BCA\u65AD\u3002"));
       return;
     }
     await this.saveLayoutDiagnostics(this.layoutDiagnostics.stop(), this.layoutDiagnosticPath);
-    new import_obsidian16.Notice(t("\u6392\u7248\u8BCA\u65AD\u5DF2\u4FDD\u5B58\uFF1A") + this.layoutDiagnosticPath, 15e3);
+    new import_obsidian19.Notice(t("\u6392\u7248\u8BCA\u65AD\u5DF2\u4FDD\u5B58\uFF1A") + this.layoutDiagnosticPath, 15e3);
   }
   async diagnostics() {
-    const diagnosticView = this.app.workspace.getActiveViewOfType(import_obsidian16.MarkdownView);
+    const diagnosticView = this.app.workspace.getActiveViewOfType(import_obsidian19.MarkdownView);
     const result = {
       plugin: this.manifest.name,
       version: this.manifest.version,
@@ -74478,37 +75401,37 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       typography: diagnosticView ? visibleTypographyStatus(diagnosticView.containerEl, { reading: this.settings.kpReading, live: this.settings.kpLivePreview, paused: this.previewPaused }) : [],
       layoutDiagnostics: { running: !!this.layoutDiagnostics?.running, output: this.layoutDiagnosticPath || null }
     };
-    const modal = new import_obsidian16.Modal(this.app);
+    const modal = new import_obsidian19.Modal(this.app);
     modal.titleEl.setText(t("Academic Notes \u8BCA\u65AD"));
     modal.contentEl.createEl("p", { text: t("\u6392\u7248\u72B6\u6001\uFF1Aoptimized = KP \u5DF2\u751F\u6548\uFF1Bediting / selection = \u4FDD\u7559\u539F\u751F\u7F16\u8F91\u6216\u9009\u533A\uFF1Bunsupported-content / unsupported-style = \u5185\u5BB9\u6216\u6837\u5F0F\u4E0D\u652F\u6301\uFF1Blimit = \u8FBE\u5230\u5904\u7406\u4E0A\u9650\uFF1Bcannot-fit = \u65E0\u6CD5\u5B89\u5168\u6392\u6EE1\uFF1Bnot-run = \u5C1A\u672A\u5904\u7406\uFF1Bdisabled / paused = \u5DF2\u5173\u95ED\u6216\u4E34\u65F6\u6682\u505C\u3002") });
-    new import_obsidian16.Setting(modal.contentEl).setName(t("\u5B9E\u65F6\u9884\u89C8\u589E\u5F3A")).setDesc(t("\u9047\u5230\u7F16\u8F91\u6216\u6EDA\u52A8\u5F02\u5E38\u65F6\uFF0C\u53EF\u4E34\u65F6\u6682\u505C\u63D2\u4EF6\u7684\u7F16\u8F91\u89C6\u56FE\u589E\u5F3A\uFF1B\u4E0D\u4FEE\u6539\u5DF2\u4FDD\u5B58\u7684\u8BBE\u7F6E\u3002")).addButton((b) => b.setButtonText(t(this.previewPaused ? "\u6062\u590D\u589E\u5F3A" : "\u4E34\u65F6\u6682\u505C")).onClick(() => {
+    new import_obsidian19.Setting(modal.contentEl).setName(t("\u5B9E\u65F6\u9884\u89C8\u589E\u5F3A")).setDesc(t("\u9047\u5230\u7F16\u8F91\u6216\u6EDA\u52A8\u5F02\u5E38\u65F6\uFF0C\u53EF\u4E34\u65F6\u6682\u505C\u63D2\u4EF6\u7684\u7F16\u8F91\u89C6\u56FE\u589E\u5F3A\uFF1B\u4E0D\u4FEE\u6539\u5DF2\u4FDD\u5B58\u7684\u8BBE\u7F6E\u3002")).addButton((b3) => b3.setButtonText(t(this.previewPaused ? "\u6062\u590D\u589E\u5F3A" : "\u4E34\u65F6\u6682\u505C")).onClick(() => {
       this.togglePreviewPause();
       modal.close();
     }));
     const pre = modal.contentEl.createEl("pre", { text: JSON.stringify(result, null, 2) });
     pre.classList.add("an-diagnostics");
-    new import_obsidian16.Setting(modal.contentEl).setName(t("\u6392\u7248\u4E0E\u6EDA\u52A8\u8BCA\u65AD")).setDesc(t("\u4EC5\u8BB0\u5F55\u5C3A\u5BF8\u3001\u6837\u5F0F\u548C\u4E8B\u4EF6\u8BA1\u6570\uFF0C\u4E0D\u8BB0\u5F55\u7B14\u8BB0\u6587\u5B57\u3001\u516C\u5F0F\u6E90\u7801\u6216\u6587\u4EF6\u540D\u300290 \u79D2\u540E\u81EA\u52A8\u505C\u6B62\uFF0C\u6BCF 15 \u79D2\u4FDD\u5B58\u5230\u5E93\u5185\u5BFC\u51FA\u76EE\u5F55\u3002")).addButton((b) => b.setButtonText(t("\u5F00\u59CB\u8BB0\u5F55")).onClick(() => {
+    new import_obsidian19.Setting(modal.contentEl).setName(t("\u6392\u7248\u4E0E\u6EDA\u52A8\u8BCA\u65AD")).setDesc(t("\u4EC5\u8BB0\u5F55\u5C3A\u5BF8\u3001\u6837\u5F0F\u548C\u4E8B\u4EF6\u8BA1\u6570\uFF0C\u4E0D\u8BB0\u5F55\u7B14\u8BB0\u6587\u5B57\u3001\u516C\u5F0F\u6E90\u7801\u6216\u6587\u4EF6\u540D\u300290 \u79D2\u540E\u81EA\u52A8\u505C\u6B62\uFF0C\u6BCF 15 \u79D2\u4FDD\u5B58\u5230\u5E93\u5185\u5BFC\u51FA\u76EE\u5F55\u3002")).addButton((b3) => b3.setButtonText(t("\u5F00\u59CB\u8BB0\u5F55")).onClick(() => {
       modal.close();
       void this.startLayoutDiagnostics(diagnosticView).catch((e) => this.fail(t("\u6392\u7248\u4E0E\u6EDA\u52A8\u8BCA\u65AD"), e));
-    })).addButton((b) => b.setButtonText(t("\u505C\u6B62\u5E76\u4FDD\u5B58")).onClick(() => {
+    })).addButton((b3) => b3.setButtonText(t("\u505C\u6B62\u5E76\u4FDD\u5B58")).onClick(() => {
       modal.close();
       void this.stopLayoutDiagnostics().catch((e) => this.fail(t("\u6392\u7248\u4E0E\u6EDA\u52A8\u8BCA\u65AD"), e));
-    })).addButton((b) => b.setButtonText(t("\u67E5\u770B\u8BB0\u5F55")).onClick(() => {
+    })).addButton((b3) => b3.setButtonText(t("\u67E5\u770B\u8BB0\u5F55")).onClick(() => {
       const report = this.layoutDiagnostics?.report() || this.layoutReport;
       if (!report) {
-        new import_obsidian16.Notice(t("\u5C1A\u672A\u5F00\u59CB\u6392\u7248\u8BCA\u65AD\u3002"));
+        new import_obsidian19.Notice(t("\u5C1A\u672A\u5F00\u59CB\u6392\u7248\u8BCA\u65AD\u3002"));
         return;
       }
-      const viewer = new import_obsidian16.Modal(this.app);
+      const viewer = new import_obsidian19.Modal(this.app);
       viewer.titleEl.setText(t("\u6392\u7248\u4E0E\u6EDA\u52A8\u8BCA\u65AD"));
       viewer.contentEl.createEl("p", { text: this.layoutDiagnosticPath || "" });
       viewer.contentEl.createEl("pre", { cls: "an-diagnostics", text: JSON.stringify(report, null, 2) });
-      new import_obsidian16.Setting(viewer.contentEl).addButton((control) => control.setButtonText(t("\u6253\u5F00\u5DF2\u4FDD\u5B58\u62A5\u544A")).onClick(async () => {
+      new import_obsidian19.Setting(viewer.contentEl).addButton((control) => control.setButtonText(t("\u6253\u5F00\u5DF2\u4FDD\u5B58\u62A5\u544A")).onClick(async () => {
         try {
           if (this.layoutDiagnostics?.running) await this.stopLayoutDiagnostics();
           await this.layoutWrite;
           const file = this.layoutDiagnosticPath && this.app.vault.getAbstractFileByPath(this.layoutDiagnosticPath);
-          if (!(file instanceof import_obsidian16.TFile)) throw new Error(t("\u8BCA\u65AD\u6587\u4EF6\u5C1A\u672A\u4FDD\u5B58\uFF0C\u8BF7\u67E5\u770B\u8BCA\u65AD\u9519\u8BEF\u3002"));
+          if (!(file instanceof import_obsidian19.TFile)) throw new Error(t("\u8BCA\u65AD\u6587\u4EF6\u5C1A\u672A\u4FDD\u5B58\uFF0C\u8BF7\u67E5\u770B\u8BCA\u65AD\u9519\u8BEF\u3002"));
           modal.close();
           viewer.close();
           await this.app.workspace.getLeaf(false).openFile(file);
@@ -74518,13 +75441,13 @@ var AcademicNotes = class extends import_obsidian16.Plugin {
       }));
       viewer.open();
     }));
-    new import_obsidian16.Setting(modal.contentEl).addButton((b) => b.setButtonText(t("\u4FDD\u5B58\u8BCA\u65AD JSON \u5230\u5BFC\u51FA\u76EE\u5F55")).onClick(async () => {
+    new import_obsidian19.Setting(modal.contentEl).addButton((b3) => b3.setButtonText(t("\u4FDD\u5B58\u8BCA\u65AD JSON \u5230\u5BFC\u51FA\u76EE\u5F55")).onClick(async () => {
       try {
         const folder = safeFolder(this.settings.exportFolder);
         await this.mkdir(folder);
         const path = folder + "/academic-diagnostics-" + Date.now() + ".json";
         await this.app.vault.adapter.write(path, JSON.stringify(result, null, 2));
-        new import_obsidian16.Notice(t("\u5DF2\u4FDD\u5B58 ") + path);
+        new import_obsidian19.Notice(t("\u5DF2\u4FDD\u5B58 ") + path);
       } catch (e) {
         this.fail(t("\u4FDD\u5B58\u8BCA\u65AD"), e);
       }

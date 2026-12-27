@@ -7,6 +7,7 @@ import { characterGap, fitProse, formulaPieces, intercharacterGap, mathGap, MAX_
 import { scanMath, type MathSpan } from '../indexing/math';
 import { editorIdleScheduler } from '../rendering/editor-dom';
 import { proseLines } from './prose';
+import { gapSettings } from './preferences';
 import { setParagraphStatus } from './status';
 
 interface Plan { from: number; to: number; key: string; decorations: Range<Decoration>[] }
@@ -33,21 +34,31 @@ const mathTheme = EditorView.baseTheme(Object.fromEntries(
     ])
 ));
 
-function paragraphParts(text: string, math: MathSpan[]) {
+interface RichSpan {from:number;to:number;rich:true}
+type Span=MathSpan|RichSpan;
+function markup(text:string,math:MathSpan[]):Span[]{
+    const all:Span[]=[...math];
+    for(const m of text.matchAll(/(?<!!)\[\[[^\]\n]{1,200}\]\]|\*\*[^*\n]{1,180}\*\*|\*[^*\n]{1,180}\*|__[^_\n]{1,180}__|\[[^\]\n]{1,140}\]\([^)\n]{1,450}\)/g)){
+        const from=m.index,to=from+m[0].length;
+        if(!math.some(span=>span.from<to&&span.to>from))all.push({from,to,rich:true});
+    }
+    return all.sort((a,b)=>a.from-b.from);
+}
+function paragraphParts(text: string, math: Span[]) {
     const parts: TextPart[] = [];
     let start = 0;
     for (const span of math) {
-        if (!span.closed || span.display) return null;
+        if (!('rich' in span) && (!span.closed || span.display)) return null;
         parts.push(...textParts(text.slice(start, span.from), start));
-        parts.push({ kind: 'inline', math: true, start: span.from, end: span.to, text: '' });
+        parts.push({ kind: 'inline', math: !('rich' in span), start: span.from, end: span.to, text: '' });
         start = span.to;
     }
     parts.push(...textParts(text.slice(start), start));
     return parts;
 }
 
-function eligible(text: string, math: MathSpan[]) {
-    if (text.length > 3000 || text.length < (math.length ? 3 : 80) || /^\s|^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)|\s{2}$/.test(text)) return false;
+function eligible(text: string, math: Span[]) {
+    if (text.length > 8000 || text.length < 3 || /^\s|^(?:[-+]\s|\d+[.)]\s|[-=]{3,}\s*$)|\s{2}$/.test(text)) return false;
     let from = 0;
     const unsupported = /[#>*_`[\]$\\|<>&\u00a0\u202f\u2060\ufeff\t\p{Script=Arabic}\p{Script=Hebrew}\u202a-\u202e\u2066-\u2069]/u;
     for (const span of math) {
@@ -65,8 +76,8 @@ function active(state: EditorState, plan: { from: number; to: number }) {
     return state.selection.ranges.some(range => range.from <= plan.to && range.to >= plan.from);
 }
 function planParagraph(text: string, offset: number, width: number, context: CanvasRenderingContext2D,
-    em: number, indent: number, letterSpacing: number, wordSpacing: number, math: MathSpan[],
-    elements: HTMLElement[], cache: FormulaCache, key: string): Plan | null {
+    em: number, indent: number, letterSpacing: number, wordSpacing: number, math: Span[],
+    elements: HTMLElement[], cache: FormulaCache, key: string, view:EditorView, spacing:ReturnType<typeof gapSettings>): Plan | null {
     if (!Intl.Segmenter) return null;
     const parts = paragraphParts(text, math);
     if (!parts) return null;
@@ -75,8 +86,19 @@ function planParagraph(text: string, offset: number, width: number, context: Can
     for (let i = 0; i < parts.length; i++) {
         const part = parts[i], previous = parts[i - 1], next = parts[i + 1];
         const { start: from, end: to } = part;
-        if (previous && intercharacterGap(previous, part)) tokens.push({ from, to: from, item: characterGap(em, previous, part) });
+        if (previous && intercharacterGap(previous, part)) tokens.push({ from, to: from, item: characterGap(em, previous, part,spacing.gap,spacing.mixed) });
         if (part.kind === 'inline') {
+            if(!part.math){
+                // The native link or emphasis stays owned by CodeMirror.
+                const range=view.dom.ownerDocument.createRange();
+                const a=view.domAtPos(offset+from),z=view.domAtPos(offset+to);
+                range.setStart(a.node,a.offset);range.setEnd(z.node,z.offset);
+                const rects=[...range.getClientRects()].filter(r=>r.width>0);
+                if(!rects.length || rects.some(r=>r.top>=rects[0].bottom||r.bottom<=rects[0].top))return null;
+                const size=range.getBoundingClientRect().width;
+                if(!(size>0)||size>width)return null;
+                tokens.push({from,to,item:{type:'box',width:size}});continue;
+            }
             const element = elements[formula++];
             const pieces = formulaPieces(element, cache);
             if (pieces) {
@@ -96,10 +118,10 @@ function planParagraph(text: string, offset: number, width: number, context: Can
         const natural = context.measureText(part.text).width
             + (!('letterSpacing' in context) ? [...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(part.text)].length * letterSpacing : 0)
             + (!('wordSpacing' in context) && part.kind === 'space' ? part.text.length * wordSpacing : 0);
-        tokens.push({ from, to, item: textItem(part, natural, em, previous, next) });
+        tokens.push({ from, to, item: textItem(part, natural, em, previous, next,spacing.gap) });
     }
-    if (tokens.length > 900) return null;
-    const solution = fitProse(tokens.map(token => token.item), [width - indent - 1, width - 1], 0, em, math.length > 0);
+    if (tokens.length > 3600) return null;
+    const solution = fitProse(tokens.map(token => token.item), [width - indent - 1, width - 1], 0, em, elements.length > 0);
     if (!solution || solution.lines.length < 2 && !tokens.some(token => needsMathSpacing(token.item))) return null;
     const decorations: Range<Decoration>[] = [];
     const splits = new Map<number, string[]>();
@@ -139,7 +161,8 @@ function planParagraph(text: string, offset: number, width: number, context: Can
 /** All editable nodes remain owned by CodeMirror; layout never changes document text. */
 export function createLiveParagraphExtension(plugin: AcademicNotes) {
     const enabled = (state: EditorState) => plugin.settings.kpLivePreview && !plugin.previewPaused && !!state.field(editorLivePreviewField, false);
-    const needsProse = (state: EditorState) => !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent) && !!state.field(editorLivePreviewField, false);
+    const needsProse = (state: EditorState) => !plugin.previewPaused && (plugin.settings.kpLivePreview || plugin.settings.paragraphIndent ||
+        (!!plugin.settings.typography && plugin.settings.typography!=='{}')) && !!state.field(editorLivePreviewField, false);
     const inactive = { plans: [], decorations: Decoration.none, prose: [], indent: false };
     const decorate = (state: EditorState, prose: ReturnType<typeof proseLines>, plans: Plan[]) => {
         const ranges = enabled(state) ? plans.filter(plan => !active(state, plan)).flatMap(plan => plan.decorations) : [];
@@ -262,14 +285,15 @@ export function createLiveParagraphExtension(plugin: AcademicNotes) {
                 if (row.from > view.viewport.to) break;
                 if (row.from < view.viewport.from) continue;
                 const paragraph = state.doc.lineAt(row.from);
-                if (paragraph.length > 3000 || !standalone(state, row.from)) continue;
+                if (paragraph.length > 8000 || !standalone(state, row.from)) continue;
                 const dom = view.domAtPos(row.from + 1).node;
                 const element = (dom.nodeType === 1 ? dom as HTMLElement : dom.parentElement)?.closest<HTMLElement>('.cm-line');
                 if (!element || element.closest('.callout,.cm-codeblock') || !view.visibleRanges.some(r => r.from <= paragraph.to && r.to >= row.from)) continue;
                 if (active(state, paragraph)) { setParagraphStatus(element, 'editing'); continue; }
                 const text = paragraph.text;
                 const math = text.includes('$') ? scanMath(text, true) : [];
-                if (!eligible(text, math)) { setParagraphStatus(element, 'unsupported-content'); continue; }
+                const spans=markup(text,math);
+                if (!eligible(text, spans)) { setParagraphStatus(element, 'unsupported-content'); continue; }
                 const elements = math.length ? [...element.querySelectorAll<HTMLElement>('.math')] : [];
                 if (math.length !== elements.length || elements.some(node => !node.querySelector('mjx-container') || node.querySelector('mjx-merror'))) continue;
                 characters += text.length;
@@ -281,7 +305,8 @@ export function createLiveParagraphExtension(plugin: AcademicNotes) {
                 if (!Number.isFinite(letterSpacing + wordSpacing) || Math.abs(letterSpacing) > 4 || Math.abs(wordSpacing) > 20) continue;
                 const width = element.getBoundingClientRect().width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
                 if (width < 100) { setParagraphStatus(element, 'narrow'); continue; }
-                const key = JSON.stringify([text, width, indent, style.font, style.fontFamily, style.fontSize, style.fontWeight,
+                const spacing=gapSettings(style);
+                const key = JSON.stringify([text, width, indent, spacing,style.getPropertyValue('--an-math-size'),style.font, style.fontFamily, style.fontSize, style.fontWeight,
                     letterSpacing, wordSpacing, this.metricsRevision, elements.map(el => el.textContent)]);
                 const old = retained.get(row.from);
                 if (old?.key === key) {
@@ -301,7 +326,7 @@ export function createLiveParagraphExtension(plugin: AcademicNotes) {
                 if (['auto','normal','none'].includes(style.fontKerning)) context.fontKerning = style.fontKerning as CanvasFontKerning;
                 context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
                 const plan = planParagraph(text, row.from, width, context, parseFloat(style.fontSize) || 16,
-                    indent, letterSpacing, wordSpacing, math, elements, this.formulas, key);
+                    indent, letterSpacing, wordSpacing, spans, elements, this.formulas, key,view,spacing);
                 if (plan) plans.push(plan);
                 else this.skipped.set(element, key);
                 setParagraphStatus(element, plan ? 'optimized' : 'cannot-fit');

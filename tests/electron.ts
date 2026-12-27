@@ -14,6 +14,7 @@ import { MOTIFS, motifMask, appearanceValues } from '../src/rendering/custom-app
 import { runAlgorithmPdf } from './algorithm-pdf';
 import { runFloatRegressions } from './float-electron';
 import { runKpPdfRegressions } from './kp-pdf';
+import { printRules } from '../src/export/publication';
 
 // The plugin runs in Obsidian's renderer; the standalone Electron test invokes it in the main process.
 (globalThis as typeof globalThis & { window: Window }).window = globalThis as typeof globalThis & Window;
@@ -399,6 +400,24 @@ async function run() {
     console.log(JSON.stringify({ paletteCases: cases, pdf: result.report }));
     await runAlgorithmPdf(algorithms.pdfMarkup, pdfHtml, print);
     await runKpPdfRegressions(win, pdfHtml, print, client);
+    const indexed = ['figure','table','algorithm'].map((kind,index)=>
+      `<div class="an-${kind}"><div class="callout-title"><div class="callout-icon">Icon</div><div class="callout-title-inner">${kind} ${index+1}</div></div><p>Body</p></div>`).join('');
+    const sample = `<main class="markdown-rendered" id="phb-document"><section class="phb-chapter" data-path="Intro.md"><h1>Introduction</h1>${indexed}</section><section class="phb-chapter" data-path="End.md"><h1>Appendix</h1></section></main>`;
+    await win.loadURL('data:text/html;charset=utf-8,'+encodeURIComponent(pdfHtml(sample,print+printRules({header:'chapter',duplex:true},'Sample',['Intro','End']))));
+    await wc.executeJavaScript(`Object.defineProperty(Document.prototype,'win',{get(){return this.defaultView}});window.createEl=tag=>document.createElement(tag);window.createDiv=()=>document.createElement('div');window.createSpan=()=>document.createElement('span');void 0;`);
+    await wc.executeJavaScript(client);
+    const indexedSnapshot=await wc.executeJavaScript(`(()=>{
+      document.body.classList.add('phb-export');
+      const meta=AcademicTestDoc.prepare(document.getElementById('phb-document'),{book:true,title:'Sample',mediaLists:true});
+      if(document.querySelectorAll('.an-media-lists .phb-toc-page').length!==3 || document.querySelector('.an-media-lists .callout-icon'))throw Error('Missing media lists or cloned callout controls');
+      const script=document.createElement('script');script.id='phb-meta';script.type='application/json';script.textContent=JSON.stringify(meta);document.body.appendChild(script);
+      return '<!doctype html>'+document.documentElement.outerHTML;
+    })()`);
+    const checked=await exportPdf(indexedSnapshot,()=>{},undefined,BrowserWindow,{review:true,footer:'number'});
+    assert.equal(checked.report.mediaEntries.length,3);
+    assert.ok(checked.report.mediaEntries.every(e=>e.printedPage>=3 && e.printedPage<=checked.report.pages));
+    assert.ok(checked.report.validInternalLinks>=6 && !checked.report.invalidInternalLinks.length);
+    console.log('Mirrored book, chapter headers, three linked media lists and PDF preflight passed.');
     await runFloatRegressions(win, pdfHtml, print, client);
   } finally { win.destroy(); }
 }

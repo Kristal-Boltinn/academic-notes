@@ -90,3 +90,25 @@
 .an-reference-incoming { display:block; margin-block:6px; max-width:100%; overflow-wrap:anywhere; height:auto; text-align:start; }
 .an-refactor-results { max-height:50vh; overflow:auto; }
 .an-refactor-results pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+/* Reading tools remain outside the editable CodeMirror tree. */
+.an-proof-tools { display:inline-flex; margin-inline-start:auto; flex-shrink:1; min-width:0; }
+.an-proof-tools button, .an-knowledge-row button:not(.mod-cta) {
+  color:var(--text-muted); font-size:var(--font-ui-smaller); background:transparent; box-shadow:none; padding:3px 6px;
+}
+.an-proof-tools button {height:auto; color:inherit; opacity:.82; white-space:normal;}
+.an-proof-tools button:hover,.an-knowledge-row button:hover {background:var(--background-modifier-hover);opacity:1;}
+.an-knowledge-search {width:100%;margin-block:5px;}
+.an-knowledge-row,.an-symbol-field {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-block:8px;}
+.an-symbol-field {justify-content:space-between;}
+.an-symbol-field select {min-width:0;max-width:100%;}
+.an-knowledge-results {max-height:26vh;overflow-y:auto;}
+.an-knowledge-results button,.an-proof-entry {display:block;max-width:100%;text-align:start;height:auto;white-space:normal;margin-block:6px;}
+.an-knowledge-hint {color:var(--text-muted);font-size:var(--font-ui-small);}
+.an-proof-tree {position:relative;display:grid;gap:36px;padding:16px 8px;background:var(--background-secondary);border-radius:12px;margin-bottom:16px;}
+.an-proof-level {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;z-index:1;}
+.an-proof-level button {max-width:100%;height:auto;min-height:34px;padding:5px 10px;white-space:normal;overflow-wrap:anywhere;}
+.an-proof-level .an-focus-node {background:var(--interactive-accent);color:var(--text-on-accent);}
+.an-proof-lines {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:var(--text-muted);stroke-width:1.4;fill:none;}
+.an-symbol-card {position:fixed;z-index:var(--layer-popover,1000);max-width:min(380px,94vw);max-height:50vh;overflow:auto;background:var(--background-primary);border:1px solid var(--background-modifier-border);box-shadow:var(--shadow-s);padding:12px 16px;border-radius:12px;}
+.an-card-close {float:right;}
+.an-type-sample {background:var(--background-secondary);padding:16px;border-radius:10px;margin-bottom:12px;font-size:var(--font-text-size);}

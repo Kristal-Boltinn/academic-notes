@@ -1,4 +1,4 @@
-import { t } from '../i18n';
+import { t, language } from '../i18n';
 // Build the snapshot in Obsidian; the isolated print window receives static HTML.
 interface TocEntry { id: string; title: string; level: number; path?: string }
 interface Declaration { line: number; type: string; key: string; name: string; number: string }
@@ -193,6 +193,7 @@ function prepare(root: HTMLElement, options: {
     title?: string;
     subtitle?: string;
     toc?: boolean;
+    mediaLists?: boolean;
 } = {}) {
     const doc = root.ownerDocument, warnings: string[] = [], entries: TocEntry[] = [], headingMap = new Map<string, HTMLElement>(), maps = new Map<string, Map<string, string | null>>();
     const chapters = [...root.querySelectorAll<HTMLElement>(':scope > .phb-chapter')];
@@ -341,8 +342,35 @@ function prepare(root: HTMLElement, options: {
         const subentries = entries.filter(e => e.id !== chapters[0].querySelector('h1')!.id);
         holders.forEach(n => n.replaceWith(makeToc(doc, subentries, headingMap)));
     }
-    addProbes(root, entries);
-    return { version: 1, prepared: true, title: options.title || chapters[0].dataset.title || t("数学笔记"), book, entries, warnings };
+    const mediaEntries:TocEntry[]=[];
+    if(options.mediaLists){
+        const lists=doc.win.createDiv();
+        lists.className='an-media-lists';
+        for(const [selector,zh,en] of [['.an-figure','插图目录','List of figures'],['.an-table','表格目录','List of tables'],['.an-algorithm','算法目录','List of algorithms']]){
+            const group:TocEntry[]=[];
+            for(const ch of chapters)for(const box of ch.querySelectorAll<HTMLElement>(selector)){
+                const caption=box.querySelector<HTMLElement>(':scope > .callout-title,:scope > .an-diagram-caption,:scope > .an-algorithm-caption');
+                if(!caption||caption.hidden)continue;
+                const title=[...caption.querySelectorAll('.an-caption-label,.an-caption-text')].map(n=>n.textContent?.trim()).filter(Boolean).join(' ')||caption.textContent?.trim();
+                if(!title)continue;
+                if(!caption.id)caption.id='an-index-caption-'+(mediaEntries.length+1);
+                caption.classList.add('an-index-caption');
+                const entry={id:caption.id,title,level:1,path:ch.dataset.path};
+                // Copy only the inner caption. The outer callout title can
+                // contain the host's pencil icon and folding controls.
+                headingMap.set(caption.id,caption.querySelector<HTMLElement>('.callout-title-inner')??caption);
+                group.push(entry);mediaEntries.push(entry);
+            }
+            if(group.length)lists.appendChild(makeToc(doc,group,headingMap,language()==='zh'?zh:en));
+        }
+        if(mediaEntries.length){
+            const front=root.querySelector('.phb-frontmatter');
+            if(front)front.append(lists);
+            else (root.querySelector('.phb-toc')||chapters[0].querySelector('h1'))?.after(lists);
+        }
+    }
+    addProbes(root, [...entries,...mediaEntries]);
+    return { version: 1, prepared: true, title: options.title || chapters[0].dataset.title || t("数学笔记"), book, entries, mediaEntries, warnings };
 }
 function updatePages(root: HTMLElement, positions: Record<string, { page: number }>) {
     root.querySelectorAll<HTMLElement>('[data-phb-page]').forEach(el => {

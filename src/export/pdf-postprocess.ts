@@ -13,6 +13,7 @@ export interface Position {
 export interface ExportMeta {
     title: string;
     entries: HeadingEntry[];
+    mediaEntries?: HeadingEntry[];
     warnings?: string[];
     prepared: boolean;
 }

@@ -212,7 +212,11 @@ function renderFragment(el: HTMLElement, note: ParsedNote | undefined, graph: No
     for (const mjx of allNodes(el, 'mjx-container:not([display="true"])')) {
         if (mjx.closest('.an-algorithm,.an-diagram-block,.an-reference-preview,.an-kp-continuation')) continue;
         const r = pick(mjx, note.inlineMath || []);
-        if (r) mathChanged = mathRecord(mjx,r,note,graph) || mathChanged;
+        if (r) {
+            mathChanged = mathRecord(mjx,r,note,graph) || mathChanged;
+            const wrapper=mjx.closest<HTMLElement>('.math');
+            if(wrapper && !editableLiveNode(wrapper) && !mjx.querySelector('mjx-math[data-latex]')) setAttribute(wrapper,'data-an-tex',r.tex);
+        }
     }
     markMathContinuations(el, note, infoFor);
     if (mathChanged)

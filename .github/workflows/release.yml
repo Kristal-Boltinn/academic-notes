@@ -36,10 +36,36 @@ jobs:
           npm run build
           sha256sum --check /tmp/academic-build.sha256
       - name: Verify tag
+        id: version
         if: startsWith(github.ref, 'refs/tags/')
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: node -e "if(process.env.RELEASE_TAG!==require('./manifest.json').version)process.exit(1)"
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          number="${RELEASE_TAG##*.}"
+          if [[ "$RELEASE_TAG" == "$version" ]]; then
+            echo 'beta=false' >> "$GITHUB_OUTPUT"
+          elif [[ "$number" =~ ^[1-9][0-9]*$ && "$RELEASE_TAG" == "$version-beta.$number" ]]; then
+            echo 'beta=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "Tag does not match the plugin version" >&2
+            exit 1
+          fi
+      - name: Package the manual-install beta
+        if: steps.version.outputs.beta == 'true'
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          mkdir academic-notes
+          install -m 0644 main.js manifest.json styles.css academic-notes/
+          export TZ=UTC
+          touch -t 200001010000 academic-notes/*
+          zip -X -q "academic-notes-$RELEASE_TAG.zip" academic-notes/{main.js,manifest.json,styles.css}
+      - name: Attest the beta archive
+        if: steps.version.outputs.beta == 'true'
+        uses: actions/attest@v4
+        with:
+          subject-path: academic-notes-*.zip
       - name: Attest release assets built from this source
         uses: actions/attest@v4
         with:
@@ -54,6 +80,7 @@ jobs:
             main.js
             manifest.json
             styles.css
+            academic-notes-*.zip
   draft:
     if: startsWith(github.ref, 'refs/tags/')
     needs: build
@@ -64,9 +91,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: academic-notes
-      - name: Create draft with the three plugin assets
+      - name: Create a draft for the requested channel
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release create "$RELEASE_TAG" main.js manifest.json styles.css --draft --verify-tag --title "Academic Notes $RELEASE_TAG" --generate-notes
+        run: |
+          if [[ "$RELEASE_TAG" == *-beta.* ]]; then
+            gh release create "$RELEASE_TAG" "academic-notes-$RELEASE_TAG.zip" --draft --prerelease --latest=false --verify-tag --title "Academic Notes $RELEASE_TAG" --generate-notes
+          else
+            gh release create "$RELEASE_TAG" main.js manifest.json styles.css --draft --verify-tag --title "Academic Notes $RELEASE_TAG" --generate-notes
+          fi

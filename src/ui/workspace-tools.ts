@@ -209,7 +209,7 @@ export class ProfileModal extends Modal {
     constructor(private plugin: AcademicNotes, private onApplied: () => void = () => {}) { super(plugin.app); }
     onOpen() {
         this.titleEl.setText(t('分享配色与环境方案'));
-        this.contentEl.createEl('p', { text: t('方案仅包含配色、图标、环境名称和引用格式。导出不包含笔记、目录路径、诊断或导出设置。') });
+        this.contentEl.createEl('p', { text: t('方案包含外观、环境、引用及自定义排版。不会分享笔记、路径、符号表或导出设置。') });
         this.input = this.contentEl.createEl('textarea', { cls: 'an-profile-input', attr: { rows: '9', spellcheck: 'false', 'aria-label': t('方案 JSON') } });
         this.input.addEventListener('input', () => { this.reviewed = ''; this.preview.empty(); });
         const fileInput = this.contentEl.createEl('input', { attr: { type: 'file', accept: '.json,application/json', hidden: '' } });
@@ -225,7 +225,7 @@ export class ProfileModal extends Modal {
                 catch (error) { this.plugin.fail(t('导出方案'), error); }
             }));
         new Setting(this.contentEl).setName(t('同名项目处理')).addDropdown(d => d.addOptions({ keep: t('保留本地项目'), replace: t('使用导入项目') }).onChange(value => { this.replace = value === 'replace'; this.reviewed = ''; }));
-        new Setting(this.contentEl).setName(t('同时采用方案的默认配色和引用选项')).setDesc(t('关闭时只合并环境和配色定义，保留当前选中的浅色与深色方案。')).addToggle(toggle => toggle.setValue(false).onChange(value => { this.activate = value; this.reviewed = ''; }));
+        new Setting(this.contentEl).setName(t('同时采用方案的配色、引用与排版选项')).setDesc(t('关闭时只合并环境和配色定义，保留当前选中的浅色与深色方案。')).addToggle(toggle => toggle.setValue(false).onChange(value => { this.activate = value; this.reviewed = ''; }));
         new Setting(this.contentEl).addButton(b => b.setButtonText(t('预览导入')).onClick(() => {
             try {
                 const profile = parseProfile(this.input.value), next = mergeProfile(this.plugin.settings, profile, this.replace, this.activate);

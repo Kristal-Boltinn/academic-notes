@@ -2,6 +2,7 @@ import test from 'node:test';
 import { algorithmBlocks, parseAlgorithm } from '../src/algorithms/model';
 import './kp-solver';
 import './workspace-tools';
+import './knowledge';
 import './reference-suggestions';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -132,7 +133,7 @@ test('plugin lifecycle registers new commands, drops removed settings and restor
   try {
     setTestLanguage('en');
     await plugin.onload();
-      assert.equal(plugin.commands.length, 20);
+      assert.equal(plugin.commands.length, 23);
     assert.equal(plugin.commands.find((c: any) => c.id === 'export-current-pdf').name, 'Export current note to PDF');
     assert.ok(!plugin.commands.some((c: any) => c.id === 'setup-pdf'));
     for (const key of ['legacy', 'legacyCaptions', 'followPhycat', 'pythonPath']) assert.ok(!(key in plugin.settings));
@@ -190,7 +191,7 @@ test('mobile registers numbering and HTML commands without desktop PDF', async (
   plugin.data={customAppearance:JSON.stringify({thm:{light:'#112233'}})};
   try {
     await plugin.onload();
-      assert.equal(plugin.commands.length, 17);
+      assert.equal(plugin.commands.length, 20);
     assert.equal(paletteValues(plugin.settings,'light')['--an-color-thm'],'#112233','Mobile upgrades must migrate colors too');
     assert.ok(plugin.commands.every((command: any) => !command.id.endsWith('-pdf')));
     for (const id of ['export-current', 'export-book', 'insert-reference', 'label-block', 'insert-environment', 'refresh', 'start-layout-diagnostics', 'stop-layout-diagnostics'])
@@ -214,7 +215,7 @@ test('language follows Obsidian with English fallback; settings values and place
     assert.equal(definitions[0].name, expected);
     const options: string[][] = [], labels: string[] = [];
     const control: any = { setValue() { return this; }, onChange() { return this; }, addOptions(values: Record<string,string>) { options.push(Object.keys(values)); labels.push(...Object.values(values)); return this; } };
-    const row: any = { settingEl: new MockElement(), setHeading() {}, addDropdown(fn: any) { fn(control); }, addToggle(fn: any) { fn(control); }, addText(fn: any) { fn(control); } };
+    const row: any = { settingEl: new MockElement(), setHeading() {}, addButton(fn:any) {fn({setButtonText(value:string){labels.push(value);return this;},onClick(){return this;}});}, addDropdown(fn: any) { fn(control); }, addToggle(fn: any) { fn(control); }, addText(fn: any) { fn(control); } };
     definitions.forEach(d => d.render(row));
     if (!baseline) baseline = options;
     assert.deepEqual(options, baseline, 'Stored option IDs must not depend on language');

@@ -1,4 +1,5 @@
 import { renderEnvironmentSettings } from './environment-settings';
+import { TypographyModal } from './typography';
 import { ReferenceAuditModal, CatalogModal, ProfileModal } from './workspace-tools';
 import { t } from '../i18n';
 import Engine from '../indexing/engine';
@@ -238,6 +239,7 @@ class AcademicSettings extends PluginSettingTab {
         const heading = (name: string) => definitions.push({ group, name, render: row => { row.setHeading(); } });
         const description = (desc: string) => definitions.push({ group, name: '', desc, render: () => {} });
         heading(t('段落排版'));
+        definitions.push({group,name:t('正文与数学排版'),desc:t('设置中英文字体、行高、行内公式比例和混排间距。'),render:row=>{row.addButton(btn=>btn.setButtonText(t('预览与调整')).onClick(()=>{new TypographyModal(p).open();}));}});
         toggle('paragraphIndent', t('正文首行缩进两个汉字'), t('阅读、实时预览及导出中的文字段落首行缩进 2em；不写入空格，默认关闭。标题、列表、代码、图注和表格不缩进。'));
         heading(t('Knuth–Plass 断行（Beta）'));
         toggle('kpReading', t('阅读视图使用 Knuth–Plass 断行'), t('整段优化正文及数学环境的断行和间距；窗口宽度变化后重新排版。默认关闭，实时预览与源码不受影响。'));
@@ -245,6 +247,7 @@ class AcademicSettings extends PluginSettingTab {
         if (Platform.isDesktopApp) toggle('kpPdf', t('PDF 使用 Knuth–Plass 断行'), t('在最终打印宽度下重新排版正文及数学环境；HTML 快照保留浏览器排版。'));
         description(t('长行内公式可在 MathJax 提供的关系符或运算符处换行。分式、上下标和短公式保持完整。两种视图同时开启时，相邻正文段落之间留一行。列表、图片、显式换行和过长的段落由浏览器排版。'));
         group = 'numbering';
+        toggle('proofTools',t('定理与证明导航'),t('在阅读视图显示关联证明、依赖图和引用次数。'));
         toggle('numbered', t("定理类环境自动编号"), t("Proof、Remark、Solution 默认不计数。"));
         select('equationMode', t("公式自动编号"), { referenced: t("仅被引用的公式（全库判断）"), all: t("所有独立公式块"), none: t("关闭自动编号") }, t("保留显式 \\tag；只有进入自动编号的公式才增加计数器。"));
         select('numbering', t("笔记内编号范围"), { section: t("按 H2 分节重置"), file: t("整篇连续编号") });
@@ -276,6 +279,12 @@ class AcademicSettings extends PluginSettingTab {
         text('exportFolder', t("导出目录"), t("库内相对路径，默认 _exports。"));
         toggle('captureTheme', t("PDF 捕获当前主题与片段样式"), t("关闭时使用插件自己的数学框与基础排版。"));
         if (Platform.isDesktopApp) {
+            select('pdfArtifacts',t('PDF 输出文件'),{pdf:t('仅 PDF'),html:'PDF + HTML',report:t('PDF 与打印报告'),all:t('全部四个文件')},t('全部包括 PDF、HTML 快照、快照报告与打印报告。'));
+            select('pdfHeader',t('页眉'),{off:t('无页眉'),title:t('文档标题'),chapter:t('当前章节')});
+            select('pdfFooter',t('页脚'),{off:t('无页脚'),number:t('仅页码'),total:t('页码与总页数')});
+            toggle('pdfLists',t('生成插图、表格和算法目录'));
+            toggle('pdfDuplex',t('双面打印镜像页边距'),t('内侧 22 mm，外侧 14 mm。'));
+            toggle('pdfReview',t('保存 PDF 前预检'),t('检查过宽内容、较大页尾留白、跨页风险与链接。'));
             select('pdfFloatMode', t('图片排版优先级（实验）'), { off: t('直接留白（关闭）'), 'shrink-move': t('缩至 80% → 浮动 → 留白'), 'move-shrink': t('浮动 → 缩至 80% → 留白'), shrink: t('仅缩至 80%，否则留白'), move: t('仅浮动，否则留白') }, t('只调整 PDF 副本中的独立 figure。浮动最多提前三段普通正文，不跨标题、列表或数学环境，不把图片移入环境。调整后以实际 PDF 验证；无法安全排版则留白。'));
             select('pdfFloatMaxRounds', t('最大图片调整次数'), { '1': '1', '3': '3', '6': '6', '10': '10' }, t('整次导出最多尝试这些次数；需要更多尝试时撤销全部实验调整并保留留白。目录校准次数单独计算。'));
         }

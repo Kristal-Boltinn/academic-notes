@@ -1,4 +1,16 @@
 /* Owned presentation spans preserve paragraph line boxes and original text. */
+body.an-text-font :is(.markdown-rendered p,.cm-line.an-prose-line,.markdown-rendered .callout-content p) {
+  font-family: var(--an-prose-font);
+}
+body.an-text-leading :is(.markdown-rendered p,.cm-line.an-prose-line,.markdown-rendered .callout-content p) {
+  line-height: var(--an-prose-height) !important;
+}
+body.an-math-scale :is(.markdown-rendered p,.cm-line.an-prose-line) :is(.math,.phb-math):not(.math-block,[data-display="true"]) {
+  font-size: var(--an-math-size);
+}
+body.an-review-proofs .markdown-reading-view [data-an-type="proof"]:not(.an-proof-reveal) > .callout-content {display:none !important;}
+body.an-review-proofs .markdown-reading-view [data-an-type="proof"] > .callout-title {cursor:pointer;}
+body.an-review-proofs .markdown-reading-view [data-an-type="proof"]:not(.an-proof-reveal) > .callout-title::after {content:" ⋯";}
 body.an-active p.an-kp-paragraph,
 body.phb-export p.an-kp-paragraph { text-indent: 0 !important; }
 .an-kp-math-end { display: inline-block; }

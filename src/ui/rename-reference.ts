@@ -19,7 +19,7 @@ export class RenameReferenceModal extends Modal {
         this.titleEl.setText(t('重命名学术标签'));
         this.contentEl.createEl('p',{text:`${this.path} · ${this.label}`});
         this.contentEl.createEl('p',{text:t('先预览定义与引用的修改；代码示例和注释不会被替换。')});
-        let confirm: ButtonComponent, undo: ButtonComponent, undoChanges: NoteChange[] = [];
+        let confirm: ButtonComponent, undo: ButtonComponent, undoChanges: NoteChange[] = [], appliedLabel='';
         new Setting(this.contentEl).setName(t('新标签')).addText(input=>input.setValue(this.next).onChange(value=>{this.next=value.trim();this.changes=[];confirm?.setDisabled(true);}));
         const results=this.contentEl.createDiv({cls:'an-refactor-results'});
         new Setting(this.contentEl).addButton(button=>button.setButtonText(t('预览修改')).onClick(async()=>{
@@ -41,10 +41,10 @@ export class RenameReferenceModal extends Modal {
         })).addButton(button=>{confirm=button;button.setButtonText(t('应用修改')).setCta().setDisabled(true).onClick(async()=>{
             if(this.applying || !this.changes.length)return;
             this.applying=true;const changes=this.changes;button.setDisabled(true);
-            try{await applyReferenceChanges(this.plugin,changes);this.changes=[];undoChanges=changes;undo.setDisabled(false);new Notice(t('标签及引用已更新。'));}
+            try{appliedLabel=this.next;await applyReferenceChanges(this.plugin,changes);this.changes=[];undoChanges=changes;undo.setDisabled(false);await this.plugin.knowledge?.renamed(this.path,this.path,this.label,appliedLabel);new Notice(t('标签及引用已更新。'));}
             catch(error){this.plugin.fail(t('重命名学术标签'),error);}
             finally{this.applying=false;}
 
-        });}).addButton(button=>{undo=button;button.setButtonText(t('撤销改名')).setDisabled(true).onClick(async()=>{undo.setDisabled(true);try{await applyReferenceChanges(this.plugin,undoChanges.map(c=>({...c,before:c.after,after:c.before})));this.close();}catch(error){this.plugin.fail(t('撤销改名'),error);}});});
+        });}).addButton(button=>{undo=button;button.setButtonText(t('撤销改名')).setDisabled(true).onClick(async()=>{undo.setDisabled(true);try{await applyReferenceChanges(this.plugin,undoChanges.map(c=>({...c,before:c.after,after:c.before})));await this.plugin.knowledge?.renamed(this.path,this.path,appliedLabel,this.label);this.close();}catch(error){this.plugin.fail(t('撤销改名'),error);}});});
     }
 }

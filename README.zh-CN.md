@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+> **2.17.0 Beta 1** 供手动安装试用。[GitHub 预发布版](https://github.com/Kristal-Boltinn/academic-notes/releases/tag/2.17.0-beta.1) · [安装、示例与回退指南](https://github.com/Kristal-Boltinn/academic-notes/wiki/Beta-2.17-ZH) · [最新正式版](https://github.com/Kristal-Boltinn/academic-notes/releases/latest)
+
 为 Obsidian 带来学术写作所需的数学环境、自动编号、交叉引用、绘图与文档导出。
 
 数学环境的视觉设计受到 [ElegantBook](https://github.com/ElegantLaTeX/ElegantBook) 启发：带框的定理、以方框收尾的无框证明，以及用彩色行内标题呈现的简洁注记。
@@ -13,6 +15,8 @@
 ## 让数学笔记更有条理
 
 - **数学环境**：提供定理、定义、引理、命题、证明、注记等环境，支持折叠和嵌套。
+- **证明导航**支持在定理和多份证明之间跳转，查看依赖图，排除比较性引用，标记待证命题，复习时临时隐藏证明。
+- **数学符号表**支持按笔记、文件夹、合订本或全库注册符号，查看独立行内符号的定义，生成带链接的 Markdown 表格。
 - **灵活编号**：支持自动或手动编号、按节或全文连续计数、共享定理计数器，以及仅为被引用公式编号。
 - **跨文件引用**：提供按文件分组的候选、“本文件”快捷入口、为无标签对象补标签的插入建议，以及可自定义的名称与缩写；合订本 PDF 中保留内部跳转。
 - **自建环境**：创建自己的环境，设置编号、引用、颜色与角标，查看使用情况或停用新建入口。
@@ -35,11 +39,13 @@
 
 ![Forest、Sakura 与彩色色板](screenshots/palettes.png)
 
-可选的 Knuth–Plass 排版 **（Beta）** 在阅读视图、实时预览的非编辑段落和桌面 PDF 中统筹正文与行内公式断行。长公式可在 MathJax 提供的断点处换行。光标进入段落时恢复原生排版，首行缩进可单独设置。
+可选的 Knuth–Plass 排版 **（Beta）** 在阅读视图、实时预览的非编辑段落和桌面 PDF 中统筹正文与行内公式断行。长公式可在 MathJax 提供的断点处换行。光标进入段落时恢复原生排版。可预览中英文字体、行高、行内公式比例和间距，首行缩进可单独设置。
 
 [外观与自定义](https://github.com/Kristal-Boltinn/academic-notes/wiki/Appearance-and-customization-ZH) · [段落排版](https://github.com/Kristal-Boltinn/academic-notes/wiki/Typography-ZH)
 
 ## 整理、检查与导出
+
+桌面 PDF 导出默认只保存 PDF。可选章节页眉、镜像装订边距、可跳转的插图、表格与算法目录，以及保存前排版检查。HTML 快照和诊断报告可按需保留。
 
 - **Markdown 学术索引**：按环境或来源笔记汇总学术内容，生成带普通内部链接、可刷新的索引笔记，来源可跟随改名。
 - **引用检查**：查找失效或有歧义的目标、重复块 ID、编号冲突，以及合订本范围外的引用。

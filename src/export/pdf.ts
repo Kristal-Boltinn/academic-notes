@@ -1,6 +1,7 @@
 import { t } from '../i18n';
 import { Platform } from 'obsidian';
 import { prepareMediaForPrint } from './pagination';
+import { paginationRisks, reviewMarkers, type Publication } from './publication';
 import { createFloatLayout, normalizeFloatOptions } from './floats';
 import typographySource from 'academic-typography-client';
 import type { layoutParagraphs } from '../typography/dom';
@@ -36,7 +37,7 @@ export function pdfAvailability() {
     }
 }
 /** Only called with an internally generated snapshot. No document scripts or network are enabled. */
-export async function exportPdf(html: string, log: (line: string) => void = () => { }, signal?: AbortSignal, Window: WindowConstructor = nativeWindow(), figureOptions: { mode?: string; maxRounds?: number; kp?: boolean } = {}) {
+export async function exportPdf(html: string, log: (line: string) => void = () => { }, signal?: AbortSignal, Window: WindowConstructor = nativeWindow(), figureOptions: Publication & { mode?: string; maxRounds?: number; kp?: boolean } = {}) {
     if (signal?.aborted)
         throw new Error(t("导出已取消。"));
     // Enforce the policy before any snapshot resources are parsed. Blob
@@ -101,9 +102,9 @@ export async function exportPdf(html: string, log: (line: string) => void = () =
         const dark = Boolean(await wc.executeJavaScript(`document.body.classList.contains('theme-dark')`));
         const options = {
             pageSize: 'A4' as const, printBackground: true, preferCSSPageSize: true,
-            displayHeaderFooter: true, headerTemplate: '<span></span>',
+            displayHeaderFooter: figureOptions.footer!=='off', headerTemplate: '<span></span>',
             footerTemplate: `<div style="width:100%;text-align:center;font:8px Arial;color:${dark ? '#bbb' : '#666'}">` +
-                '<span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+                '<span class="pageNumber"></span>'+(figureOptions.footer==='number'?'':' / <span class="totalPages"></span>')+'</div>',
             margins: { top: 18 / 25.4, right: 18 / 25.4, bottom: 20 / 25.4, left: 18 / 25.4 },
             scale: 1
         };
@@ -125,6 +126,8 @@ export async function exportPdf(html: string, log: (line: string) => void = () =
             }
             if (floatReport.fallback) log(t('图片排版实验已回退：') + floatFallbackMessage(floatReport.fallback));
         }
+        const markers=figureOptions.review?await wc.executeJavaScript(`(${reviewMarkers.toString()})()`) as ReturnType<typeof reviewMarkers>:[];
+        const destinations=[...meta.entries,...(meta.mediaEntries??[])];
         let finalBytes: Uint8Array | undefined;
         let measured: Awaited<ReturnType<typeof measurePdf>> | undefined;
         let iterations = 0;
@@ -136,10 +139,10 @@ export async function exportPdf(html: string, log: (line: string) => void = () =
                 log(t('打印并校准目录：第 {0} 轮', iterations));
                 finalBytes = await wc.printToPDF(options);
                 measured = await measurePdf(finalBytes);
-                for (const entry of meta.entries)
+                for (const entry of destinations)
                     if (!measured.positions[entry.id])
                         throw new Error(t("无法定位 PDF 标题：") + entry.title);
-                const signature = JSON.stringify([measured.pages, meta.entries.map(e => measured!.positions[e.id].page)]);
+                const signature = JSON.stringify([measured.pages, destinations.map(e => measured!.positions[e.id].page)]);
                 if (signature === previous)
                     break;
                 const positions = JSON.stringify(measured.positions);
@@ -170,6 +173,8 @@ export async function exportPdf(html: string, log: (line: string) => void = () =
             report: {
                 ...finished.stats, iterations, engine: 'Electron printToPDF', warnings: meta.warnings || [],
                 horizontalOverflow: overflow, mediaPagination, figureLayout: floatReport, paragraphLayout,
+                paginationRisks:paginationRisks(markers,measured!.positions),
+                mediaEntries:(meta.mediaEntries??[]).map(e=>({...e,printedPage:measured!.positions[e.id].page+1})),
                 entries: meta.entries.map(e => ({ ...e, ...measured!.positions[e.id], printedPage: measured!.positions[e.id].page + 1 }))
             }
         };
@@ -228,11 +233,11 @@ async function preparePrint(messages: { image: string; math: string; font: strin
 }
 function findOverflow() {
     const main = document.getElementById('phb-document')!.getBoundingClientRect();
-    return [...document.querySelectorAll('.callout,.phb-toc,p,table,img')].filter(el => {
-        if (el.closest('svg,mjx-container'))
+    return [...document.querySelectorAll<HTMLElement>('.callout,.phb-toc,p,table,img,mjx-container,.an-kp-line')].filter(el => {
+        if (el.closest('svg') || el.parentElement?.closest('mjx-container'))
             return false;
         const r = el.getBoundingClientRect();
-        return r.width && (r.right > main.right + 2 || r.left < main.left - 2);
+        return r.width && (r.right > main.right + 2 || r.left < main.left - 2 || el.clientWidth>0&&el.scrollWidth>el.clientWidth+2);
     }).map(el => ({ tag: el.tagName, text: el.textContent?.trim().slice(0, 90) }));
 }
 // Recheck keep-together thresholds after optional paragraph reflow changes height.

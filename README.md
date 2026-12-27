@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+> **2.17.0 Beta 1** is available for manual testing on [GitHub](https://github.com/Kristal-Boltinn/academic-notes/releases/tag/2.17.0-beta.1). See the [beta guide](https://github.com/Kristal-Boltinn/academic-notes/wiki/Beta-2.17) for installation, examples and rollback. [Latest stable release](https://github.com/Kristal-Boltinn/academic-notes/releases/latest).
+
 Academic writing for Obsidian: mathematical environments, automatic numbering, cross-references, diagrams, and publication-style exports.
 
 Inspired by [ElegantBook](https://github.com/ElegantLaTeX/ElegantBook), Academic Notes brings framed theorems, borderless proofs with an end-of-proof square, and understated colored remarks to your notes.
@@ -13,6 +15,8 @@ Inspired by [ElegantBook](https://github.com/ElegantLaTeX/ElegantBook), Academic
 ## Mathematics with structure
 
 - **Mathematical environments** — theorems, definitions, lemmas, propositions, proofs, remarks, and more, with support for folding and nesting.
+- **Proof navigation** — follow statements to multiple proofs, explore their dependencies, set aside comparison citations and hide proofs for review.
+- **Math symbols** — register notation against labelled definitions, look up standalone inline symbols and generate linked Markdown tables for a note, folder, book or vault.
 - **Flexible numbering** — automatic or manual numbers, section-based or continuous counters, shared theorem counters, and an option to number only referenced equations.
 - **Cross-file references** — file-grouped suggestions with a current-note shortcut, safe labelling of new targets, customizable names and abbreviations, and links that follow their targets into a PDF book.
 - **Your own environments** — add named environments with their own numbering, references, colors, and corner motifs; inspect usage or retire them from insertion.
@@ -35,11 +39,13 @@ Choose coordinated light and dark palettes, follow your Obsidian theme's accent,
 
 ![Forest, Sakura, and Colorful palettes](screenshots/palettes.png)
 
-Optional Knuth–Plass typography **(Beta)** balances prose and inline math in Reading view, inactive Live Preview paragraphs and desktop PDFs. Long equations can wrap at MathJax breakpoints. Editing a paragraph restores its native layout. First-line indentation is independently configurable.
+Optional Knuth–Plass typography **(Beta)** balances prose and inline math in Reading view, inactive Live Preview paragraphs and desktop PDFs. Long equations can wrap at MathJax breakpoints. Editing a paragraph restores its native layout. Preview font families, line height, formula scale and spacing, with independent first-line indentation.
 
 [Appearance and customization](https://github.com/Kristal-Boltinn/academic-notes/wiki/Appearance-and-customization) · [Paragraph typography](https://github.com/Kristal-Boltinn/academic-notes/wiki/Typography)
 
 ## Navigate, check, and publish
+
+Desktop PDF export saves just the PDF by default. Optional publication tools include running headers, mirrored margins, linked lists of figures, tables and algorithms, and a layout review before saving. Snapshots and diagnostic reports are available separately.
 
 - **Linked Markdown indexes** — collect academic content by environment or source note into an ordinary note, with clickable links, rename-aware sources, and refreshable contents.
 - **Reference checks** — find missing or ambiguous targets, duplicate block IDs, numbering conflicts, and references outside a selected book.

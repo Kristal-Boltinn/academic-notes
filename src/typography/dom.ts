@@ -1,4 +1,5 @@
 import type { KpItem } from './solver';
+import { gapSettings } from './preferences';
 import { characterGap, fitProse, formulaPieces, intercharacterGap, mathGap, needsMathSpacing, textItem, textParts, type FormulaCache, type Part } from './inline';
 import { joinFormulas, splitFormula } from './fragments';
 import { readingQueue } from './reading-queue';
@@ -11,7 +12,7 @@ interface SavedParagraph { nodes: Node[]; lines: HTMLElement[]; owner?: object; 
 interface Unit extends Part { node: Node; start?: number; end?: number }
 interface Token { item: KpItem; unit?: Unit; boundary?: number }
 const saved = new WeakMap<HTMLElement, SavedParagraph>();
-const MAX_PARAGRAPHS = 120, MAX_CHARACTERS = 4000, MAX_ITEMS = 900, MAX_TOTAL_ITEMS = 12000;
+const MAX_PARAGRAPHS = 120, MAX_CHARACTERS = 8000, MAX_ITEMS = 3600, MAX_TOTAL_ITEMS = 12000;
 const EDITOR = '.cm-editor,.cm-content,.markdown-source-view,[contenteditable="true"],[contenteditable="plaintext-only"]';
 const EXCLUDED = '.an-algorithm,.callout[data-callout="algorithm"],table,li,figcaption,.phb-toc,.phb-frontmatter,.an-diagram-block,.an-diagram-caption,.callout-title,.an-media';
 function editableContext(root: HTMLElement, readonlyCallout?: HTMLElement) {
@@ -116,13 +117,14 @@ function endReserve(p: HTMLElement) {
 function measure(p: HTMLElement, units: Unit[], cache: FormulaCache): Token[] | null {
     const style = p.ownerDocument.defaultView!.getComputedStyle(p), em = parseFloat(style.fontSize) || 16;
     const before = p.getAttribute('class');
+    const spacing=gapSettings(style);
     const range = p.ownerDocument.createRange(), tokens: Token[] = [];
     p.classList.add('an-kp-measure');
     try {
         if (p.ownerDocument.defaultView!.getComputedStyle(p).whiteSpace !== 'nowrap') return null;
         for (let index = 0; index < units.length; index++) {
             const unit = units[index], previous = units[index - 1], next = units[index + 1];
-            if (previous && intercharacterGap(previous, unit)) tokens.push({ item: characterGap(em, previous, unit) });
+            if (previous && intercharacterGap(previous, unit)) tokens.push({ item: characterGap(em, previous, unit,spacing.gap,spacing.mixed) });
             if (unit.kind === 'inline') {
                 const element = unit.node as HTMLElement;
                 const pieces = unit.math && formulaPieces(element, cache);
@@ -140,7 +142,7 @@ function measure(p: HTMLElement, units: Unit[], cache: FormulaCache): Token[] | 
                 range.setStart(unit.node, unit.start!);
                 range.setEnd(unit.node, unit.end!);
                 const width = range.getBoundingClientRect().width;
-                tokens.push({ item: textItem(unit, width, em, previous, next), unit });
+                tokens.push({ item: textItem(unit, width, em, previous, next,spacing.gap), unit });
             }
             if (tokens.length > MAX_ITEMS) return null;
         }

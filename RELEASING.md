@@ -1,5 +1,11 @@
 # Release and submission
 
+### Manual beta channel
+
+Push a separate testing branch with a tag such as `2.17.0-beta.1`. The part before `-beta.N` must match the numeric manifest version. Keep the default branch's manifest and version map unchanged. For beta tags the release workflow creates a draft prerelease containing one ZIP with the three install files under `academic-notes/`. Verify the tests, provenance and archive contents before publishing with `prerelease=true` and `make_latest=false`. Check that `releases/latest` still returns the previous stable release. Do not promote a beta tag in place. Use the ordinary numeric tag when shipping the stable version.
+
+### Stable releases
+
 Keep the English and Chinese READMEs focused on project features. Detailed user documentation lives in the [Wiki](https://github.com/Kristal-Boltinn/academic-notes/wiki), with a [Chinese guide](https://github.com/Kristal-Boltinn/academic-notes/wiki/Home-ZH). Update the matching Wiki pages when behavior changes; its separate Git repository is `https://github.com/Kristal-Boltinn/academic-notes.wiki.git`.
 
 1. Confirm the public author identity and the unique `academic-notes` ID / Academic Notes name in the Community Directory. The generic contributors author is intentional until a public identity is chosen.
